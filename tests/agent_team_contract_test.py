@@ -143,6 +143,24 @@ class AgentTeamContractTest(unittest.TestCase):
                       'No custom coordinator selection or nested manager is needed'):
             self.assertIn(guard.lower(), contract.lower())
 
+    def test_execution_economy_keeps_budgets_and_acceptance(self):
+        economy = " ".join((BUNDLE / "references/execution-economy.md").read_text().split())
+        for guard in (
+            "For each phase define the next measurable result",
+            "After two failures for the same cause",
+            "After two unchanged observations",
+            "supported blocking/event wait",
+            "missing receipt is never passing evidence",
+            "complete required checks against the exact integration candidate",
+            "prior dispatcher is quiescent",
+            "bounded independent high-risk review",
+            "independent final integrated review",
+        ):
+            self.assertIn(guard, economy)
+        for source in ("SKILL.md", "references/team-execution.md",
+                       "references/story-execution.md", "references/task-concurrency.md"):
+            self.assertIn("execution-economy.md", (BUNDLE / source).read_text())
+
     def test_ready_frontier_requires_integration_delivery_not_worker_results(self):
         ready = reference_functions()['ready_story_ids']
         stories = [
