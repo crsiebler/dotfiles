@@ -86,6 +86,9 @@ Reassess ready tasks, exclusive ownership, observed capacity and uncertainty,
 resource use and queue pressure when a worker hands off, a long-running check
 yields control, remediation finishes, review finishes, or a story is committed.
 Update only changed facts in the existing checkpoint; avoid repetitive bookkeeping.
+A timer tick or unchanged status is not a scheduling event. Batch queries and
+use a single supported blocking/event wait instead of repeated inference. Apply
+[execution economy](execution-economy.md) for long checks and stall gates.
 Before waiting again, dispatch useful independent work if authorization, dependency
 bases, capacity, resources and the queue limit permit. Reuse the running check's
 handle and result; do not restart it, launch duplicate checks, busy poll or split

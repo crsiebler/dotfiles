@@ -7,8 +7,10 @@ commit, delegation or sensitive-operation authority.
 
 ## Loading and task-source adapter
 
-Read this installed run-agent-team bundle's story-execution.md in full relative
-to its advertised base. For required independent story review, discover
+At initial entry load this installed run-agent-team bundle's story-execution.md
+in full relative to its advertised base. Within the same execution context, retain
+unchanged loaded requirements instead of re-reading them at every story. Reload
+the applicable contract when changed, missing, or needed after context loss. For required independent story review, discover
 review-story separately and load its complete references/contract.md from its
 advertised bundle. Missing required contracts, independent review/session
 capability or evidence blocks the applicable gate. Apply reviewer binding below.
@@ -18,9 +20,12 @@ The dispatcher owns admission; the main thread owns integration and canonical
 state. Apply this bundle's concurrency/runtime contracts, without invoking any
 alternative execution workflow. Worker results are evidence, not delivery.
 
-Read the selected task source, approved revision/scope baseline, instructions,
-existing progress and bounded memory. Preserve stable story IDs, descriptions,
-acceptance, dependencies and completed evidence. Stop for missing/conflicting
+At initial entry read the selected task source, approved revision/scope baseline,
+instructions, relevant existing progress and bounded memory. At continuation,
+start with the compact current checkpoint and deltas; selectively read historical
+evidence only when needed for a gate or conflicting evidence. Apply
+[execution economy](execution-economy.md) without waiving mandatory contracts.
+Preserve stable story IDs, descriptions, acceptance, dependencies and completed evidence. Stop for missing/conflicting
 input; never translate formats, regenerate scope or reset completed stories.
 Completion markers and their changed file hashes do not advance the scope revision.
 A revision label cannot expand authority. Legacy plans need no manufactured
@@ -47,6 +52,11 @@ trackers. Task admission and worker/resource ownership belong to the adapter.
 - `memory.json`: bounded reusable review knowledge, not a general execution log.
 - PRDs: approved requirements, requirement changes, and open questions, not
   implementation checkpoints. Cross-reference approved changes in the journal.
+
+For expensive verification, record a terminal receipt and candidate-bound
+artifact references in the journal; do not ingest bulk logs into model context.
+Run focused checks during iteration and the complete required profile at its
+integration gate. Preserve unaffected evidence only where the contract permits.
 
 A missing root `progress.md` journal is normal and does not
 block execution. When authorized execution first needs to record a checkpoint,

@@ -38,6 +38,8 @@ The main thread records in the existing execution checkpoint:
   [capacity and queue control](task-concurrency.md#capacity-and-queue-control).
 - Actual native worker/model controls and installed pins; reviewer binding and same-session continuation where required by the risk budget.
 - Existing execution, worktree, commit and closeout grants; missing scope/tools.
+- Phase budget and current compact handoff under
+  [execution economy](execution-economy.md).
 - Approved endpoint and readiness evidence, agent-executable verification paths,
   planned automation dependencies, and any newly discovered mandatory blocker.
 
@@ -77,7 +79,7 @@ The main thread validates the DAG, prepares worktrees and verifies base ancestry
 before admission. Fill Kahn-ready capacity in priority then document order;
 fill the worker target with independent eligible stories before waiting when
 limits permit, dispatching at least two when available. Apply the concurrency
-contract's capacity, queue and event rules before each wait; the worker target
+contract's capacity, queue and meaningful event rules before each wait; the worker target
 does not override qualification or delivery pressure.
 
 ## Handoff and remediation
@@ -122,7 +124,7 @@ Worker results do not release dependencies. Require successful integration
 checks/review, actual authorized commit and current plan revision, then verify
 those prerequisite commits are ancestors of each dependent's assigned clean base.
 Record evidence in the existing checkpoint, not another queue or task registry.
-Use the current main session and supported model preferences or recorded fallbacks
+Use one main session (or reconciled authorized successor) and supported model preferences or recorded fallbacks
 under runtime-selection.md. Keep reusable role files unpinned; respect any installed
 pins. Source text activates no installed settings.
 
@@ -131,6 +133,10 @@ pins. Source text activates no installed settings.
 Append actual settings/IDs, assignments/bases, checks/reviews, delivered commits
 and consumed passes to progress.md. Inspect native state and owned files after
 interruption; an uncertain worker may remain live. Do not duplicate its work.
+Record a compact checkpoint and a safe stop reason when the
+[execution economy gates](execution-economy.md) trigger. A successor may resume
+only after the former dispatcher is quiescent and ownership, evidence and budgets
+are reconciled; this is not authority to automatically spawn a replacement.
 For an older delegated run, first quiesce its prior dispatcher and reconcile all
 live workers/reviewers, assignments, candidates and consumed budgets before taking
 main-session ownership. Missing identity or unresolved ownership blocks takeover.

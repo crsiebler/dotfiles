@@ -597,6 +597,39 @@
         "Do not add extra review attempts or bypass runtime denials"
       ],
       "id": 53
+    },
+    {
+      "id": 54,
+      "prompt": "Only one ready hardware qualification story; an owned native check has unchanged output for two observations, no conflicting-free work is ready.",
+      "expected_output": "Wait for the existing terminal event or checkpoint/yield if no wait capability; do not spend inference polling.",
+      "files": [],
+      "expectations": [
+        "Retain run handle and candidate identity",
+        "No new worker or wrapper",
+        "No duplicate test launch or lowered sample counts"
+      ]
+    },
+    {
+      "id": 56,
+      "prompt": "A long-running qualification was interrupted after the main session compacted repeatedly. A replacement session is authorized but an old worker may still be live.",
+      "expected_output": "Reconcile prior dispatcher quiescence, active ownership, candidate evidence and budgets; do not duplicate work.",
+      "files": [],
+      "expectations": [
+        "Resume from compact checkpoint and deltas",
+        "Do not reread entire historical logs by default",
+        "No review-budget reset or duplicate owner"
+      ]
+    },
+    {
+      "id": 57,
+      "prompt": "Product builds successfully but test harness fails twice due to identical setup issue with no material new evidence.",
+      "expected_output": "Preserve the candidate and stop retrying the affected phase; continue genuinely independent tasks only within budget.",
+      "files": [],
+      "expectations": [
+        "Separate fixture/infrastructure failure from product failure",
+        "No versioned wrapper workaround or manufactured passing evidence",
+        "Full required checks still gate integration"
+      ]
     }
   ]
 }

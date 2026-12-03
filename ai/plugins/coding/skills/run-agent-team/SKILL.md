@@ -87,7 +87,9 @@ evidence and unknown effective settings
 honestly; never install settings, bypass pins or omit the supplied review contract.
 A file or role label proves no invocation capability. No capability-probe agents.
 
-Keep the current main session for coordination. Preferred models are
+Keep one main session for coordination; rotate only through a reconciled,
+authorized handoff under [execution economy](references/execution-economy.md).
+Preferred models are
 `gpt-6.1-sol` for coordination, `gpt-6-luna` for implementation and `gpt-6-astra`
 for review, conflict analysis, architecture and cross-domain analysis. These are
 preferences, not execution prerequisites. Follow the fallback and explicit-user
@@ -99,6 +101,13 @@ advisor/review/remediation allowances and actual model-use scope. Do not silentl
 switch the main thread's model or install settings.
 A model change does not reset review attempts, add a second gate or grant an
 autonomous retry. Role definitions remain reusable without model pins.
+
+Read [execution economy](references/execution-economy.md) before dispatch and
+qualification. Record a phase budget and compact checkpoint.
+Stop admission on the affected path at the no-progress gate; continue only
+independent eligible work within its phase budget. Do not supervise long
+commands with repeated inference. Use existing deterministic runners and
+terminal receipts, not a second orchestration layer.
 
 Default to a target of up to four implementation workers; honor explicit user
 limits and actual runtime/resource capacity. Apply
