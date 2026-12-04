@@ -119,6 +119,9 @@ defines the native role contract.
   AI configuration only. They require explicit installation authorization. No
   logins, dependency bootstrap, shell setup, or binary installation are included.
   Missing `skills` is a blocker, not permission to download it with `npx`.
+  Make selects the exact Node version in `.nvmrc` through NVM when available;
+  otherwise Node on PATH must match the pin. Install Node and its skills CLI
+  separately; never bootstrap them during AI installation.
   All installation targets require `skills`; retirement requires the tested CLI
   1.5.24. Authorized installation includes automatic retirement of verified managed
   skills in the selected private root and shared `~/.agents/skills`, affecting all
