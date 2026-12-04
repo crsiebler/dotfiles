@@ -7,17 +7,19 @@ PYTHON ?= python3.11
 # AI installation reconciles verified retired skills after installing replacements.
 # Override AI_TARGET=opencode or codex to preview one harness.
 AI_TARGET ?= all
+# Select the repository's Node version in the same shell as the installer.
+AI_INSTALL = bash scripts/with-pinned-node.sh $(PYTHON) scripts/install-ai.py
 preview-ai-cleanup:
 	@$(PYTHON) scripts/install-ai.py $(AI_TARGET) --preview
 
 install-ai:
-	@$(PYTHON) scripts/install-ai.py all
+	@$(AI_INSTALL) all
 
 install-codex:
-	@$(PYTHON) scripts/install-ai.py codex
+	@$(AI_INSTALL) codex
 
 install-opencode:
-	@$(PYTHON) scripts/install-ai.py opencode
+	@$(AI_INSTALL) opencode
 
 validate-ai:
 	@$(PYTHON) scripts/install-ai.py validate
@@ -28,7 +30,7 @@ install-zsh-extensions:
 	@$(PYTHON) scripts/install-zsh-extensions.py
 
 check-install-prerequisites:
-	@$(PYTHON) scripts/install-ai.py opencode --check-prerequisites
+	@$(AI_INSTALL) opencode --check-prerequisites
 
 # Keep mutations in the recipe so even make -j waits for the CLI check.
 install: check-install-prerequisites
