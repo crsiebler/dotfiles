@@ -270,7 +270,12 @@ JSON and local source ownership; command help alone does not prove installation
 or configuration compatibility. CLI failures remain blockers.
 OpenCode installation requires `opencode` 2.x or newer on `PATH`; a version
 preflight rejects V1 before installed writes. Upgrade the executable separately.
-All AI installation targets require `skills` on `PATH` for standalone retirement.
+All AI installation targets select the exact Node.js version in the repository's
+`.nvmrc` using `nvm use` when NVM is available, including non-interactive shells.
+Without NVM, the installed Node version on `PATH` must match the pin. Install
+the pinned Node version and its `skills` CLI separately before running Make;
+the installer does not download tools or change the NVM default. All AI
+installation targets require `skills` on the selected `PATH` for standalone retirement.
 When retirement is planned, CLI 1.5.24 is required for its tested scoped-removal
 contract. Preview does not require or run native CLIs. Missing prerequisites
 are blockers: no `npx` bootstrap, login, dependency installation, or binary install
