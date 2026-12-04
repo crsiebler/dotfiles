@@ -18,13 +18,18 @@ A collection of configuration files for storing user preferences and preserving 
 - Codex installation: a CLI supporting native local plugin marketplaces,
   plugin add/list/remove, and the listing flags used by the installer.
   Prerequisites check capabilities rather than pinning a release number.
-- AI installation/skill retirement: the `skills` CLI already on `PATH`; retirement
-  requires tested version 1.5.24. OpenCode 2.x or newer is required before
+- AI installation/skill retirement: the exact Node.js release in [`.nvmrc`](.nvmrc)
+  and the `skills` CLI installed for that version; retirement requires tested
+  CLI version 1.5.24. OpenCode 2.x or newer is required before
   installing its native V2 configuration; the installer does not upgrade it.
 - Source validation and agent rendering: Python 3.11+. Archival requires POSIX file locks and Git.
 
-The AI installer does not download missing tools. If `skills` is missing, arrange
-an explicitly approved installation; there is no silent `npx` fallback.
+The AI installation targets initialize NVM and run `nvm use` for the repository
+pin in the same shell as the installer. If NVM is unavailable, Node on `PATH`
+must already match `.nvmrc`. When changing Node versions, install the `skills`
+CLI separately for the selected version. The AI installer does not download
+missing tools or change the NVM default; there is no silent `npx` fallback.
+`make validate-ai` and `make preview-ai-cleanup` do not require Node or NVM.
 
 ### Choose an installation scope
 
@@ -52,7 +57,7 @@ The five checkout-local `craft` plugins are `coding`, `reporting`, `researching`
 
 Use a native tool when it adequately handles a simple document read. Production
 skills create files; researching extracts evidence; reporting owns synthesis and
-communication. Each new skill has its own Python requirements and validation guide.
+communication. Each skill documents its own dependency and verification requirements.
 
 All 47 Craft skills link to a bundled `references/requirements.md` describing
 required/optional utilities, installation steps, and availability checks.
@@ -70,7 +75,8 @@ The single harness-agnostic personal policy, [`ai/AGENTS.md`](ai/AGENTS.md), is
 copied byte-for-byte to both user-level `AGENTS.md` destinations. Root
 [`AGENTS.md`](AGENTS.md) remains separate, repository-only guidance.
 GitHub, Exa, and Context7 are globally enabled in both harnesses. Jam is globally
-enabled in Codex. Vercel, Jira/Rovo, PostgreSQL, and Jev remain off by default.
+enabled in Codex. Vercel, Jira/Rovo, PostgreSQL, Jev, and the Docker MCP gateway
+remain off by default.
 AWS and Elastic MCP definitions are intentionally absent from both source configs.
 See the guide for credentials, project opt-in, profiles, and replacement behavior.
 AI installation replaces managed JSON/TOML files exactly from the repository,
@@ -79,8 +85,9 @@ are removed; move desired settings into the sources first. Changed files receive
 timestamped backups. Verify installed files, retain backups for rollback, and
 run `make clean` when installer backups are no longer needed.
 
-For the broader shell setup, `make install` first checks the OpenCode V2 and
-`skills` CLI prerequisites, before any installation steps (including with `-j`).
+For the broader shell setup, `make install` first selects the pinned Node
+version and checks the OpenCode V2 and `skills` CLI prerequisites before any
+installation steps (including with `-j`).
 It then installs missing custom Zsh plugins and the configured theme, copies shell/alias files, creates or
 synchronizes `$HOME/.env`, sets the global Git excludes file, calls
 `install-opencode`. It does **not** install Codex
@@ -386,8 +393,9 @@ for ownership, shared-directory scope, and preserved conflicts.
    review under the [manual removal guide](docs/remove-old-ai-files.md).
    Never delete a whole configuration root to remove backups.
 5. Separately review the obsolete installed command and sprite-agent paths listed
-   in that guide. Renames install no compatibility aliases or automatic cleanup;
-   inventory retired installed assets separately and preserve project artifacts.
+   in that guide. Renames install no compatibility aliases. Only verified managed retirement is
+   automatic; inventory other retired installed assets separately and preserve
+   project artifacts.
 6. Review retained installed AWS/Elastic MCP entries and old PostgreSQL Docker
    fields separately. Back up customizations and approve exact config edits before
    removal; preserve approval rules, active `POSTGRESQL_CONNECTION_STRING`, and
@@ -439,7 +447,12 @@ and Astra review/analysis are preferences with supported fallback to installed
 pins or native defaults. Unknown coordinator model telemetry alone does not block.
 Explicit user model constraints still apply. Generic reviewer with the supplied review-story contract
 retains existing review budgets and session continuation.
-Fill eligible capacity before waiting. Reconcile uncertain prior ownership before
-takeover. See [current workflow entry points](docs/agent-workflows.md) and the
+Use direct execution for small or serial work and delegate substantial independent
+work when eligible. Keep one native resource owner, use deterministic terminal
+receipts for long checks, and stop repeated no-progress attempts within the
+phase budget. Routine work uses staged self-review; high-risk work uses early
+independent review and final integrated delivery uses independent review.
+Reconcile uncertain prior ownership before takeover and resume from a compact
+checkpoint instead of repeating completed work. See [execution economy](ai/plugins/coding/skills/run-agent-team/references/execution-economy.md). See [current workflow entry points](docs/agent-workflows.md) and the
 [historical verification record](docs/agent-team-verification.md) for source-check
 and native-execution limits.
