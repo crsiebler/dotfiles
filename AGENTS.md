@@ -71,10 +71,10 @@ defines the native role contract.
   Global subagent/build defaults must not silently override session selection.
   Explicit runtime profiles remain supported; inheritance is not automatic routing.
   Galena is the source checkout and local verification host. Explicit team sessions
-  use dependency-ready task workers. Paperclip/NCase
-  multi-session management is a separate future project. Controller/application
-  integrations belong in Avengers; Apple integration and external tracker adapters
-  are excluded from this foundation.
+  use dependency-ready task workers. Prefer direct execution for small or serial
+  work and useful native delegation for substantial independent tasks. Follow
+  [execution economy](ai/plugins/coding/skills/run-agent-team/references/execution-economy.md)
+  for phase budgets, terminal receipts, bounded retries, and compact handoffs.
 - `ai/codex/agents/*.toml` is the canonical custom-agent collection (5 roles).
   Copy all sources byte-for-byte to Codex and generate 5 OpenCode Markdown files.
   Keep `sprite-artist` native and OpenCode-only under `ai/opencode/agents/`;
@@ -134,8 +134,9 @@ defines the native role contract.
   current marketplace; preserve current Craft bundles and unrelated plugins.
 - `make install` additionally modifies shell/env/global Git and installs OpenCode but not Codex or global subagents. Never use it as
   a validation command.
-- `make install` first runs `check-install-prerequisites`, checking OpenCode V2
-  and the skills CLI before any mutation, including under parallel make. This
+- `make install` first runs `check-install-prerequisites`, selecting pinned Node
+  and checking OpenCode V2 and the skills CLI before any mutation, including
+  under parallel make. This
   CLI-only check does not replace later source/destination/conflict preflight or
   make the full install transactional. No binary upgrade is implicit. Only then
   run `install-zsh-extensions`: clone only missing custom
@@ -149,7 +150,8 @@ defines the native role contract.
   backups, and obtain scoped approval. `make clean` must not remove plugins/themes.
 - GitHub, Exa, and Context7 are globally enabled in both harnesses. Jam is
   globally enabled in Codex and prompts for every tool. Vercel, Jira/Rovo,
-  PostgreSQL, and Jev require trusted project opt-in. AWS/Elastic MCP definitions
+  PostgreSQL, Jev, and the Docker MCP gateway require trusted project opt-in.
+  AWS/Elastic MCP definitions
   are intentionally absent.
   PostgreSQL uses the built local Node `mcp-suite` server documented in the
   installation guide, not Docker; installation does not clone/build/install it.
@@ -550,6 +552,9 @@ This repository assumes:
 - Standard Unix tools (bash, cp, mkdir, etc.)
 - Python 3.11+ for AI source validation, rendering, and installation;
   `python3` for environment sync
+- Exact Node.js release in `.nvmrc` for Make-driven AI installation and CLI
+  prerequisite checks; NVM is used when available. Validation and retirement
+  preview do not require Node.
 - Codex CLI with native local marketplace and plugin add/list/remove support
   (capability checks, no exact release pin); `skills` CLI for OpenCode skill copies
 - OpenCode 2.x or newer before OpenCode configuration installation; upgrade separately
