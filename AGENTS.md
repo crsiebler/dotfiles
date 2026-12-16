@@ -19,7 +19,7 @@ defines the native role contract.
 - Portable skills live in `ai/plugins/<plugin>/skills/<action>/`. The checkout-local
   `craft` marketplace at `.agents/plugins/marketplace.json` contains `coding`,
   `reporting`, `researching`, `delegating`, and `producing`.
-  `producing` owns `create-audio`, `create-sprites`, `create-gif`, `create-docx`,
+  `producing` owns `create-model`, `rig-model`, `animate-model`, `build-modular-kit`, `create-audio`, `create-sprites`, `create-gif`, `create-docx`,
   `create-pptx`, `create-xlsx`, and `create-pdf`; `coding` owns `create-skill`
   and `create-mcp-server`.
   `researching` owns `read-docx`, `read-pptx`, `read-xlsx`, and `read-pdf` alongside
@@ -27,7 +27,7 @@ defines the native role contract.
   Prefer adequate native tools for simple reads. Resolve bundled resources from
   the loaded skill. Each skill links to `references/requirements.md` for required
   and optional dependencies, installation instructions, and availability checks.
-  Keep the 47-skill [dependency inventory](docs/skill-dependencies.md) aligned with
+  Keep the 51-skill [dependency inventory](docs/skill-dependencies.md) aligned with
   source changes. Core-method additions include operate-systems and assess-controls
   in coding, analyze-data/research-users in researching, plan-product in reporting,
   write-content/design-interface in producing, and prepare-handoff in delegating.
@@ -148,7 +148,10 @@ defines the native role contract.
   No CLI applications or Railway setup are included. AI-only targets stay separate.
   Before manual extension updates/removal, inspect existing copies, retain needed
   backups, and obtain scoped approval. `make clean` must not remove plugins/themes.
-- GitHub, Exa, and Context7 are globally enabled in both harnesses. Jam is
+- GitHub, Exa, and Context7 are globally enabled in both harnesses.
+  Blender Lab MCP is disabled by default. The `new-zion` and `new-zion-engine`
+  project configurations enable the pinned stdio server and allow all Blender
+  tools without per-call approval in both clients. Jam is
   globally enabled in Codex and prompts for every tool. Vercel, Jira/Rovo,
   PostgreSQL, Jev, and the Docker MCP gateway require trusted project opt-in.
   AWS/Elastic MCP definitions

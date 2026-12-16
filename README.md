@@ -50,7 +50,7 @@ The five checkout-local `craft` plugins are `coding`, `reporting`, `researching`
 
 | Purpose | Plugin and skills |
 | --- | --- |
-| Creative assets and document files | `producing`: `create-audio`, `create-sprites`, `create-gif`, `create-docx`, `create-pptx`, `create-xlsx`, `create-pdf` |
+| Creative assets and document files | `producing`: `create-model`, `rig-model`, `animate-model`, `build-modular-kit`, `create-audio`, `create-sprites`, `create-gif`, `create-docx`, `create-pptx`, `create-xlsx`, `create-pdf` |
 | Skill and MCP server authoring | `coding`: `create-skill`, `create-mcp-server`, alongside the existing development workflows |
 | Research and document evidence | `researching`: `search-web`, `read-docx`, `read-pptx`, `read-xlsx`, `read-pdf` |
 | Report content and communication | `reporting`: existing assessment/progress/status workflows |
@@ -59,7 +59,7 @@ Use a native tool when it adequately handles a simple document read. Production
 skills create files; researching extracts evidence; reporting owns synthesis and
 communication. Each skill documents its own dependency and verification requirements.
 
-All 47 Craft skills link to a bundled `references/requirements.md` describing
+All 51 Craft skills link to a bundled `references/requirements.md` describing
 required/optional utilities, installation steps, and availability checks.
 See the [skill dependency audit and inventory](docs/skill-dependencies.md).
 Source updates require an authorized plugin refresh or skill installation before
@@ -77,6 +77,8 @@ copied byte-for-byte to both user-level `AGENTS.md` destinations. Root
 GitHub, Exa, and Context7 are globally enabled in both harnesses. Jam is globally
 enabled in Codex. Vercel, Jira/Rovo, PostgreSQL, Jev, and the Docker MCP gateway
 remain off by default.
+Blender is enabled per project and uses `uvx` and Git to fetch the pinned Blender Lab server on first launch.
+Live scene access requires the [Blender add-on setup](docs/ai-configuration.md#blender-lab-mcp).
 AWS and Elastic MCP definitions are intentionally absent from both source configs.
 See the guide for credentials, project opt-in, profiles, and replacement behavior.
 AI installation replaces managed JSON/TOML files exactly from the repository,

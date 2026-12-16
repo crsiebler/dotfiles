@@ -27,11 +27,15 @@ class OpenCodeV2Test(unittest.TestCase):
             self.assertIsInstance(rule['resource'], str)
             self.assertIn(rule['effect'], ('allow', 'ask', 'deny'))
             self.assertNotIn(rule['action'], ('bash', 'task', 'write', 'patch'))
-        for server in self.config['mcp']['servers'].values():
+        servers = self.config['mcp']['servers']
+        for server in servers.values():
             self.assertIs(type(server['disabled']), bool)
             self.assertNotIn('enabled', server)
-            if 'timeout' in server:
-                self.assertEqual(server['timeout'], {'catalog': 60000, 'execution': 60000})
+        self.assertEqual({name: server['timeout'] for name, server in servers.items()
+                          if 'timeout' in server}, {
+            'blender': {'startup': 120000},
+            'jev': {'catalog': 60000, 'execution': 60000},
+        })
 
     def test_bonsai_preserves_endpoint_limits_timeouts_and_reasoning_field(self):
         self.assertEqual(set(self.config['providers']), {'local'})

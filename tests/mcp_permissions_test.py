@@ -76,6 +76,7 @@ class MCPPermissionsTest(unittest.TestCase):
 
     def test_writes_and_unknown_tools_still_ask(self):
         mutations = {
+            'blender': ['get_objects_summary', 'execute_blender_code', 'execute_blender_code_for_cli'],
             'github': ['issue_write', 'push_files', 'create_or_update_file',
                        'create_branch', 'update_pull_request', 'merge_pull_request',
                        'add_issue_comment', 'pull_request_review_write'],

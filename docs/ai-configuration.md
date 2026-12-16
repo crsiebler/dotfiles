@@ -61,7 +61,7 @@ there are no exclusions or overrides JSON files.
 | `reporting` | `assess-work-item`, `plan-product`, `report-progress`, `report-project-status` |
 | `researching` | `analyze-data`, `read-docx`, `read-pdf`, `read-pptx`, `read-xlsx`, `research-users`, `search-web` |
 | `delegating` | `prepare-handoff`, `use-subagents` |
-| `producing` | `create-audio`, `create-docx`, `create-gif`, `create-pdf`, `create-pptx`, `create-sprites`, `create-xlsx`, `design-interface`, `write-content` |
+| `producing` | `animate-model`, `build-modular-kit`, `create-audio`, `create-docx`, `create-gif`, `create-model`, `create-pdf`, `create-pptx`, `create-sprites`, `create-xlsx`, `design-interface`, `rig-model`, `write-content` |
 
 Use the skill identifier actually advertised by the harness; do not guess Codex
 namespace syntax or cached installation paths. Resolve bundled resources from
@@ -70,7 +70,7 @@ instruction to log in during installation.
 
 Every Craft skill links to its bundled `references/requirements.md`. Read it
 before selecting external utilities or running helpers. The
-[dependency audit](skill-dependencies.md) inventories all 47 skills and explains
+[dependency audit](skill-dependencies.md) inventories all 51 skills and explains
 setup, authorization, and availability checks. AI installation copies these
 instructions; it does not install Python packages, CLIs, browsers, renderers,
 model weights, or provider authentication.
@@ -97,7 +97,7 @@ routing or behavioral quality.
 The five custom roles are researcher, planner, reviewer, auditor and operator.
 Implementation uses the main session or native execution agents: Codex worker or
 OpenCode general for delegated work, with matching skills and task contracts.
-The existing five plugins contain 47 skills. Select roles by responsibility and
+The existing five plugins contain 51 skills. Select roles by responsibility and
 load specialized knowledge from the relevant skill, without aliases or automatic dispatch.
 Only auditor retains read-only metadata; reviewer supports scoped verification.
 The main session owns coordination. See
@@ -432,6 +432,7 @@ to write external state.
 | `github` | Enabled globally | `GITHUB_MCP_TOKEN`; hosted GitHub MCP |
 | `exa` | Enabled globally | `EXA_API_KEY`; hosted Exa MCP |
 | `context7` | Enabled globally | `CONTEXT7_API_KEY`; hosted Context7 MCP |
+| `blender` | Disabled | Local Blender Lab MCP via `uvx`, with the MCP add-on in Blender 5.1 or newer |
 | `jam` | Enabled globally in Codex | [Jam OAuth](https://jam.dev/docs/jam-mcp); hosted Jam MCP |
 | `vercel` | Disabled | Vercel MCP OAuth; hosted Vercel MCP |
 | `jira` | Disabled | Atlassian Rovo v2 OAuth; `ATLASSIAN_CLOUD_ID` is site context |
@@ -460,6 +461,7 @@ starting them or downloading their runtime packages.
 | PostgreSQL | `check_dangerous_operations_allowed` | `execute_query` and unknown tools |
 | Chrome DevTools, Playwright, Jam (OpenCode) | All tools when the connection is enabled | No MCP tool-level prompts |
 | Jam (Codex) | None | Every tool, including reads |
+| Blender (both clients) | All Blender tools in `new-zion` and `new-zion-engine` | Personal defaults prompt if the server is enabled elsewhere |
 | ElevenLabs | None | Every tool, including reads |
 
 GitHub/Jira/PostgreSQL use default `ask` in OpenCode and `prompt` in Codex, with
@@ -526,6 +528,45 @@ OAuth flow; no Vercel token is stored in either source configuration. The server
 can manage projects and deployments, so every Vercel tool retains an approval
 prompt in both harnesses. Authenticate through the harness after restarting it;
 configuration alone does not establish account access or authorize mutations.
+
+### Blender Lab MCP
+
+The personal defaults disable Blender. The `new-zion` and `new-zion-engine`
+project configurations enable it for both clients and allow all Blender tools,
+including Python execution. Codex sets the Blender server's
+`default_tools_approval_mode` to `approve`. OpenCode allows the `blender_*`
+action in the project permissions. When enabled,
+both clients launch the official Blender Lab v1.0.3 server over
+stdio. The first launch needs `uvx`, Git, and network access to fetch the pinned
+source and its Python dependencies. For live scene access, install the matching
+Blender Lab MCP add-on in Blender 5.1 or newer. In its preferences, start the
+bridge on loopback with the intended scene open. The bridge executes Python with
+the Blender process's access. After reloading the client, request
+`get_objects_summary` to verify the connection without editing the scene.
+[Blender Lab installation](https://www.blender.org/lab/mcp-server/) ·
+[Server release](https://projects.blender.org/lab/blender_mcp/src/tag/v1.0.3)
+
+The producing plugin provides [create-model](../ai/plugins/producing/skills/create-model/SKILL.md)
+for editable geometry and [animate-model](../ai/plugins/producing/skills/animate-model/SKILL.md)
+for motion on an existing model. [rig-model](../ai/plugins/producing/skills/rig-model/SKILL.md) handles skeletons, weights and sockets.
+[build-modular-kit](../ai/plugins/producing/skills/build-modular-kit/SKILL.md) handles snapping and assembled environment pieces.
+These skills read the active project's asset contract.
+Each also supports an isolated Blender executable for file-based work.
+
+On 2026-11-20 `create-model` and `animate-model` passed the create-skill validator and package
+round-trip. Disposable Blender 5.3 background scenes exercised these checks:
+
+| Case | Observed after reopening |
+| --- | --- |
+| Keyed table exported as a static GLB | 1.2 m width, floor origin and contact, one object and material slot, zero animation clips |
+| Hinged hatch | One named clip spanning 24 intervals at 24 fps, with 0°, 70°, and 0° poses at the start, midpoint, and end |
+| Skinned mesh | Both actions retained target slots in the editable file. The GLB contained one skin and the selected clip. Three imported bone poses matched. |
+
+The first active-actions export produced a different clip name than expected.
+Setting the exporter's merged clip name and repeating the import passed. A
+separate planning exercise covered a shared scene, an existing walk action,
+a pixel-art request and a missing rig. Live Blender MCP, visual quality and
+target-engine import were outside these authoring checks.
 
 ### Trusted project opt-in
 

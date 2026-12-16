@@ -2,13 +2,13 @@
 
 ## Scope and findings
 
-This source audit covers all 47 repository-owned Craft skills under
+This source audit covers all 51 repository-owned Craft skills under
 `ai/plugins/*/skills/*/`. It examines skill entry points, supporting references,
 shipped helper imports/subprocesses, and declared Python requirements. It does
 not modify or inventory installed vendor skills, authenticate providers, install
 utilities, provision models, or establish live integration compatibility.
 
-All 47 bundles contain a linked references/requirements.md that travels with
+All 51 bundles contain a linked references/requirements.md that travels with
 the installed bundle. The standards and core-method additions are instruction-only;
 project execution uses the target project's declared toolchain. Existing Python
 pins and historical tested-environment records are preserved.
@@ -77,6 +77,10 @@ are bundled pins, not recommendations to upgrade another project.
 | producing / [create-gif](../ai/plugins/producing/skills/create-gif/references/requirements.md) | Python 3.11+; Pillow 12.3.0 | Image provider only for requested generated frames |
 | producing / [create-pdf](../ai/plugins/producing/skills/create-pdf/references/requirements.md) | Python 3.11+; ReportLab 4.4.9, pypdf 6.10.0, Pillow 12.3.0; supplied font input | Poppler raster previews; licensed font with required glyph coverage |
 | producing / [create-pptx](../ai/plugins/producing/skills/create-pptx/references/requirements.md) | Python 3.11+; python-pptx 1.0.2, Pillow 12.3.0 | PowerPoint/LibreOffice, fonts, Poppler for visual inspection |
+| producing / [rig-model](../ai/plugins/producing/skills/rig-model/references/requirements.md) | None for planning | Blender for skinning and pose checks, project importer for engine compatibility |
+| producing / [build-modular-kit](../ai/plugins/producing/skills/build-modular-kit/references/requirements.md) | None for planning | Blender for assembly and round-trip checks, target engine for traversal |
+| producing / [create-model](../ai/plugins/producing/skills/create-model/references/requirements.md) | None for planning | Blender Lab MCP or a Blender binary for authoring and round-trip checks, target importer for engine integration |
+| producing / [animate-model](../ai/plugins/producing/skills/animate-model/references/requirements.md) | None for planning | Editable rig or articulated model and Blender MCP or a Blender binary, target importer for playback verification |
 | producing / [create-sprites](../ai/plugins/producing/skills/create-sprites/references/requirements.md) | None for planning/supplied assets | Available native image tool or OpenCode V2/opencode-img/provider API key for generation; Godot only for integration |
 | producing / [create-xlsx](../ai/plugins/producing/skills/create-xlsx/references/requirements.md) | Python 3.11+; XlsxWriter 3.2.9, openpyxl 3.1.5 | Excel/LibreOffice for recalculation/rendering |
 | reporting / [assess-work-item](../ai/plugins/reporting/skills/assess-work-item/references/requirements.md) | None for supplied context | GitHub tools or installed gh fallback; Jira/Rovo connector; Git |

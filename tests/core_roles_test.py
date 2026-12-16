@@ -79,7 +79,7 @@ class CoreRolesTest(unittest.TestCase):
 
     def test_skills_and_dependencies_are_unique_and_indexed(self):
         skills = list(PLUGINS.glob('*/skills/*/SKILL.md'))
-        self.assertEqual(47, len(skills))
+        self.assertEqual(51, len(skills))
         names = []
         inventory = (ROOT / 'docs/skill-dependencies.md').read_text()
         for source in skills:

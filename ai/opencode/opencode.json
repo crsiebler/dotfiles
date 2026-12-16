@@ -13,6 +13,19 @@
     },
     "mcp": {
         "servers": {
+            "blender": {
+                "command": [
+                    "uvx",
+                    "--from",
+                    "git+https://projects.blender.org/lab/blender_mcp.git@2cea8d566dde07fbac28a61d698909d69724e853#subdirectory=mcp",
+                    "blender-mcp"
+                ],
+                "disabled": true,
+                "timeout": {
+                    "startup": 120000
+                },
+                "type": "local"
+            },
             "chrome": {
                 "command": [
                     "npx",
@@ -124,6 +137,11 @@
     },
     "model": "openai/gpt-6-astra",
     "permissions": [
+        {
+            "action": "blender_*",
+            "effect": "ask",
+            "resource": "*"
+        },
         {
             "action": "chrome_*",
             "effect": "allow",
