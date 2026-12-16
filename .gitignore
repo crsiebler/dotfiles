@@ -8,3 +8,7 @@ Thumbs.db
 
 # Python cache files
 __pycache__/
+
+# Local tool caches
+/tests/node-compile-cache/
+/xcrun_db

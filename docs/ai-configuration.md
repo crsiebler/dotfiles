@@ -14,7 +14,7 @@ and connection setup are separate, explicitly authorized operations.
 - [Skill dependencies and setup](skill-dependencies.md)
 - [Installation and replacement behavior](#installation-and-replacement-behavior)
 - [Connecting applications](#connecting-applications)
-- [Local Bonsai 2 installation and OpenCode setup](local-bonsai.md)
+- [Local Bonsai 2.5 installation and OpenCode setup](local-bonsai.md)
 - [Native agents and workflow review](#native-agents-and-workflow-review)
 - [Validation and manual evaluation](#validation-and-manual-evaluation)
 - [Troubleshooting and rollback](#troubleshooting-and-rollback)
@@ -28,6 +28,7 @@ and connection setup are separate, explicitly authorized operations.
 | `ai/plugins/<plugin>/skills/<action>/` | Portable skill bodies, scripts, and references |
 | `ai/AGENTS.md` | Single harness-agnostic personal policy; copied byte-for-byte to `AGENTS.md` in both user configuration roots |
 | `ai/codex/config.toml` | Managed Codex defaults and MCP connections |
+| `ai/codex/optional/homeassistant.toml` | Appended to the installed Codex config when the private MCP URL is supplied |
 | `ai/codex/rules/dotfiles.rules` | Managed Codex command-prefix rules |
 | `ai/opencode/{opencode.json,cli.json}` | OpenCode V2 server configuration and CLI settings with built-in notifications |
 | `ai/codex/agents/*.toml` | 5 canonical custom-agent sources; all copied unchanged to Codex, Markdown generated for OpenCode |
@@ -61,7 +62,7 @@ there are no exclusions or overrides JSON files.
 | `reporting` | `assess-work-item`, `plan-product`, `report-progress`, `report-project-status` |
 | `researching` | `analyze-data`, `read-docx`, `read-pdf`, `read-pptx`, `read-xlsx`, `research-users`, `search-web` |
 | `delegating` | `prepare-handoff`, `use-subagents` |
-| `producing` | `create-audio`, `create-docx`, `create-gif`, `create-pdf`, `create-pptx`, `create-sprites`, `create-xlsx`, `design-interface`, `write-content` |
+| `producing` | `animate-model`, `build-modular-kit`, `create-audio`, `create-docx`, `create-gif`, `create-model`, `create-pdf`, `create-pptx`, `create-sprites`, `create-xlsx`, `design-interface`, `rig-model`, `write-content` |
 
 Use the skill identifier actually advertised by the harness; do not guess Codex
 namespace syntax or cached installation paths. Resolve bundled resources from
@@ -70,7 +71,7 @@ instruction to log in during installation.
 
 Every Craft skill links to its bundled `references/requirements.md`. Read it
 before selecting external utilities or running helpers. The
-[dependency audit](skill-dependencies.md) inventories all 47 skills and explains
+[dependency audit](skill-dependencies.md) inventories all 51 skills and explains
 setup, authorization, and availability checks. AI installation copies these
 instructions; it does not install Python packages, CLIs, browsers, renderers,
 model weights, or provider authentication.
@@ -97,7 +98,7 @@ routing or behavioral quality.
 The five custom roles are researcher, planner, reviewer, auditor and operator.
 Implementation uses the main session or native execution agents: Codex worker or
 OpenCode general for delegated work, with matching skills and task contracts.
-The existing five plugins contain 47 skills. Select roles by responsibility and
+The existing five plugins contain 51 skills. Select roles by responsibility and
 load specialized knowledge from the relevant skill, without aliases or automatic dispatch.
 Only auditor retains read-only metadata; reviewer supports scoped verification.
 The main session owns coordination. See
@@ -108,6 +109,18 @@ Source changes do not activate installed roles or skills; installation remains
 separately authorized.
 
 ### UI verification backends
+
+Both harnesses load the CLI preference from the [shared agent instructions](../ai/AGENTS.md).
+The CLI runs through the existing shell tool. On Galena, a noninteractive shell
+can use the installed Node 24.18.0 copy directly:
+
+```sh
+PATH="$HOME/.nvm/versions/node/v24.18.0/bin:$PATH" playwright-cli --version
+```
+
+Use the same PATH prefix for browser commands if the shell needs it. If the
+Node version changes, locate the installed CLI as described in the shared
+instructions.
 
 The [verify-interface skill](../ai/plugins/coding/skills/verify-interface/SKILL.md)
 defaults to Google Chrome and prefers an available Playwright CLI for routine web
@@ -357,13 +370,14 @@ execution remains subject to the active sandbox and approval policy. Existing
 rules can impose more restrictive decisions.
 Source changes do not activate these rules; installation requires separate authority.
 
-Managed JSON/TOML files replace installed files byte-for-byte. This applies to
+Managed JSON/TOML files replace installed settings. This applies to
 Codex `config.toml` and OpenCode V2 `opencode.json` and `cli.json`.
 The repository is authoritative: installed-only providers, models, profiles,
 MCP settings, and custom overrides are removed from these files on installation.
 Keep desired settings and permission restrictions in the repository sources before
-installing. Environment references remain references; the installer does not
-substitute secret values into configuration.
+installing. The installer preserves native references like `{env:GITHUB_MCP_TOKEN}`
+and `bearer_token_env_var`. Only explicit [installation placeholders](#private-installation-values)
+expand into literal values.
 
 Before managed writes, installation accepts only the source's exact read-tool
 exceptions within protected MCP namespaces. It refuses other overlapping OpenCode
@@ -406,6 +420,43 @@ Broad `make install` modifies shell files, `.env` and global Git settings and
 installs OpenCode configuration. It does not install/upgrade CLI binaries, Codex
 configuration or global subagents.
 
+### Private installation values
+
+To enable Home Assistant in Codex on one machine, use the **Main URL** from
+Home Assistant under **Settings → System → AI → Model Context Protocol**.
+
+1. Add the following export to your private `$HOME/.env`, replacing the example
+   host. Keep this file readable only by you (`chmod 600 "$HOME/.env"`).
+   Use the HTTPS `/api/mcp` URL without embedded credentials, query or fragment.
+
+   ```sh
+   export DOTFILES_HOMEASSISTANT_MCP_URL='https://home.example.invalid/api/mcp'
+   ```
+
+2. Open a fresh interactive Zsh session to load the export. Run `make validate-ai`
+   and then `make install-codex` from the checkout when ready to install.
+   `make install-ai` includes the same Codex step. A blank or unset URL omits
+   the Home Assistant block on that install, including on a reinstall.
+3. Run `codex mcp login homeassistant` and complete OAuth in your browser.
+   Restart Codex and check `/mcp`. The installed server prompts for each tool.
+   [Home Assistant MCP setup](https://www.home-assistant.io/integrations/mcp_server/)
+
+For another private string, add a blank `export DOTFILES_NAME=` to
+`env/.env.example` and put `"{{DOTFILES_NAME}}"` in a managed JSON or TOML
+value. Use a complete double-quoted string, including in lists. Keys, comments
+and partial strings are invalid locations. Names after `DOTFILES_` start with
+an uppercase letter and use uppercase letters, digits and underscores.
+The AI installer reads exports from its environment, escapes them once, and
+checks the resulting config before writing managed files. Missing or blank
+required values stop installation. `make validate-ai` checks template syntax
+with dummy values and requires no private exports.
+
+This applies to Codex `config.toml` and `*.config.toml` profiles, and OpenCode
+`opencode.json` and `cli.json`. Prefer native environment references or OAuth
+for tokens. Rendered strings are plaintext in the installed files and may also
+appear in timestamped backups. Keep both outside Git. After rotating a value,
+reload your exports, reinstall, and follow the [backup cleanup steps](../README.md#removing-backup-files).
+
 ## Connecting applications
 
 Connection definitions are not authenticated sessions. Use the installed
@@ -420,7 +471,9 @@ to write external state.
 | `github` | Enabled globally | `GITHUB_MCP_TOKEN`; hosted GitHub MCP |
 | `exa` | Enabled globally | `EXA_API_KEY`; hosted Exa MCP |
 | `context7` | Enabled globally | `CONTEXT7_API_KEY`; hosted Context7 MCP |
+| `blender` | Disabled | Local Blender Lab MCP via `uvx`, with the MCP add-on in Blender 5.1 or newer |
 | `jam` | Enabled globally in Codex | [Jam OAuth](https://jam.dev/docs/jam-mcp); hosted Jam MCP |
+| `homeassistant` | Codex opt-in via `DOTFILES_HOMEASSISTANT_MCP_URL` | Home Assistant OAuth |
 | `vercel` | Disabled | Vercel MCP OAuth; hosted Vercel MCP |
 | `jira` | Disabled | Atlassian Rovo v2 OAuth; `ATLASSIAN_CLOUD_ID` is site context |
 | `postgresql` | Disabled | Project least-privilege database URI and built local Node `mcp-suite` server |
@@ -448,6 +501,8 @@ starting them or downloading their runtime packages.
 | PostgreSQL | `check_dangerous_operations_allowed` | `execute_query` and unknown tools |
 | Chrome DevTools, Playwright, Jam (OpenCode) | All tools when the connection is enabled | No MCP tool-level prompts |
 | Jam (Codex) | None | Every tool, including reads |
+| Home Assistant (Codex) | None | Every tool, including reads |
+| Blender (both clients) | All Blender tools in `new-zion` and `new-zion-engine` | Personal defaults prompt if the server is enabled elsewhere |
 | ElevenLabs | None | Every tool, including reads |
 
 GitHub/Jira/PostgreSQL use default `ask` in OpenCode and `prompt` in Codex, with
@@ -514,6 +569,45 @@ OAuth flow; no Vercel token is stored in either source configuration. The server
 can manage projects and deployments, so every Vercel tool retains an approval
 prompt in both harnesses. Authenticate through the harness after restarting it;
 configuration alone does not establish account access or authorize mutations.
+
+### Blender Lab MCP
+
+The personal defaults disable Blender. The `new-zion` and `new-zion-engine`
+project configurations enable it for both clients and allow all Blender tools,
+including Python execution. Codex sets the Blender server's
+`default_tools_approval_mode` to `approve`. OpenCode allows the `blender_*`
+action in the project permissions. When enabled,
+both clients launch the official Blender Lab v1.0.3 server over
+stdio. The first launch needs `uvx`, Git, and network access to fetch the pinned
+source and its Python dependencies. For live scene access, install the matching
+Blender Lab MCP add-on in Blender 5.1 or newer. In its preferences, start the
+bridge on loopback with the intended scene open. The bridge executes Python with
+the Blender process's access. After reloading the client, request
+`get_objects_summary` to verify the connection without editing the scene.
+[Blender Lab installation](https://www.blender.org/lab/mcp-server/) ·
+[Server release](https://projects.blender.org/lab/blender_mcp/src/tag/v1.0.3)
+
+The producing plugin provides [create-model](../ai/plugins/producing/skills/create-model/SKILL.md)
+for editable geometry and [animate-model](../ai/plugins/producing/skills/animate-model/SKILL.md)
+for motion on an existing model. [rig-model](../ai/plugins/producing/skills/rig-model/SKILL.md) handles skeletons, weights and sockets.
+[build-modular-kit](../ai/plugins/producing/skills/build-modular-kit/SKILL.md) handles snapping and assembled environment pieces.
+These skills read the active project's asset contract.
+Each also supports an isolated Blender executable for file-based work.
+
+On 2026-11-20 `create-model` and `animate-model` passed the create-skill validator and package
+round-trip. Disposable Blender 5.3 background scenes exercised these checks:
+
+| Case | Observed after reopening |
+| --- | --- |
+| Keyed table exported as a static GLB | 1.2 m width, floor origin and contact, one object and material slot, zero animation clips |
+| Hinged hatch | One named clip spanning 24 intervals at 24 fps, with 0°, 70°, and 0° poses at the start, midpoint, and end |
+| Skinned mesh | Both actions retained target slots in the editable file. The GLB contained one skin and the selected clip. Three imported bone poses matched. |
+
+The first active-actions export produced a different clip name than expected.
+Setting the exporter's merged clip name and repeating the import passed. A
+separate planning exercise covered a shared scene, an existing walk action,
+a pixel-art request and a missing rig. Live Blender MCP, visual quality and
+target-engine import were outside these authoring checks.
 
 ### Trusted project opt-in
 

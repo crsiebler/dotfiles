@@ -1,0 +1,4 @@
+[mcp_servers.homeassistant]
+url = "{{DOTFILES_HOMEASSISTANT_MCP_URL}}"
+enabled = true
+default_tools_approval_mode = "prompt"

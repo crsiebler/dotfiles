@@ -57,9 +57,9 @@ default-agent retry was rejected by automatic approval review; it was not run.
 The native restricted-session test supplied a safe supported alternative without
 altering existing agent definitions, settings or integrations.
 
-For ordinary use, start `bash scripts/serve-nemotron.sh` from this checkout and
-select `tensorfold/nemotron-lightning` in OpenCode. Your configured default model,
-Bonsai provider and permission settings remain unchanged.
+For ordinary use today, start `tensorfold-nemotron` and select
+`local/nemotron-lightning` in OpenCode. The current launcher shares port 8081
+with Bonsai.
 
 ## Preservation and backups
 

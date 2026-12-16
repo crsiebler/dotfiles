@@ -36,7 +36,7 @@ OPENCODE = ROOT / 'ai/opencode/opencode.json'
 EXAMPLE = ROOT / 'env/.env.example'
 GLOBAL = {'github', 'exa', 'context7'}
 CODEX_GLOBAL = GLOBAL | {'jam'}
-OPT_IN = {'jira', 'postgresql', 'docker', 'jev', 'vercel'}
+OPT_IN = {'jira', 'postgresql', 'docker', 'jev', 'vercel', 'blender'}
 POSTGRESQL_PATH = (
     '/Repositories/mcp-suite/servers/postgresql/dist/servers/postgresql/src/index.js'
 )
@@ -137,6 +137,18 @@ class MCPConfigurationTest(unittest.TestCase):
                 self.assertEqual(parse_qs(exa.query), {'tools': [
                     'web_search_exa,web_fetch_exa,agent_run,web_search_advanced_exa'
                 ]})
+
+    def test_blender_uses_same_pinned_lab_server_over_stdio(self):
+        codex = self.servers['codex']['blender']
+        opencode = self.servers['opencode']['blender']
+        self.assertEqual(opencode['type'], 'local')
+        self.assertEqual([codex['command'], *codex['args']], opencode['command'])
+        launcher, option, source, executable = opencode['command']
+        self.assertEqual((launcher, option, executable), ('uvx', '--from', 'blender-mcp'))
+        self.assertRegex(source, r'^git\+https://projects\.blender\.org/lab/'
+                                 r'blender_mcp\.git@[0-9a-f]{40}#subdirectory=mcp$')
+        self.assertEqual(codex['default_tools_approval_mode'], 'prompt')
+        self.assertFalse(codex.get('tools'))
 
     def test_docker_mcp_gateway_is_disabled_and_uses_stdio(self):
         for harness in self.servers:

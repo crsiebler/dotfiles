@@ -37,8 +37,8 @@ install: check-install-prerequisites
 	$(MAKE) install-zsh-extensions
 	@if [ -f ~/.zshrc ]; then cp ~/.zshrc ~/.zshrc.backup.$$(date +%Y%m%d_%H%M%S); fi
 	for file in $(FILES); do cp -f $$file ~/; done
-	@if [ ! -f $$HOME/.env ]; then \
-	  cp env/.env.example $$HOME/.env; \
+	@if [ ! -f "$$HOME/.env" ]; then \
+	  umask 077 && cp env/.env.example "$$HOME/.env" || exit 1; \
 	  echo "Copied env/.env.example to $$HOME/.env. Please edit this file to add your secrets."; \
 	else \
 	  echo "$$HOME/.env already exists. Synchronizing environment keys..."; \

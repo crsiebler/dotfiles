@@ -50,6 +50,25 @@ network_access = false
 exclude_tmpdir_env_var = true
 exclude_slash_tmp = true
 
+# Allow these checkouts to load their project-local configuration.
+[projects."/Users/corysiebler/Repositories/new-zion"]
+trust_level = "trusted"
+
+[projects."/Users/corysiebler/Repositories/new-zion-engine"]
+trust_level = "trusted"
+
+[mcp_servers.blender]
+# Blender Lab v1.0.3. Use the official Git source for this executable name.
+command = "uvx"
+args = [
+    "--from",
+    "git+https://projects.blender.org/lab/blender_mcp.git@2cea8d566dde07fbac28a61d698909d69724e853#subdirectory=mcp",
+    "blender-mcp",
+]
+enabled = false
+startup_timeout_sec = 120
+default_tools_approval_mode = "prompt"
+
 [mcp_servers.github]
 url = "https://api.githubcopilot.com/mcp/"
 enabled = true

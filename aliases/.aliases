@@ -10,7 +10,7 @@ mkcd() {
 # Serve the local Bonsai model using the isolated uv-tool installation.
 mlx-bonsai() {
   mlx_vlm.server \
-    --model "$HOME/Models/bonsai-2-mlx" \
+    --model "$HOME/Models/bonsai-25-mlx" \
     --host 127.0.0.1 --port 8081 \
     --max-num-seqs 1 \
     --prefill-step-size 512 \
@@ -20,6 +20,9 @@ mlx-bonsai() {
     --thinking-budget 4096 \
     "$@"
 }
+
+# Start the pinned Nemotron server from any directory.
+alias tensorfold-nemotron='bash "${DOTFILES_DIR:-$HOME/Repositories/dotfiles}/scripts/serve-nemotron.sh"'
 
 alias hs='history | grep'
 

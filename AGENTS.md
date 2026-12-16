@@ -19,7 +19,7 @@ defines the native role contract.
 - Portable skills live in `ai/plugins/<plugin>/skills/<action>/`. The checkout-local
   `craft` marketplace at `.agents/plugins/marketplace.json` contains `coding`,
   `reporting`, `researching`, `delegating`, and `producing`.
-  `producing` owns `create-audio`, `create-sprites`, `create-gif`, `create-docx`,
+  `producing` owns `create-model`, `rig-model`, `animate-model`, `build-modular-kit`, `create-audio`, `create-sprites`, `create-gif`, `create-docx`,
   `create-pptx`, `create-xlsx`, and `create-pdf`; `coding` owns `create-skill`
   and `create-mcp-server`.
   `researching` owns `read-docx`, `read-pptx`, `read-xlsx`, and `read-pdf` alongside
@@ -27,7 +27,7 @@ defines the native role contract.
   Prefer adequate native tools for simple reads. Resolve bundled resources from
   the loaded skill. Each skill links to `references/requirements.md` for required
   and optional dependencies, installation instructions, and availability checks.
-  Keep the 47-skill [dependency inventory](docs/skill-dependencies.md) aligned with
+  Keep the 51-skill [dependency inventory](docs/skill-dependencies.md) aligned with
   source changes. Core-method additions include operate-systems and assess-controls
   in coding, analyze-data/research-users in researching, plan-product in reporting,
   write-content/design-interface in producing, and prepare-handoff in delegating.
@@ -110,8 +110,9 @@ defines the native role contract.
   preferences. AI installation must not provision models. Existing game
   installations are not automatically moved or removed. No chat-provider entry
   is added for an audio-only model.
-- Managed AI JSON/TOML files are replaced byte-for-byte, not merged: Codex
-  `config.toml` and OpenCode V2 `opencode.json` and `cli.json`. Keep desired local settings
+- Managed AI JSON/TOML files replace installed settings. Preserve source bytes
+  except for [explicit private placeholders](docs/ai-configuration.md#private-installation-values)
+  and the optional Home Assistant MCP fragment. Keep desired local settings
   and permission restrictions in source before installation. Preserve preflight
   checks and timestamped backups. After installation, verify the installed files,
   retain needed rollback copies outside cleanup locations before `make clean`.
@@ -148,7 +149,10 @@ defines the native role contract.
   No CLI applications or Railway setup are included. AI-only targets stay separate.
   Before manual extension updates/removal, inspect existing copies, retain needed
   backups, and obtain scoped approval. `make clean` must not remove plugins/themes.
-- GitHub, Exa, and Context7 are globally enabled in both harnesses. Jam is
+- GitHub, Exa, and Context7 are globally enabled in both harnesses.
+  Blender Lab MCP is disabled by default. The `new-zion` and `new-zion-engine`
+  project configurations enable the pinned stdio server and allow all Blender
+  tools without per-call approval in both clients. Jam is
   globally enabled in Codex and prompts for every tool. Vercel, Jira/Rovo,
   PostgreSQL, Jev, and the Docker MCP gateway require trusted project opt-in.
   AWS/Elastic MCP definitions
@@ -169,15 +173,15 @@ defines the native role contract.
 
 ## Local coding model
 
-Bonsai 2 MLX and the optional TensorFold Nemotron Lightning provider live in
-`ai/opencode/opencode.json`. TensorFold runs separately on loopback port 8082;
+Bonsai 2.5 MLX and TensorFold Nemotron Lightning share OpenCode's `local` provider
+in `ai/opencode/opencode.json`. Run one launcher at a time on loopback port 8081;
 see `docs/local-nemotron.md` for the pinned runtime/checkpoint, measured pilot
 limits and `scripts/serve-nemotron.sh`. Installation does not provision either
 runtime or download weights. Preserve Bonsai and audio assets.
 Runtime installation pins are documented in `docs/local-bonsai.md`; no separate
 local provider profile is needed. The `mlx-bonsai` function in
 `aliases/.aliases` invokes the
-uv-tool executable directly with weights in `~/Models/bonsai-2-mlx`; no Conda
+uv-tool executable directly with weights in `~/Models/bonsai-25-mlx`; no Conda
 environment or checkout path is used. Follow `docs/local-bonsai.md`.
 Installation does not provision this runtime or download weights. Preserve the
 separate audio environment. For cleanup: inventory exact coding model paths,
@@ -450,6 +454,9 @@ zsh -c "source zsh/.zshenv && echo \$JAVA_HOME"
 - Validate URLs and commands before execution
 - Use safe practices for file operations (check existence, permissions)
 - Secrets should go in `$HOME/.env`, which is never tracked by git
+- Keep `env/.env.example` exports blank. Test `{{DOTFILES_NAME}}` substitutions
+  with fixtures only. Installed configurations and backups can contain private
+  values. Keep rollback copies private and use the existing cleanup procedure.
 
 ### Git Workflow
 - Commit related changes together

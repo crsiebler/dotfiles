@@ -50,7 +50,7 @@ The five checkout-local `craft` plugins are `coding`, `reporting`, `researching`
 
 | Purpose | Plugin and skills |
 | --- | --- |
-| Creative assets and document files | `producing`: `create-audio`, `create-sprites`, `create-gif`, `create-docx`, `create-pptx`, `create-xlsx`, `create-pdf` |
+| Creative assets and document files | `producing`: `create-model`, `rig-model`, `animate-model`, `build-modular-kit`, `create-audio`, `create-sprites`, `create-gif`, `create-docx`, `create-pptx`, `create-xlsx`, `create-pdf` |
 | Skill and MCP server authoring | `coding`: `create-skill`, `create-mcp-server`, alongside the existing development workflows |
 | Research and document evidence | `researching`: `search-web`, `read-docx`, `read-pptx`, `read-xlsx`, `read-pdf` |
 | Report content and communication | `reporting`: existing assessment/progress/status workflows |
@@ -59,7 +59,7 @@ Use a native tool when it adequately handles a simple document read. Production
 skills create files; researching extracts evidence; reporting owns synthesis and
 communication. Each skill documents its own dependency and verification requirements.
 
-All 47 Craft skills link to a bundled `references/requirements.md` describing
+All 51 Craft skills link to a bundled `references/requirements.md` describing
 required/optional utilities, installation steps, and availability checks.
 See the [skill dependency audit and inventory](docs/skill-dependencies.md).
 Source updates require an authorized plugin refresh or skill installation before
@@ -77,10 +77,15 @@ copied byte-for-byte to both user-level `AGENTS.md` destinations. Root
 GitHub, Exa, and Context7 are globally enabled in both harnesses. Jam is globally
 enabled in Codex. Vercel, Jira/Rovo, PostgreSQL, Jev, and the Docker MCP gateway
 remain off by default.
+Blender is enabled per project and uses `uvx` and Git to fetch the pinned Blender Lab server on first launch.
+Live scene access requires the [Blender add-on setup](docs/ai-configuration.md#blender-lab-mcp).
 AWS and Elastic MCP definitions are intentionally absent from both source configs.
 See the guide for credentials, project opt-in, profiles, and replacement behavior.
-AI installation replaces managed JSON/TOML files exactly from the repository,
-including Codex configuration and OpenCode companion files. Installed-only settings
+AI installation replaces managed JSON/TOML files from the repository and expands
+[private placeholders](docs/ai-configuration.md#private-installation-values) in memory.
+To opt into Home Assistant MCP, set `DOTFILES_HOMEASSISTANT_MCP_URL` to the
+HTTPS main MCP URL in your private `$HOME/.env` and export it before installing
+Codex. The public template contains only the variable name. Installed-only settings
 are removed; move desired settings into the sources first. Changed files receive
 timestamped backups. Verify installed files, retain backups for rollback, and
 run `make clean` when installer backups are no longer needed.
@@ -197,12 +202,12 @@ By default, `/review-pr` generates a local review report only. When `--post` is 
 
 ## Local Coding Model
 
-Bonsai 2 MLX remains configured alongside an optional TensorFold Nemotron
-Lightning provider. See the
-[setup and verification guide](docs/local-bonsai.md) for the isolated runtime,
-64K starting context and `mlx-bonsai` Zsh shortcut. Select the base configuration's
-Bonsai provider through OpenCode's `/models` menu; no extra profile is required.
-For the optional provider, see the [TensorFold pilot](docs/local-nemotron.md),
+OpenCode’s **Local** provider offers two models on `127.0.0.1:8081`.
+Start `mlx-bonsai` for Bonsai 2.5 27B and select `local/bonsai` in `/models`, or
+start `tensorfold-nemotron` and select `local/nemotron-lightning`. To switch,
+stop the foreground server with Ctrl-C before starting the other launcher.
+See the [Bonsai setup guide](docs/local-bonsai.md) for its isolated MLX runtime.
+See the [TensorFold pilot](docs/local-nemotron.md),
 including measured memory/performance, tool-call limitations, and startup.
 Provisioning is separate from dotfiles installation. For cleanup, inspect exact
 old model paths, stop their users, remove only selected coding caches, and retain
@@ -374,7 +379,8 @@ presentation; OpenCode uses the `skills` CLI. See [automatic retirement](docs/re
 for ownership, shared-directory scope, and preserved conflicts.
 
 1. Verify the installed configuration and copy any backups needed for rollback
-   outside the cleanup locations before running `make clean`.
+   to a private location outside the cleanup paths before running `make clean`.
+   Configs and their backups can contain current and previous private values.
 2. Review the generated backups: `$HOME/.zshrc.backup.<timestamp>`, adjacent
    timestamped AI configuration/agent/command backups, the managed Codex
    `rules/dotfiles.rules.backup.<timestamp>`, timestamped skill and
