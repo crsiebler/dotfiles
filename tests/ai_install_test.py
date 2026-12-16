@@ -118,6 +118,7 @@ class InstallTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'source directory'):
                 m.config_bytes(source, source, {key: url})
             for invalid in ('https://name:sentinel@fixture.invalid/api/mcp',
+                            'https://<host>/api/mcp', 'https://{host}/api/mcp',
                             'http://fixture.invalid/api/mcp', 'https://fixture.invalid/'):
                 with self.assertRaises(ValueError) as error:
                     m.config_bytes(target, source, {key: invalid})

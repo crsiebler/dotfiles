@@ -471,7 +471,7 @@ def validate_homeassistant_url(value):
         url = urlsplit(value)
         valid = (url.scheme == 'https' and url.hostname and url.username is None
                  and url.path == '/api/mcp'
-                 and not re.search(r'[\s\\?#\x00-\x1f\x7f]', value)
+                 and not re.search(r'[\s\\?#<>{}"|^\x00-\x1f\x7f]', value)
                  and url.port != 0)
     except ValueError:
         valid = False
