@@ -20,7 +20,7 @@ fi
 
 exec tensorfold serve "$model" \
   --name nemotron-lightning \
-  --host 127.0.0.1 --port 8082 \
+  --host 127.0.0.1 --port 8081 \
   --context 65536 --max-tokens 8192 \
   --parallel 1 --prompt-cache-gib 0.5 \
   --no-thinking --no-update-check

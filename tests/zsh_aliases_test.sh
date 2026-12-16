@@ -18,4 +18,13 @@ if [[ "$actual" != "$expected" ]]; then
   exit 1
 fi
 
+# Check launcher selection from outside the checkout without starting the model.
+DOTFILES_DIR="$repo_root" zsh -f -c '
+  source "$DOTFILES_DIR/aliases/.aliases"
+  cd /
+  bash() { [[ $# == 1 && "$1" == "$expected" && -r "$1" ]]; }
+  expected="$DOTFILES_DIR/scripts/serve-nemotron.sh"
+  eval tensorfold-nemotron
+'
+
 printf 'Zsh alias regression tests passed.\n'

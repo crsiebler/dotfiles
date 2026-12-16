@@ -169,15 +169,15 @@ defines the native role contract.
 
 ## Local coding model
 
-Bonsai 2 MLX and the optional TensorFold Nemotron Lightning provider live in
-`ai/opencode/opencode.json`. TensorFold runs separately on loopback port 8082;
+Bonsai 2.5 MLX and TensorFold Nemotron Lightning share OpenCode's `local` provider
+in `ai/opencode/opencode.json`. Run one launcher at a time on loopback port 8081;
 see `docs/local-nemotron.md` for the pinned runtime/checkpoint, measured pilot
 limits and `scripts/serve-nemotron.sh`. Installation does not provision either
 runtime or download weights. Preserve Bonsai and audio assets.
 Runtime installation pins are documented in `docs/local-bonsai.md`; no separate
 local provider profile is needed. The `mlx-bonsai` function in
 `aliases/.aliases` invokes the
-uv-tool executable directly with weights in `~/Models/bonsai-2-mlx`; no Conda
+uv-tool executable directly with weights in `~/Models/bonsai-25-mlx`; no Conda
 environment or checkout path is used. Follow `docs/local-bonsai.md`.
 Installation does not provision this runtime or download weights. Preserve the
 separate audio environment. For cleanup: inventory exact coding model paths,

@@ -14,7 +14,7 @@ and connection setup are separate, explicitly authorized operations.
 - [Skill dependencies and setup](skill-dependencies.md)
 - [Installation and replacement behavior](#installation-and-replacement-behavior)
 - [Connecting applications](#connecting-applications)
-- [Local Bonsai 2 installation and OpenCode setup](local-bonsai.md)
+- [Local Bonsai 2.5 installation and OpenCode setup](local-bonsai.md)
 - [Native agents and workflow review](#native-agents-and-workflow-review)
 - [Validation and manual evaluation](#validation-and-manual-evaluation)
 - [Troubleshooting and rollback](#troubleshooting-and-rollback)
@@ -109,7 +109,6 @@ separately authorized.
 
 ### UI verification backends
 
-The [verify-interface skill](../ai/plugins/coding/skills/verify-interface/SKILL.md)
 Both harnesses load the CLI preference from the [shared agent instructions](../ai/AGENTS.md).
 The CLI runs through the existing shell tool. On Galena, a noninteractive shell
 can use the installed Node 24.18.0 copy directly:
@@ -122,6 +121,7 @@ Use the same PATH prefix for browser commands if the shell needs it. If the
 Node version changes, locate the installed CLI as described in the shared
 instructions.
 
+The [verify-interface skill](../ai/plugins/coding/skills/verify-interface/SKILL.md)
 defaults to Google Chrome and prefers an available Playwright CLI for routine web
 checks, while respecting requested backends and authorized existing sessions.
 Its conditional references cover [Playwright CLI](../ai/plugins/coding/skills/verify-interface/references/playwright-cli.md),

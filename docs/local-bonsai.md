@@ -1,27 +1,24 @@
-# Bonsai 2 MLX for OpenCode
+# Bonsai 2.5 MLX for OpenCode
 
-Source configuration updated September 27, 2026 for an M5 Max with 36GB RAM.
-This replaces the former PQ2_0 llama.cpp and Qwen3-Coder provider configurations.
-The uv-tool runtime is installed and its server help command was verified.
-The user reports downloading the weights. Live model verification is pending.
+This setup uses PrismML's Ternary Bonsai 2.5 27B MLX 2-bit weights on Apple
+Silicon. The local profile is configured for an M5 Max with 36 GB RAM.
 
 ## Files and defaults
 
-The October 24 V2 source migration uses `providers.bonsai`,
+The V2 configuration uses `providers.local`,
 `package: aisdk:@ai-sdk/openai-compatible`, and provider `settings` for the
 endpoint and existing timeouts. Model `capabilities` advertise text and tools;
 `compatibility.reasoningField` preserves `reasoning_content`. V1 boolean
 `reasoning` and `temperature` metadata were removed because V2 ignores them;
-this does not change the MLX server generation defaults. V2 live integration
-is still unverified. See [V2 configuration](opencode-v2.md).
+this does not change the MLX server generation defaults. See
+[V2 configuration](opencode-v2.md).
 
-- `ai/opencode/opencode.json`: the preserved local coding provider, `bonsai`, using
-  `http://127.0.0.1:8081/v1` and model ID
-  `prism-ml/Ternary-Bonsai-2-27B-mlx-2bit`.
+- `ai/opencode/opencode.json`: `local/bonsai` uses `http://127.0.0.1:8081/v1`.
+  Its upstream model ID expands to the same local weights path the launcher preloads.
 - `aliases/.aliases`: `mlx-bonsai` foreground server function, no installation logic.
 
-The separate optional [TensorFold Nemotron pilot](local-nemotron.md) uses port
-8082. Stop one model before loading the other on the 36 GiB Mac.
+The [TensorFold Nemotron launcher](local-nemotron.md) shares port 8081.
+Stop one model before loading the other on the 36 GiB Mac.
 
 The provider declares text input, tool calls, and separate `reasoning_content`.
 These declarations require a real streaming/tool-result round-trip test before
@@ -49,16 +46,17 @@ are a manual setup recipe, not something the dotfiles installer executes.
 No Conda environment or checkout-relative launcher is required:
 
 ```sh
-uv tool install --python 3.11 --with "mlx==0.32.2" \
-  --with "transformers==5.14.1" "mlx-vlm==0.7.2"
-hf download prism-ml/Ternary-Bonsai-2-27B-mlx-2bit \
-  --local-dir "$HOME/Models/bonsai-2-mlx"
+uv tool install --python 3.11 --with "mlx==0.32.5" \
+  --with "transformers==5.14.1" "mlx-vlm==0.8.1"
+hf download prism-ml/Ternary-Bonsai-2.5-27B-mlx-2bit \
+  --revision aa432fd0e17612f6684e728d4d3c42b6656bcabb \
+  --local-dir "$HOME/Models/bonsai-25-mlx"
 ```
 
-The pinned packages are `mlx==0.32.2`, `mlx-vlm==0.7.2`, and
+The pinned packages are `mlx==0.32.5`, `mlx-vlm==0.8.1`, and
 `transformers==5.14.1`; transitive dependencies are not locked. Record the resolved
 versions and downloaded Hugging Face snapshot revision when provisioning.
-The model is approximately 8.60GB on disk; allow additional room for dependencies
+The full download is approximately 8.88 GB; allow additional room for dependencies
 and caches. Download the complete model with the separately available `hf` CLI before
 launching; the function loads that local directory. Public weights do not
 require a login.
@@ -80,7 +78,7 @@ mlx-bonsai
 ```
 
 This replaces `mlx-qwen` and invokes `mlx_vlm.server` directly. The only model
-path is `$HOME/Models/bonsai-2-mlx`, independent of where the repository is cloned.
+path is `$HOME/Models/bonsai-25-mlx`, independent of where the repository is cloned.
 Extra arguments are forwarded to the server. The function binds to loopback and
 stays in the foreground; stop it with Ctrl-C when finished, especially before
 loading audio. It starts the model server, not OpenCode.
@@ -93,9 +91,8 @@ unfunction mlx-qwen 2>/dev/null
 source "$HOME/.aliases"
 ```
 
-The local-path server may advertise a different model ID than the original
-Hugging Face identifier in the provider. Inspect `/v1/models` and match the
-OpenCode provider model ID before using the client; this remains unverified.
+The MLX server keys its loaded model by path. The catalog entry sends
+`{env:HOME}/Models/bonsai-25-mlx` after OpenCode expands the home directory.
 
 The provider must also exist in installed OpenCode settings. Repository edits
 do not activate it automatically. A separately authorized installation can copy
@@ -105,15 +102,15 @@ Preserve other providers and permission rules during a scoped installed update.
 After provider activation, from the coding project:
 
 ```sh
-opencode --model bonsai/prism-ml/Ternary-Bonsai-2-27B-mlx-2bit
+opencode --model local/bonsai
 ```
 
 Alternatively, choose Bonsai through `/models`. No separate local profile is
 needed. Reusable roles have no model pins; the separately configured small model
 remains a cloud model, so selecting Bonsai does not make every auxiliary task local. Confirm the active model for local work.
 
-The model card recommends temperature 1.0, top-p 0.95, top-k 20, and min-p 0 for
-thinking mode. Exact sampling forwarding through OpenCode remains unverified.
+The checkpoint's generation config sets temperature 1.0, top-p 0.95, and
+top-k 20. Exact sampling forwarding through OpenCode remains unverified.
 
 ## Verification before daily use
 
@@ -141,10 +138,12 @@ thinking mode. Exact sampling forwarding through OpenCode remains unverified.
 
 - [PrismML pinned requirements](https://github.com/PrismML-Eng/Bonsai-demo/blob/main/scripts/requirements-mlx-vlm.txt)
 - [PrismML server selection](https://github.com/PrismML-Eng/Bonsai-demo/blob/main/scripts/start_mlx_server.sh)
-- [Released native loader](https://github.com/Blaizzy/mlx-vlm/blob/v0.7.2/mlx_vlm/models/prism_hadamard_qwen35/prism_hadamard_qwen35.py)
-- [Released server flags](https://github.com/Blaizzy/mlx-vlm/blob/v0.7.2/mlx_vlm/server/cli.py)
-- [Model card](https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-mlx-2bit)
+- [MLX release](https://pypi.org/project/mlx/0.32.5/)
+- [MLX-VLM release and server options](https://pypi.org/project/mlx-vlm/0.8.1/)
+- [Model card](https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-mlx-2bit)
 
-Source inspection confirms the loader, dependency pins, and launcher flags.
-Static configuration checks do not prove live loading, tool calls, sampling
-forwarding, or long-context fit. There is no standalone repository typecheck.
+On November 26, 2026, the installed runtime loaded Bonsai 2.5 and passed direct
+chat, streamed reasoning, and a structured tool-call round trip. An isolated
+OpenCode V2 session using the installed provider settings read a fixture file
+through `local/bonsai` and returned its contents. Long-context fit and sampling
+forwarding remain unverified.

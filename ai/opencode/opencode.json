@@ -597,9 +597,9 @@
     ],
     "plugins": [],
     "providers": {
-        "bonsai": {
+        "local": {
             "models": {
-                "prism-ml/Ternary-Bonsai-2-27B-mlx-2bit": {
+                "bonsai": {
                     "capabilities": {
                         "input": [
                             "text"
@@ -616,10 +616,33 @@
                         "context": 65536,
                         "output": 8192
                     },
-                    "name": "Ternary Bonsai 2 27B MLX 2-bit"
+                    "modelID": "{env:HOME}/Models/bonsai-25-mlx",
+                    "name": "Ternary Bonsai 2.5 27B MLX 2-bit"
+                },
+                "nemotron-lightning": {
+                    "body": {
+                        "temperature": 0
+                    },
+                    "capabilities": {
+                        "input": [
+                            "text"
+                        ],
+                        "output": [
+                            "text"
+                        ],
+                        "tools": true
+                    },
+                    "compatibility": {
+                        "reasoningField": "reasoning_content"
+                    },
+                    "limit": {
+                        "context": 65536,
+                        "output": 8192
+                    },
+                    "name": "Nemotron 3.5 Lightning 30B-A3B 4-bit"
                 }
             },
-            "name": "Bonsai 2 MLX Local",
+            "name": "Local",
             "package": "aisdk:@ai-sdk/openai-compatible",
             "settings": {
                 "apiKey": "none",
@@ -627,41 +650,6 @@
                 "chunkTimeout": 120000,
                 "headerTimeout": 600000,
                 "timeout": false
-            }
-        },
-        "tensorfold": {
-            "name": "TensorFold Nemotron Local (optional)",
-            "package": "aisdk:@ai-sdk/openai-compatible",
-            "settings": {
-                "apiKey": "none",
-                "baseURL": "http://127.0.0.1:8082/v1",
-                "chunkTimeout": 120000,
-                "headerTimeout": 600000,
-                "timeout": false
-            },
-            "models": {
-                "nemotron-lightning": {
-                    "name": "Nemotron 3.5 Lightning 30B-A3B 4-bit",
-                    "capabilities": {
-                        "input": [
-                            "text"
-                        ],
-                        "output": [
-                            "text"
-                        ],
-                        "tools": true
-                    },
-                    "compatibility": {
-                        "reasoningField": "reasoning_content"
-                    },
-                    "limit": {
-                        "context": 65536,
-                        "output": 8192
-                    }
-                }
-            },
-            "body": {
-                "temperature": 0
             }
         }
     }

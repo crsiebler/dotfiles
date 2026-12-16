@@ -1,9 +1,8 @@
 # Optional TensorFold Nemotron provider
 
 Pilot performed November 12, 2026 on Apple M5 Max, 36 GiB unified memory,
-OpenCode v2.1.4. This adds `tensorfold/nemotron-lightning`; Bonsai's provider,
-launcher, weights and runtime remain unchanged. The default session and title
-models remain cloud models. Selecting Nemotron alone does not make auxiliary
+OpenCode v2.1.4. The current model selector is `local/nemotron-lightning`.
+The default session and title models remain cloud models. Selecting Nemotron alone does not make auxiliary
 requests or remote MCP tools offline.
 
 ## Provisioning and startup
@@ -26,38 +25,41 @@ Download includes the MTP head: 17.25 GiB transferred; `tensorfold info` reports
 `HF_HOME` and serves the exact snapshot directory, avoiding mutable `main`.
 Do not delete the shared cache or Bonsai/audio directories.
 
-From this checkout, after provisioning and checking that port 8082 is free:
+After provisioning, stop Bonsai if it is running, then start the server from
+any directory in Zsh:
 
 ```sh
-bash scripts/serve-nemotron.sh
+tensorfold-nemotron
 ```
 
-This starts a foreground server on `127.0.0.1:8082`, advertising
+The alias uses the checkout at `~/Repositories/dotfiles`. If yours is elsewhere,
+set `DOTFILES_DIR` to its path. From the checkout, you can also run
+`bash scripts/serve-nemotron.sh` directly.
+
+This starts a foreground server on `127.0.0.1:8081`, advertising
 `nemotron-lightning`, with 65,536 total tokens, 8,192 maximum output tokens,
 one stream, a 0.5 GiB prompt cache, thinking disabled and update checks disabled.
 No system memory limits are changed. It does not install or download anything.
 Ctrl-C stops the server; run only one large coding/audio model at a time.
 
-In another terminal, select the optional provider:
+In another terminal, select Nemotron under Local:
 
 ```sh
-opencode run --standalone --model tensorfold/nemotron-lightning \
+opencode run --standalone --model local/nemotron-lightning \
   'Read README.md and summarize the local model setup.'
 ```
 
 Or select it through `/models` in a newly started OpenCode session. A pre-existing
 background service may retain old settings; the pilot used `--standalone` and
-did not restart shared services. Provider sampling sets `temperature: 0` based
+did not restart shared services. Nemotron's model entry sets `temperature: 0` based
 on the successful tool test. Server-direct clients must set temperature
 explicitly to reproduce those measurements; the server default is 1.0.
 
 The installed `~/.config/opencode/opencode.json` was backed up to
 `opencode.json.backup.20261112_232706` alongside it, then changed only by adding
-the TensorFold provider. Parsed comparison against that backup confirmed every
-pre-existing setting was preserved. Source and installed provider definitions
-match. No full AI/shell installation was run. Preserve the backup until satisfied;
-rollback should remove only this provider or reconcile the backup with later
-customizations, rather than blindly replacing newer settings.
+the original TensorFold provider on port 8082. Parsed comparison against that
+pilot backup confirmed every pre-existing setting was preserved at the time.
+The shared Local provider supersedes that configuration.
 
 ## Measured results
 

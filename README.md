@@ -197,12 +197,12 @@ By default, `/review-pr` generates a local review report only. When `--post` is 
 
 ## Local Coding Model
 
-Bonsai 2 MLX remains configured alongside an optional TensorFold Nemotron
-Lightning provider. See the
-[setup and verification guide](docs/local-bonsai.md) for the isolated runtime,
-64K starting context and `mlx-bonsai` Zsh shortcut. Select the base configuration's
-Bonsai provider through OpenCode's `/models` menu; no extra profile is required.
-For the optional provider, see the [TensorFold pilot](docs/local-nemotron.md),
+OpenCode’s **Local** provider offers two models on `127.0.0.1:8081`.
+Start `mlx-bonsai` for Bonsai 2.5 27B and select `local/bonsai` in `/models`, or
+start `tensorfold-nemotron` and select `local/nemotron-lightning`. To switch,
+stop the foreground server with Ctrl-C before starting the other launcher.
+See the [Bonsai setup guide](docs/local-bonsai.md) for its isolated MLX runtime.
+See the [TensorFold pilot](docs/local-nemotron.md),
 including measured memory/performance, tool-call limitations, and startup.
 Provisioning is separate from dotfiles installation. For cleanup, inspect exact
 old model paths, stop their users, remove only selected coding caches, and retain
