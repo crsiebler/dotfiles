@@ -28,6 +28,7 @@ and connection setup are separate, explicitly authorized operations.
 | `ai/plugins/<plugin>/skills/<action>/` | Portable skill bodies, scripts, and references |
 | `ai/AGENTS.md` | Single harness-agnostic personal policy; copied byte-for-byte to `AGENTS.md` in both user configuration roots |
 | `ai/codex/config.toml` | Managed Codex defaults and MCP connections |
+| `ai/codex/optional/homeassistant.toml` | Appended to the installed Codex config when the private MCP URL is supplied |
 | `ai/codex/rules/dotfiles.rules` | Managed Codex command-prefix rules |
 | `ai/opencode/{opencode.json,cli.json}` | OpenCode V2 server configuration and CLI settings with built-in notifications |
 | `ai/codex/agents/*.toml` | 5 canonical custom-agent sources; all copied unchanged to Codex, Markdown generated for OpenCode |
@@ -369,13 +370,14 @@ execution remains subject to the active sandbox and approval policy. Existing
 rules can impose more restrictive decisions.
 Source changes do not activate these rules; installation requires separate authority.
 
-Managed JSON/TOML files replace installed files byte-for-byte. This applies to
+Managed JSON/TOML files replace installed settings. This applies to
 Codex `config.toml` and OpenCode V2 `opencode.json` and `cli.json`.
 The repository is authoritative: installed-only providers, models, profiles,
 MCP settings, and custom overrides are removed from these files on installation.
 Keep desired settings and permission restrictions in the repository sources before
-installing. Environment references remain references; the installer does not
-substitute secret values into configuration.
+installing. The installer preserves native references like `{env:GITHUB_MCP_TOKEN}`
+and `bearer_token_env_var`. Only explicit [installation placeholders](#private-installation-values)
+expand into literal values.
 
 Before managed writes, installation accepts only the source's exact read-tool
 exceptions within protected MCP namespaces. It refuses other overlapping OpenCode
@@ -418,6 +420,43 @@ Broad `make install` modifies shell files, `.env` and global Git settings and
 installs OpenCode configuration. It does not install/upgrade CLI binaries, Codex
 configuration or global subagents.
 
+### Private installation values
+
+To enable Home Assistant in Codex on one machine, use the **Main URL** from
+Home Assistant under **Settings → System → AI → Model Context Protocol**.
+
+1. Add the following export to your private `$HOME/.env`, replacing the example
+   host. Keep this file readable only by you (`chmod 600 "$HOME/.env"`).
+   Use the HTTPS `/api/mcp` URL without embedded credentials, query or fragment.
+
+   ```sh
+   export DOTFILES_HOMEASSISTANT_MCP_URL='https://home.example.invalid/api/mcp'
+   ```
+
+2. Open a fresh interactive Zsh session to load the export. Run `make validate-ai`
+   and then `make install-codex` from the checkout when ready to install.
+   `make install-ai` includes the same Codex step. A blank or unset URL omits
+   the Home Assistant block on that install, including on a reinstall.
+3. Run `codex mcp login homeassistant` and complete OAuth in your browser.
+   Restart Codex and check `/mcp`. The installed server prompts for each tool.
+   [Home Assistant MCP setup](https://www.home-assistant.io/integrations/mcp_server/)
+
+For another private string, add a blank `export DOTFILES_NAME=` to
+`env/.env.example` and put `"{{DOTFILES_NAME}}"` in a managed JSON or TOML
+value. Use a complete double-quoted string, including in lists. Keys, comments
+and partial strings are invalid locations. Names after `DOTFILES_` start with
+an uppercase letter and use uppercase letters, digits and underscores.
+The AI installer reads exports from its environment, escapes them once, and
+checks the resulting config before writing managed files. Missing or blank
+required values stop installation. `make validate-ai` checks template syntax
+with dummy values and requires no private exports.
+
+This applies to Codex `config.toml` and `*.config.toml` profiles, and OpenCode
+`opencode.json` and `cli.json`. Prefer native environment references or OAuth
+for tokens. Rendered strings are plaintext in the installed files and may also
+appear in timestamped backups. Keep both outside Git. After rotating a value,
+reload your exports, reinstall, and follow the [backup cleanup steps](../README.md#removing-backup-files).
+
 ## Connecting applications
 
 Connection definitions are not authenticated sessions. Use the installed
@@ -434,6 +473,7 @@ to write external state.
 | `context7` | Enabled globally | `CONTEXT7_API_KEY`; hosted Context7 MCP |
 | `blender` | Disabled | Local Blender Lab MCP via `uvx`, with the MCP add-on in Blender 5.1 or newer |
 | `jam` | Enabled globally in Codex | [Jam OAuth](https://jam.dev/docs/jam-mcp); hosted Jam MCP |
+| `homeassistant` | Codex opt-in via `DOTFILES_HOMEASSISTANT_MCP_URL` | Home Assistant OAuth |
 | `vercel` | Disabled | Vercel MCP OAuth; hosted Vercel MCP |
 | `jira` | Disabled | Atlassian Rovo v2 OAuth; `ATLASSIAN_CLOUD_ID` is site context |
 | `postgresql` | Disabled | Project least-privilege database URI and built local Node `mcp-suite` server |
@@ -461,6 +501,7 @@ starting them or downloading their runtime packages.
 | PostgreSQL | `check_dangerous_operations_allowed` | `execute_query` and unknown tools |
 | Chrome DevTools, Playwright, Jam (OpenCode) | All tools when the connection is enabled | No MCP tool-level prompts |
 | Jam (Codex) | None | Every tool, including reads |
+| Home Assistant (Codex) | None | Every tool, including reads |
 | Blender (both clients) | All Blender tools in `new-zion` and `new-zion-engine` | Personal defaults prompt if the server is enabled elsewhere |
 | ElevenLabs | None | Every tool, including reads |
 

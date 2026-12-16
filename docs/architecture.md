@@ -46,7 +46,7 @@ the existing guidance intact for a separately scoped correction.
 | Owner | Transformation or consumer |
 | --- | --- |
 | [ai/AGENTS.md](../ai/AGENTS.md) | Installer copies unchanged bytes to both user-level instruction destinations |
-| [ai/codex](../ai/codex/) and [ai/opencode](../ai/opencode/) configuration files | Managed JSON/TOML source bytes replace same-named installed files; changed files receive backups |
+| [ai/codex](../ai/codex/) and [ai/opencode](../ai/opencode/) configuration files | The installer expands [private placeholders](ai-configuration.md#private-installation-values) and backs up changed files before replacement |
 | [ai/codex/agents](../ai/codex/agents/) | Renderer copies native TOML to Codex and renders OpenCode Markdown |
 | [ai/opencode/agents](../ai/opencode/agents/) | OpenCode-only sprite artist copied unchanged |
 | [ai/opencode/commands](../ai/opencode/commands/) | Native commands route to skills or own a specific workflow such as PR review |

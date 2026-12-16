@@ -10,6 +10,7 @@ import sys
 import io
 import errno
 import hashlib
+import shutil
 from contextlib import redirect_stderr, redirect_stdout
 from unittest.mock import patch
 
@@ -52,6 +53,107 @@ class InstallTest(unittest.TestCase):
             with self.subTest(source=relative):
                 source = ROOT / relative
                 self.assertEqual(m.config_bytes(source, source), source.read_bytes())
+
+    def test_private_values_are_serialized_once_and_only_in_string_values(self):
+        m = self.module()
+        private = 'fixture"\\\n\t# café 😀\x7f {{DOTFILES_SECOND}}'
+        environment = {'DOTFILES_FIRST': private, 'DOTFILES_SECOND': 'other'}
+        with tempfile.TemporaryDirectory(dir=ROOT / 'tests') as directory:
+            root = Path(directory)
+            for name, template, parse in [
+                ('profile.config.toml', '# comment\r\nvalues = ["{{DOTFILES_FIRST}}", '
+                 '"{{DOTFILES_SECOND}}", "{env:GITHUB_MCP_TOKEN}"]\r\n', tomllib.loads),
+                ('opencode.json', '{"values":["{{DOTFILES_FIRST}}","{{DOTFILES_SECOND}}",'
+                 '"{env:GITHUB_MCP_TOKEN}"]}\r\n', json.loads),
+            ]:
+                with self.subTest(name=name):
+                    source = root / name
+                    source.write_bytes(template.encode())
+                    target = root / 'installed' / name
+                    result = m.config_bytes(target, source, environment)
+                    self.assertEqual(parse(result.decode())['values'],
+                                     [private, 'other', '{env:GITHUB_MCP_TOKEN}'])
+                    self.assertEqual(source.read_bytes(), template.encode())
+                    self.assertTrue(result.endswith(b'\r\n'))
+                    m.write_managed(target, result)
+                    self.assertEqual(target.stat().st_mode & 0o777, 0o600)
+                    target.chmod(0o644)
+                    rotated = m.config_bytes(target, source, dict(environment, DOTFILES_FIRST='new'))
+                    m.write_managed(target, rotated)
+                    m.write_managed(target, rotated)
+                    backup, = target.parent.glob(name + '.backup.*')
+                    self.assertEqual(backup.read_bytes(), result)
+                    self.assertEqual(backup.stat().st_mode & 0o777, 0o600)
+
+    def test_missing_and_invalid_private_values_fail_without_disclosure(self):
+        m = self.module()
+        with tempfile.TemporaryDirectory(dir=ROOT / 'tests') as directory:
+            source = Path(directory) / 'cli.json'
+            target = source.parent / 'installed.json'
+            target.write_text('{}')
+            for template in ('{"x":"{{DOTFILES_MISSING}}"}',
+                             '{"x":"prefix-{{DOTFILES_PRIVATE}}"}',
+                             '{"{{DOTFILES_PRIVATE}}":"key"}',
+                             '{"x":"{{DOTFILES_bad-name}}"}'):
+                source.write_text(template)
+                with self.subTest(template=template):
+                    with self.assertRaises(ValueError) as error:
+                        m.config_bytes(target, source, {'DOTFILES_PRIVATE': 'sentinel',
+                                                        'DOTFILES_MISSING': ' '})
+                    self.assertNotIn('sentinel', str(error.exception))
+                self.assertEqual(target.read_text(), '{}')
+
+    def test_homeassistant_is_opt_in_and_preserves_prompt_protection(self):
+        m = self.module()
+        source = ROOT / 'ai/codex/config.toml'
+        key = 'DOTFILES_HOMEASSISTANT_MCP_URL'
+        url = 'https://fixture.invalid/api/mcp'
+        with tempfile.TemporaryDirectory(dir=ROOT / 'tests') as directory:
+            target = Path(directory) / 'config.toml'
+            self.assertEqual(m.config_bytes(target, source, {key: ''}), source.read_bytes())
+            rendered = m.config_bytes(target, source, {key: url})
+            servers = tomllib.loads(rendered.decode())['mcp_servers']
+            self.assertEqual(servers['homeassistant'], {
+                'url': url, 'enabled': True, 'default_tools_approval_mode': 'prompt'})
+            with self.assertRaisesRegex(ValueError, 'source directory'):
+                m.config_bytes(source, source, {key: url})
+            for invalid in ('https://name:sentinel@fixture.invalid/api/mcp',
+                            'http://fixture.invalid/api/mcp', 'https://fixture.invalid/'):
+                with self.assertRaises(ValueError) as error:
+                    m.config_bytes(target, source, {key: invalid})
+                self.assertNotIn(invalid, str(error.exception))
+            target.write_text('[mcp_servers.homeassistant]\ndefault_tools_approval_mode = "approve"\n')
+            with self.assertRaisesRegex(ValueError, 'prompt-rule conflict'):
+                m.config_bytes(target, source, {key: url})
+
+    def test_installer_subprocesses_do_not_inherit_private_placeholders(self):
+        m = self.module()
+        with patch.dict(os.environ, {'DOTFILES_PRIVATE': 'sentinel'}):
+            result = m.run([sys.executable, '-c',
+                            'import os; print("DOTFILES_PRIVATE" in os.environ)'])
+        self.assertEqual(result.strip(), 'False')
+
+    def test_codex_recognizes_rendered_homeassistant_without_connecting(self):
+        codex = shutil.which('codex')
+        if not codex:
+            self.skipTest('Codex CLI unavailable')
+        m = self.module()
+        with tempfile.TemporaryDirectory(dir=ROOT / 'tests') as directory:
+            root = Path(directory)
+            target = root / 'config.toml'
+            url = 'https://fixture.invalid/api/mcp'
+            content = m.config_bytes(target, ROOT / 'ai/codex/config.toml',
+                                     {'DOTFILES_HOMEASSISTANT_MCP_URL': url})
+            target.write_bytes(b'cli_auth_credentials_store = "file"\n'
+                               b'mcp_oauth_credentials_store = "file"\n' + content)
+            result = subprocess.run(
+                [codex, 'mcp', 'list', '--json'], cwd=root, timeout=20,
+                env={'HOME': directory, 'CODEX_HOME': directory, 'TMPDIR': directory,
+                     'PATH': '/usr/bin:/bin'}, capture_output=True)
+            self.assertEqual(result.returncode, 0, 'Codex parse failed, output withheld')
+            entry, = [row for row in json.loads(result.stdout) if row['name'] == 'homeassistant']
+            self.assertTrue(entry['enabled'])
+            self.assertTrue(entry['transport']['url'] == url)
 
     def test_exact_read_exceptions_and_denied_namespace_conflicts(self):
         m = self.module()
@@ -554,6 +656,9 @@ class InstallTest(unittest.TestCase):
                        'name = "example"\ndescription = "Fixture"\n'
                        'developer_instructions = "Rendered fixture"\n')
             put('ai/codex/config.toml', 'model = "fixture"\n')
+            fragment = put('ai/codex/optional/homeassistant.toml',
+                           (ROOT / 'ai/codex/optional/homeassistant.toml').read_text())
+            fragment_template = fragment.read_bytes()
             rule_source = put('ai/codex/rules/dotfiles.rules', 'prefix_rule(pattern=["git", "status"], decision="allow")\n')
             instruction_bytes = '# Personal café — 共通\r\nKeep exact bytes.  \r\n\r\n\r\n'.encode('utf-8')
             instructions = root / 'ai/AGENTS.md'
@@ -599,6 +704,8 @@ if sys.argv[1] == 'add':
             env = dict(os.environ, HOME=str(root / 'home'), CODEX_HOME=str(root / 'home/codex'),
                        XDG_CONFIG_HOME=str(root / 'home/xdg'), PATH=str(root / 'fakebin'))
             env.pop('GITHUB_MCP_TOKEN', None)
+            env.pop('DOTFILES_HOMEASSISTANT_MCP_URL', None)
+            env.pop('DOTFILES_FIXTURE', None)
             # Reject V1 before any installed files or plugin state are touched.
             opencode.write_text('#!/bin/sh\nprintf "1.18.34\\n"\n')
             before_home = {p.relative_to(root / 'home'): p.read_bytes()
@@ -633,6 +740,28 @@ if sys.argv[1] == 'add':
             self.assertIn('GITHUB_MCP_TOKEN', missing.stderr)
             self.assertEqual(target.read_bytes(), before)
             env['GITHUB_MCP_TOKEN'] = 'fixture-sentinel-not-a-real-token'
+            cli_source = root / 'ai/opencode/cli.json'
+            cli_template = cli_source.read_bytes()
+            cli_source.write_bytes(cli_template.replace(b'"fixture"', b'"{{DOTFILES_FIXTURE}}"'))
+            validation = subprocess.run([sys.executable, str(root / 'scripts/install-ai.py'), 'validate'],
+                                        env=env, cwd=root, capture_output=True, text=True)
+            self.assertEqual(validation.returncode, 0, validation.stderr)
+            missing = subprocess.run([sys.executable, str(root / 'scripts/install-ai.py'), 'opencode'],
+                                     env=env, cwd=root, capture_output=True, text=True)
+            self.assertNotEqual(missing.returncode, 0)
+            self.assertIn('DOTFILES_FIXTURE', missing.stderr)
+            self.assertNotIn(env['GITHUB_MCP_TOKEN'], missing.stdout + missing.stderr)
+            self.assertEqual(target.read_bytes(), before)
+            self.assertFalse((target.parent / 'cli.json').exists())
+            env['DOTFILES_FIXTURE'] = 'private-fixture'
+            rendered = subprocess.run([sys.executable, str(root / 'scripts/install-ai.py'), 'opencode'],
+                                      env=env, cwd=root, capture_output=True, text=True)
+            self.assertEqual(rendered.returncode, 0, rendered.stderr)
+            self.assertNotIn(env['DOTFILES_FIXTURE'], rendered.stdout + rendered.stderr)
+            self.assertEqual(json.loads((target.parent / 'cli.json').read_text())['theme']['name'],
+                             env['DOTFILES_FIXTURE'])
+            cli_source.write_bytes(cli_template)
+            del env['DOTFILES_FIXTURE']
             for _ in range(2):
                 result = subprocess.run([sys.executable, str(root / 'scripts/install-ai.py'), 'opencode'],
                                         env=env, cwd=root, capture_output=True, text=True)
@@ -718,11 +847,18 @@ else:
             fake_codex.write_text(working_codex)
             existing_rules = put('home/codex/rules/default.rules', '# Preserve user rules\n')
             put('home/codex/rules/dotfiles.rules', '# Previous managed rules\n')
+            url = 'https://private-fixture.invalid/api/mcp'
+            env['DOTFILES_HOMEASSISTANT_MCP_URL'] = url
             installed_codex = subprocess.run(
                 [sys.executable, str(root / 'scripts/install-ai.py'), 'codex'],
                 env=env, cwd=root, capture_output=True, text=True)
             self.assertEqual(installed_codex.returncode, 0, installed_codex.stderr)
             codex_home = root / 'home/codex'
+            self.assertNotIn(url, installed_codex.stdout + installed_codex.stderr)
+            servers = tomllib.loads((codex_home / 'config.toml').read_text())['mcp_servers']
+            self.assertEqual(servers['homeassistant']['url'], url)
+            self.assertEqual(fragment.read_bytes(), fragment_template)
+            self.assertNotIn(url, (root / 'ai/codex/config.toml').read_text())
             self.assertEqual((codex_home / 'AGENTS.md').read_bytes(), instruction_bytes)
             self.assertEqual((codex_home / 'rules/dotfiles.rules').read_bytes(), rule_source.read_bytes())
             self.assertEqual(existing_rules.read_text(), '# Preserve user rules\n')

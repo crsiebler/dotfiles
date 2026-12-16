@@ -81,8 +81,11 @@ Blender is enabled per project and uses `uvx` and Git to fetch the pinned Blende
 Live scene access requires the [Blender add-on setup](docs/ai-configuration.md#blender-lab-mcp).
 AWS and Elastic MCP definitions are intentionally absent from both source configs.
 See the guide for credentials, project opt-in, profiles, and replacement behavior.
-AI installation replaces managed JSON/TOML files exactly from the repository,
-including Codex configuration and OpenCode companion files. Installed-only settings
+AI installation replaces managed JSON/TOML files from the repository and expands
+[private placeholders](docs/ai-configuration.md#private-installation-values) in memory.
+To opt into Home Assistant MCP, set `DOTFILES_HOMEASSISTANT_MCP_URL` to the
+HTTPS main MCP URL in your private `$HOME/.env` and export it before installing
+Codex. The public template contains only the variable name. Installed-only settings
 are removed; move desired settings into the sources first. Changed files receive
 timestamped backups. Verify installed files, retain backups for rollback, and
 run `make clean` when installer backups are no longer needed.
@@ -376,7 +379,8 @@ presentation; OpenCode uses the `skills` CLI. See [automatic retirement](docs/re
 for ownership, shared-directory scope, and preserved conflicts.
 
 1. Verify the installed configuration and copy any backups needed for rollback
-   outside the cleanup locations before running `make clean`.
+   to a private location outside the cleanup paths before running `make clean`.
+   Configs and their backups can contain current and previous private values.
 2. Review the generated backups: `$HOME/.zshrc.backup.<timestamp>`, adjacent
    timestamped AI configuration/agent/command backups, the managed Codex
    `rules/dotfiles.rules.backup.<timestamp>`, timestamped skill and

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Local AI configuration installer. Requires Python 3.11+, no pip packages.
 
-Managed JSON/TOML files replace installed files byte-for-byte with backups.
-Source formatting, comments, and environment references are preserved.
+Managed files replace installed files with private backups. Only explicit
+DOTFILES placeholders are expanded; native environment references stay intact.
 No login, dependency bootstrap, shell setup, or binary install.
 """
 import argparse
@@ -18,6 +18,7 @@ import subprocess
 import sys
 import tempfile
 from typing import TextIO
+from urllib.parse import urlsplit
 
 if sys.version_info < (3, 11):
     sys.exit('install-ai: Python 3.11+ required; use make PYTHON=python3.11')
@@ -152,12 +153,19 @@ def toml_dump(value):
 def write_managed(path, content):
     if path.is_symlink() or any(parent.is_symlink() for parent in path.parents):
         raise ValueError(f'managed file is a symlink: {path}; resolve manually')
-    if path.exists() and path.read_bytes() == content:
+    previous = path.read_bytes() if path.exists() else None
+    if previous == content:
+        if path.suffix in ('.toml', '.json') and path.stat().st_mode & 0o077:
+            path.chmod(0o600)
         return
     path.parent.mkdir(parents=True, exist_ok=True)
-    if path.exists():
+    if previous is not None:
         stamp = datetime.datetime.now().strftime('%Y%m%d_%H%M%S_%f')
-        shutil.copy2(path, path.with_name(path.name + '.backup.' + stamp))
+        backup = path.with_name(path.name + '.backup.' + stamp)
+        with os.fdopen(os.open(backup, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600), 'wb') as stream:
+            stream.write(previous)
+            stream.flush()
+            os.fsync(stream.fileno())
     # Same-directory atomic replacement, private permissions even for new files.
     with tempfile.NamedTemporaryFile(dir=path.parent, prefix='.ai-', delete=False) as stream:
         stage = Path(stream.name)
@@ -227,6 +235,8 @@ def local_plugins(root, manifest):
 
 def run(argv):
     env = dict(os.environ, DISABLE_TELEMETRY='1', DO_NOT_TRACK='1')
+    # Installer-only values are unnecessary for native CLI and renderer calls.
+    env = {key: value for key, value in env.items() if not key.startswith('DOTFILES_')}
     label = operation(argv)
     try:
         result = subprocess.run(argv, cwd=ROOT, env=env, capture_output=True,
@@ -452,10 +462,78 @@ def load_config(path):
         raise ValueError(f'reading configuration: {io_error(error, path)}') from None
 
 
-def config_bytes(path, source):
-    old, managed = load_config(path), load_config(source)
+PLACEHOLDER = re.compile(r'"\{\{(DOTFILES_[A-Z][A-Z0-9_]*)\}\}"')
+HOMEASSISTANT_URL = 'DOTFILES_HOMEASSISTANT_MCP_URL'
+
+
+def validate_homeassistant_url(value):
+    try:
+        url = urlsplit(value)
+        valid = (url.scheme == 'https' and url.hostname and url.username is None
+                 and url.path == '/api/mcp'
+                 and not re.search(r'[\s\\?#\x00-\x1f\x7f]', value)
+                 and url.port != 0)
+    except ValueError:
+        valid = False
+    if not valid:
+        raise ValueError(f'{HOMEASSISTANT_URL} must be an HTTPS /api/mcp URL without credentials')
+
+
+def render_config(source, environment, *, validate=False):
+    """Render complete double-quoted string values and preserve surrounding bytes."""
+    text = source.read_bytes().decode('utf-8')
+    if source.name == 'config.toml':
+        fragment = source.parent / 'optional/homeassistant.toml'
+        if fragment.is_file() and (validate or environment.get(HOMEASSISTANT_URL)):
+            if not validate:
+                validate_homeassistant_url(environment[HOMEASSISTANT_URL])
+            text += '\n' + fragment.read_bytes().decode('utf-8')
+    parse = tomllib.loads if source.suffix == '.toml' else json.loads
+    template = parse(text)
+    if '{{DOTFILES_' not in text:
+        return text.encode(), template
+
+    # Count only parsed values. Reject markers in keys, comments or fragments
+    # before looking up any private values.
+    def value_markers(value):
+        if isinstance(value, dict):
+            for item in value.values():
+                yield from value_markers(item)
+        elif isinstance(value, list):
+            for item in value:
+                yield from value_markers(item)
+        elif isinstance(value, str) and value.startswith('{{DOTFILES_'):
+            yield value
+
+    names = PLACEHOLDER.findall(text)
+    markers = ['{{' + name + '}}' for name in names]
+    if len(names) != text.count('{{DOTFILES_') or sorted(markers) != sorted(value_markers(template)):
+        raise ValueError(f'{source.name}: expected a complete double-quoted DOTFILES placeholder value')
+
+    def replace(match):
+        name = match[1]
+        value = 'validation' if validate else environment.get(name, '')
+        if not value.strip():
+            raise ValueError(f'{source.name}: export {name} before installation')
+        # A TOML basic string is also a valid JSON string.
+        return toml_value(value)
+
+    rendered = PLACEHOLDER.sub(replace, text)
+    try:
+        return rendered.encode(), parse(rendered)
+    except ValueError:
+        raise ValueError(f'{source.name}: invalid rendered configuration') from None
+
+
+def config_bytes(path, source, environment=None, base_config=None):
+    content, managed = render_config(source, environment or {})
+    if content != source.read_bytes() and path.resolve().is_relative_to(ROOT / 'ai'):
+        raise ValueError('refusing to write private configuration into the AI source directory')
+    old = load_config(path)
+    if base_config is not None:
+        check_prompt_conflicts(old, base_config)
     check_prompt_conflicts(old, managed)
-    return source.read_bytes()
+    return content
 
 
 def check_agent_sources(root):
@@ -588,14 +666,17 @@ def main():
                 load_config(file)
         if harness == 'opencode' and (target / 'opencode.jsonc').exists() and args.target != 'validate':
             raise ValueError('opencode.jsonc already exists; reconcile it with opencode.json manually before installing')
+        base_config = None
         for file in [source / filename, *sorted(source.glob('*.config.toml')),
                      *sorted(source.glob('cli.json'))]:
-            if args.target != 'validate':
-                check_prompt_conflicts(load_config(target / file.name), load_config(source / filename))
-            content = file.read_bytes() if args.target == 'validate' else config_bytes(target / file.name, file)
-            if args.target != 'validate':
-                data = tomllib.loads(content.decode()) if file.suffix == '.toml' else json.loads(content)
-                check_github_token(data, os.environ)
+            if args.target == 'validate':
+                render_config(file, {}, validate=True)
+                continue
+            content = config_bytes(target / file.name, file, os.environ, base_config)
+            data = tomllib.loads(content.decode()) if file.suffix == '.toml' else json.loads(content)
+            if file.name == filename:
+                base_config = data
+            check_github_token(data, os.environ)
             plans.append((target / file.name, content))
         if harness == 'codex':
             rule_source = source / 'rules' / 'dotfiles.rules'

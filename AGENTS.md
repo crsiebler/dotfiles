@@ -110,8 +110,9 @@ defines the native role contract.
   preferences. AI installation must not provision models. Existing game
   installations are not automatically moved or removed. No chat-provider entry
   is added for an audio-only model.
-- Managed AI JSON/TOML files are replaced byte-for-byte, not merged: Codex
-  `config.toml` and OpenCode V2 `opencode.json` and `cli.json`. Keep desired local settings
+- Managed AI JSON/TOML files replace installed settings. Preserve source bytes
+  except for [explicit private placeholders](docs/ai-configuration.md#private-installation-values)
+  and the optional Home Assistant MCP fragment. Keep desired local settings
   and permission restrictions in source before installation. Preserve preflight
   checks and timestamped backups. After installation, verify the installed files,
   retain needed rollback copies outside cleanup locations before `make clean`.
@@ -453,6 +454,9 @@ zsh -c "source zsh/.zshenv && echo \$JAVA_HOME"
 - Validate URLs and commands before execution
 - Use safe practices for file operations (check existence, permissions)
 - Secrets should go in `$HOME/.env`, which is never tracked by git
+- Keep `env/.env.example` exports blank. Test `{{DOTFILES_NAME}}` substitutions
+  with fixtures only. Installed configurations and backups can contain private
+  values. Keep rollback copies private and use the existing cleanup procedure.
 
 ### Git Workflow
 - Commit related changes together
