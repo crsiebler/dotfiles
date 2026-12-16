@@ -202,6 +202,15 @@ destructive actions; honor any separate explicit grant covering those actions.
 ## Tool Usage
 
 - Prefer specialized tools over shell commands when they fit the task.
+- For routine browser checks in Codex and OpenCode, prefer `playwright-cli`
+  through the shell and follow `verify-interface`. Use a task-specific named
+  session and read only the snapshot or console lines needed for the check.
+  Use Playwright MCP when requested or when its richer inspection is needed
+  and the connection is available.
+- Check `command -v playwright-cli`. If it is missing from PATH on an NVM
+  host, look for `playwright-cli` under `${NVM_DIR:-$HOME/.nvm}/versions/node/*/bin/`.
+  Prepend the matching bin directory to PATH for each CLI invocation so it
+  uses the matching Node executable. Check `playwright-cli --version`.
 - Use tools exposed by the active runtime. Inspect their schemas and discover
   deferred tools when needed; do not invent tool names or arguments.
 - A tool mentioned in a file is not proof of availability. Tool availability is

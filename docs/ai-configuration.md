@@ -110,6 +110,18 @@ separately authorized.
 ### UI verification backends
 
 The [verify-interface skill](../ai/plugins/coding/skills/verify-interface/SKILL.md)
+Both harnesses load the CLI preference from the [shared agent instructions](../ai/AGENTS.md).
+The CLI runs through the existing shell tool. On Galena, a noninteractive shell
+can use the installed Node 24.18.0 copy directly:
+
+```sh
+PATH="$HOME/.nvm/versions/node/v24.18.0/bin:$PATH" playwright-cli --version
+```
+
+Use the same PATH prefix for browser commands if the shell needs it. If the
+Node version changes, locate the installed CLI as described in the shared
+instructions.
+
 defaults to Google Chrome and prefers an available Playwright CLI for routine web
 checks, while respecting requested backends and authorized existing sessions.
 Its conditional references cover [Playwright CLI](../ai/plugins/coding/skills/verify-interface/references/playwright-cli.md),
