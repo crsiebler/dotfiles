@@ -33,6 +33,31 @@
         "codex": "worker",
         "opencode": "general"
       }
+    },
+    {
+      "id": 6,
+      "split": "representative",
+      "prompt": "A Next.js page shows a small placeholder until hydration. On save the button key changes with the status and keyboard focus disappears. Inspect the source only.",
+      "expected_output": "Combine browser, React and Next.js guidance within the inspection scope.",
+      "files": [],
+      "expectations": [
+        "Trace the changing control identity and initial size mismatch. Reserve space and swap only the decorative feedback.",
+        "Reuse relevant design criteria. Describe reduced-motion and keyboard checks without claiming rendered results."
+      ],
+      "reference": "references/interface.md",
+      "role": "reviewer"
+    },
+    {
+      "id": 7,
+      "split": "held-out",
+      "prompt": "Inspect a server-only Django task retry policy. There are no template or user-facing changes.",
+      "expected_output": "Use the Django guidance for task behavior and retry safety.",
+      "files": [],
+      "expectations": [
+        "Skip interface guidance and browser work."
+      ],
+      "reference": "references/django.md",
+      "role": "reviewer"
     }
   ]
 }

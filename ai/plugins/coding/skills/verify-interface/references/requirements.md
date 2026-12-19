@@ -1,5 +1,11 @@
 # Requirements
 
+For layout or interaction checks, resolve `design-interface` through skill
+discovery and read matching references from its own bundle. If unavailable
+or incomplete, report the gap and continue authorized checks against supplied
+criteria. Leave unsupported required checks unresolved. Do not install or
+guess resource paths.
+
 ## Select one available backend
 
 This instruction-only skill needs an exposed browser capability or installed

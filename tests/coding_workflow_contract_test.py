@@ -14,6 +14,37 @@ SKILLS = ROOT / 'ai/plugins/coding/skills'
 
 
 class CodingWorkflowContractTest(unittest.TestCase):
+    def test_interface_guidance_resolves_by_skill_name_and_bundled_reference(self):
+        fixture = ROOT / 'tests/fixtures/workflow_skill_evals/design-interface/integration.json'
+        data = json.loads(fixture.read_text())
+        name = data['skill_name']
+        provider = ROOT / 'ai/plugins/producing/skills' / name / 'SKILL.md'
+        entry = provider.read_text()
+        self.assertIn(f'name: {name}', entry.split('---', 2)[1].splitlines())
+        links = set(re.findall(r'\]\(references/([^)]+)\)', entry))
+        cases = data['evals']
+        standards = {'apply-web-standards', 'apply-app-standards'}
+        callers = standards | {'develop-code', 'review-code', 'verify-interface'}
+        self.assertEqual(callers, {case['caller'] for case in cases})
+        for caller in sorted(callers):
+            with self.subTest(caller=caller):
+                bundle = SKILLS / caller
+                self.assertIn(f'`{caller}`', entry)
+                body = (bundle / 'SKILL.md').read_text().split('---', 2)[2]
+                self.assertIn(f'`{name}`', body)
+                self.assertIn(f'`{name}`', (bundle / 'references/requirements.md').read_text())
+                scenarios = [case for case in cases if case['caller'] == caller]
+                self.assertEqual({False, True}, {bool(case['references']) for case in scenarios})
+                for case in scenarios:
+                    self.assertTrue(case['prompt'] and case['expectations'])
+                    if caller in standards and case['references']:
+                        local = case['caller_reference']
+                        self.assertIn(local, re.findall(r'\]\(([^)]+)\)', body))
+                        self.assertTrue((bundle / local).is_file())
+                    for reference in case['references']:
+                        self.assertIn(reference, links)
+                        self.assertTrue((provider.parent / 'references' / reference).is_file())
+
     def test_push_requires_documented_checks_and_integrated_review(self):
         shipping = ' '.join((SKILLS / 'manage-changes/SKILL.md').read_text().split())
         self.assertIn('including push-only requests', shipping)

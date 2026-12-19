@@ -19,6 +19,15 @@ changes. Preserve user work. Identify required behavior, compatibility, errors,
 side effects and material unknowns; do not silently drop requirements to simplify
 the solution. Use supplied context first and inspect only affected contracts.
 
+When implementing, diagnosing or refactoring a user-facing screen, control or
+flow, discover `design-interface` before choosing the treatment. Reuse the
+brief, project design system and any guidance already consulted. Read only
+the relevant missing layout, interaction, motion or recovery guidance.
+Identify observable criteria for affected states and carry them through the
+matching technology standards and authorized checks. Preserve existing
+behavior on refactors. Skip this for changes without user-facing impact.
+Consultation stays within the selected method and existing execution limits.
+
 For implementation of an approved plan, check its execution-readiness record
 before implementation edits. All applicable approval gates and manual prerequisites
 must be resolved for unattended launch; a blocked record is not an executable

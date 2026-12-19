@@ -10,6 +10,10 @@ documentation for the installed version before relying on them.
 
 Honor JVM/Android/native/multiplatform targets. Preserve nullability and interop; own coroutine cancellation, dispatchers and flows. Keep platform assumptions out of shared code.
 
+For Jetpack Compose screen changes, reuse the platform guidance from
+`apply-app-standards`. Skip it for Kotlin services and shared logic with
+no effect on the interface.
+
 ## Conditional topic inventory
 
 These are investigation topics, not a setup plan, required dependencies, acceptance

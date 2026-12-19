@@ -13,6 +13,12 @@ binaries or examples. Missing information blocks only decisions depending on it.
 Load only matching references, not this entire bundle. They supply technology
 standards to a generic role, not a new agent identity.
 
+For user-facing app changes use the [platform interface reference](references/interface.md)
+and matching platform below. Reuse `design-interface` guidance already
+supplied or discover the skill for missing topics only. For terminal UIs
+limit consultation to applicable flow, keyboard and feedback guidance.
+Skip design and interface references for work without UI impact.
+
 | Technology or boundary | Conditional reference |
 | --- | --- |
 | Electron | [Standards](references/electron.md) |

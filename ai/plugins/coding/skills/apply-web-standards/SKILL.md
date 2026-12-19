@@ -1,6 +1,6 @@
 ---
 name: apply-web-standards
-description: Apply framework standards for Angular, Django, Laravel, Next.js, Rails, React, Spring Boot and Vue/Nuxt in existing web projects. Not framework selection or automatic migration.
+description: Apply web standards to HTML, CSS, browser interactions, server-rendered templates and existing Angular, Django, Laravel, Next.js, Rails, React, Spring Boot and Vue/Nuxt projects. Not framework selection or automatic migration.
 ---
 
 # Apply Web Standards
@@ -12,6 +12,12 @@ binaries or examples. Missing information blocks only decisions depending on it.
 
 Load only matching references, not this entire bundle. They supply technology
 standards to a generic role, not a new agent identity.
+
+For changes affecting browser layout, controls or interaction, use the
+[web interface reference](references/interface.md) alongside any matching
+framework. Reuse `design-interface` guidance from the caller or discover
+the skill for missing topics only. Skip both for backend-only work and
+changes with no UI impact, even in a frontend framework.
 
 | Technology or boundary | Conditional reference |
 | --- | --- |

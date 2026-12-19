@@ -1,6 +1,6 @@
 ---
 name: verify-interface
-description: Verifies rendered UI behavior, accessibility, and browser errors.
+description: Verify rendered UI behavior, visual design, interaction feedback, accessibility and browser errors.
 ---
 
 # Verify Interface
@@ -13,8 +13,23 @@ URL, expected behavior, viewport, and safe test data. Default to Google Chrome;
 use other browsers for explicit requirements, browser-specific reproduction, or
 relevant compatibility coverage. Report the browser/channel actually verified.
 
+When verifying rendered layout or interactions, discover the advertised
+`design-interface` skill and consult only its relevant guidance. Reuse criteria
+already supplied by the caller. Consulting the skill adds no design workflow
+or extra verification pass. Skip design guidance for diagnostics alone, such
+as checking console or network errors.
+
+Derive observable checks within scope from the project brief, existing design
+system and matching design references. For layout, compare hierarchy, spacing,
+type and color at affected sizes and states. For navigation, forms or motion,
+exercise relevant transitions, interruption and recovery with the requested
+input modes. A still frame cannot establish timing or interaction behavior. Tie
+failures to observed impact or unmet requirements. Keep optional visual
+suggestions separate from pass/fail results.
+
 Respect a requested backend or authorized existing session. Otherwise prefer an
-available Playwright CLI for routine web checks. Read only the selected reference:
+available Playwright CLI for routine web checks. Read only the reference for
+the selected backend.
 
 | Backend | Reference and selection reason |
 | --- | --- |
