@@ -10,6 +10,11 @@ documentation for the installed version before relying on them.
 
 Confirm version, router and deployment target. Separate client/server data and secrets; verify version-specific caching, revalidation, server actions and hydration behavior.
 
+For [rendered UI](interface.md), keep initial content and geometry
+consistent through hydration. Prefer CSS for responsive layout and motion
+preferences. Reserve the final control footprint in loading fallbacks.
+Check focus and pending feedback across client navigation and retries.
+
 ## Conditional topic inventory
 
 These are investigation topics, not a setup plan, required dependencies, acceptance

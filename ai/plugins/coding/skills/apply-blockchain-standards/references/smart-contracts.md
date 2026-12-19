@@ -10,6 +10,11 @@ documentation for the installed version before relying on them.
 
 Confirm chain/VM/compiler and contracts. Preserve storage/access/upgrade/reentrancy boundaries; check arithmetic, oracles, finality and failures with local simulation. Never implicitly sign, broadcast, deploy or transfer assets.
 
+For DApp transaction feedback, distinguish wallet approval, broadcast,
+inclusion and the project's finality threshold. Reflect rejection, replacement
+or reorganization in the displayed state. Reconcile uncertain outcomes before
+offering a retry. Keep the visual treatment in the frontend.
+
 ## Conditional topic inventory
 
 These are investigation topics, not a setup plan, required dependencies, acceptance

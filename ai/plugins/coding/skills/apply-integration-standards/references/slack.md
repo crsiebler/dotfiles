@@ -10,6 +10,12 @@ documentation for the installed version before relying on them.
 
 Verify SDK/API/transport choices. Preserve signature verification and scopes; acknowledge within the platform deadline, handle retries/deduplication and rate limits. No implicit messaging or OAuth changes.
 
+For Block Kit actions and modals, use descriptive action labels and readable
+fallback text. Associate validation feedback with the affected input, retain
+safe entries and keep a clear recovery action. Distinguish acknowledgement
+of an interaction from completion of the requested operation. Respect the
+host's rendering constraints.
+
 ## Conditional topic inventory
 
 These are investigation topics, not a setup plan, required dependencies, acceptance

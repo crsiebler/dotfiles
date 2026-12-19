@@ -10,6 +10,12 @@ documentation for the installed version before relying on them.
 
 Use installed React/renderer versions and existing state patterns. Own effects, stale closures, keys, controlled inputs and hydration. Measure before memoization; test user interactions.
 
+For [interactive controls](interface.md), keep the owning component and
+its key stable across pending, success and retry. Animate the inner glyph
+or feedback layer. Remounting the button can discard focus or local state.
+Check that rapid activation, unmount and late responses leave a single
+current result and no stale reset timer.
+
 ## Conditional topic inventory
 
 These are investigation topics, not a setup plan, required dependencies, acceptance

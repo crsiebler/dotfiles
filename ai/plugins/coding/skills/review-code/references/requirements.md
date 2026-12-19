@@ -8,6 +8,11 @@ evidence. Live PR evidence needs an exposed authorized provider tool or the
 already available adapter selected for that review. Supplied patches need neither
 provider login nor application dependencies.
 
+For UI review, resolve `design-interface` through skill discovery and read
+matching references from its own bundle. If unavailable or incomplete, report
+the gap and continue with project requirements and available evidence. Missing
+required coverage remains unresolved. Do not install or guess resource paths.
+
 ## Installation and checks
 
 If Git is missing, report the unavailable evidence. For user-operated setup in

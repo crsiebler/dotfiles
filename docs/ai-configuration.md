@@ -132,6 +132,24 @@ Shared [browser guidance](../ai/plugins/coding/skills/verify-interface/reference
 distinguishes Chrome, Chromium, Firefox, WebKit/Safari, Edge, and Brave, with
 optional compatibility coverage and console/snapshot/network/CDP limitations.
 
+For UI changes, `develop-code` consults the relevant sections of
+[design-interface](../ai/plugins/producing/skills/design-interface/SKILL.md).
+The [web](../ai/plugins/coding/skills/apply-web-standards/references/interface.md)
+and [app](../ai/plugins/coding/skills/apply-app-standards/references/interface.md)
+standards translate those criteria into platform behavior. Reuse guidance
+already supplied and resolve missing topics by skill discovery. Browser
+guidance also covers plain HTML/CSS and Electron renderer UI. Terminal
+interfaces use applicable flow and feedback guidance only. Backend changes
+without a user-facing effect skip design consultation.
+
+[review-code](../ai/plugins/coding/skills/review-code/SKILL.md)
+assesses the implementation and available evidence. `verify-interface` checks
+rendered behavior within the authorized flow. Both consult relevant design
+guidance through skill discovery. They retain their own scope and report optional
+polish separately from defects. Non-UI reviews and diagnostics alone skip
+this guidance. Missing references limit coverage without triggering setup or
+another workflow. Refresh both `coding` and `producing` together when authorized.
+
 For accessibility, [verify-interface](../ai/plugins/coding/skills/verify-interface/references/playwright-accessibility.md)
 owns rendered journeys, keyboard/focus and assistive-technology observations;
 [run-tests](../ai/plugins/coding/skills/run-tests/references/playwright-accessibility.md)
@@ -729,6 +747,11 @@ The following are **manual evaluation cases, not recorded successful runs**:
   review-story in inspection-only and execute modes. Verify candidate attribution,
   same-session targeted review, memory validation and failed-check behavior.
   Source checks do not establish these live execution outcomes.
+- Evaluate `design-interface` with the [flow](../tests/fixtures/workflow_skill_evals/design-interface/evals.json),
+  [polish](../tests/fixtures/workflow_skill_evals/design-interface/polish.json)
+  and [integration scenarios](../tests/fixtures/workflow_skill_evals/design-interface/integration.json).
+  Check conditional selection, inspection-only limits and the distinction
+  between design advice and rendered verification.
 - Evaluate planning format selection with
   `tests/fixtures/implementation_planning_evals.json`. These are manual evaluation
   cases, not recorded model results. Verify both native defaults, explicit format

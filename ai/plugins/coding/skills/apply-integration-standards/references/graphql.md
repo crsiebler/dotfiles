@@ -10,6 +10,10 @@ documentation for the installed version before relying on them.
 
 Preserve schema nullability, validation, resolver errors and compatibility. Assess authorization, request cost and N+1 behavior; own federation/subscription lifetimes where used.
 
+For optimistic UI mutations, identify the pending edit and reconcile it
+with the authoritative result, including partial errors. Roll back only
+the failed edit. Preserve newer changes and present a useful retry path.
+
 ## Conditional topic inventory
 
 These are investigation topics, not a setup plan, required dependencies, acceptance
