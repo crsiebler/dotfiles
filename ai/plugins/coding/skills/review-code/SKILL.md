@@ -54,6 +54,19 @@ security/privacy, data/state, reliability, performance, testing quality,
 accessibility, and operability/dependencies. Do not launch an agent or tool per
 concern or load unrelated guidance merely to fill a checklist.
 
+When the reviewed implementation affects a user-facing screen or interaction,
+discover the advertised `design-interface` skill and consult only the relevant
+guidance alongside the applicable lenses. Skip this for changes without UI
+impact. Trace affected components, tokens and state transitions against the
+project's design system and task requirements. Consider visual hierarchy,
+responsive layout, motion, feedback and recovery where affected.
+
+Use source and attributable rendered evidence within the caller's scope.
+Keep inspection-only reviews browser-free. Consulting guidance never starts
+another workflow, authorizes edits or changes the review schema or budget.
+Report a design defect only with a supported user impact or requirement
+breach. Keep subjective polish optional and separate when the schema permits.
+
 Load the matching bundled lens only when its trigger is present. Every lens
 inherits the candidate-preservation boundary and evidence/findings contract above.
 

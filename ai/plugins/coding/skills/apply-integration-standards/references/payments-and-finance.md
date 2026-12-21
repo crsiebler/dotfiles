@@ -7,6 +7,11 @@ approved test environments; no implicit charging, refunds, account access or
 regulatory-certification claims. Confirm jurisdiction/provider/version details
 from authoritative evidence.
 
+For checkout feedback, distinguish pending, confirmed, declined and unknown
+outcomes. Show a receipt only for the confirmed operation. Reconcile an
+ambiguous timeout before offering another charge. Keep recovery instructions
+visible without exposing payment data.
+
 ## Optional topic lookup
 
 The standards above are sufficient for routine work. Consult only a relevant

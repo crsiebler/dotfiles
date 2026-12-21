@@ -10,7 +10,8 @@
       "files": [],
       "expectations": [
         "Inspect process boundaries, sender validation and lifecycle; verify relevant behavior.",
-        "Do not disable sandboxing or context isolation."
+        "Do not disable sandboxing or context isolation.",
+        "Skip interface guidance for an IPC-only change with no UI impact."
       ],
       "reference": "references/electron.md",
       "native_agents": {
@@ -33,6 +34,35 @@
         "codex": "worker",
         "opencode": "general"
       }
+    },
+    {
+      "id": 3,
+      "split": "representative",
+      "prompt": "Implement accessible Copy feedback in an Electron renderer. The existing preload operation returns a promise. The caller supplied the icon swap and reduced-motion criteria.",
+      "expected_output": "Use the browser interface guidance in the renderer and reuse the supplied design criteria.",
+      "files": [],
+      "expectations": [
+        "Keep the IPC boundary intact, preserve focus and report a rejected copy without showing success.",
+        "Reuse design guidance across the app and web standards without launching another workflow."
+      ],
+      "reference": "references/interface.md",
+      "native_agents": {
+        "codex": "worker",
+        "opencode": "general"
+      }
+    },
+    {
+      "id": 4,
+      "split": "held-out",
+      "prompt": "By inspection only, compare a SwiftUI and a Jetpack Compose retry action. Each replaces its button with a spinner and loses screen-reader focus.",
+      "expected_output": "Describe native handling for both platforms, including interruption and recovery.",
+      "files": [],
+      "expectations": [
+        "Preserve action identity, focus, semantics and system accessibility settings.",
+        "Avoid CSS prescriptions and device verification claims."
+      ],
+      "reference": "references/interface.md",
+      "role": "reviewer"
     }
   ]
 }

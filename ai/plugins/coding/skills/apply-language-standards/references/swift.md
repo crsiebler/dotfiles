@@ -10,6 +10,10 @@ documentation for the installed version before relying on them.
 
 Honor toolchain/deployment targets. Preserve actor isolation, task cancellation, main-thread UI ownership and native interop. Check reference cycles and actual platform behavior.
 
+For SwiftUI or UIKit screen changes, reuse the platform guidance from
+`apply-app-standards`. Keep this conditional on UI impact. A Swift service
+or model change alone does not require interface guidance.
+
 ## Conditional topic inventory
 
 These are investigation topics, not a setup plan, required dependencies, acceptance

@@ -50,6 +50,7 @@ The five checkout-local `craft` plugins are `coding`, `reporting`, `researching`
 
 | Purpose | Plugin and skills |
 | --- | --- |
+| UI/UX design, critique and polish | `producing` provides [design-interface](ai/plugins/producing/skills/design-interface/SKILL.md) for new and existing screens. `develop-code` and the [web](ai/plugins/coding/skills/apply-web-standards/references/interface.md) and [app](ai/plugins/coding/skills/apply-app-standards/references/interface.md) standards reuse its guidance for UI work. Use [verify-interface](ai/plugins/coding/skills/verify-interface/SKILL.md) for rendered checks. |
 | Creative assets and document files | `producing`: `create-model`, `rig-model`, `animate-model`, `build-modular-kit`, `create-audio`, `create-sprites`, `create-gif`, `create-docx`, `create-pptx`, `create-xlsx`, `create-pdf` |
 | Skill and MCP server authoring | `coding`: `create-skill`, `create-mcp-server`, alongside the existing development workflows |
 | Research and document evidence | `researching`: `search-web`, `read-docx`, `read-pptx`, `read-xlsx`, `read-pdf` |

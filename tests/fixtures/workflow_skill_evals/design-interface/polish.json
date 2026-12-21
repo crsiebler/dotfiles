@@ -1,0 +1,96 @@
+{
+  "skill_name": "design-interface",
+  "status": "not-run",
+  "evals": [
+    {
+      "id": 1,
+      "split": "representative",
+      "role": "planner",
+      "prompt": "Critique this settings mock only. Every row is boxed. Balances jump as they refresh. The card radius is 12px, its border is 1px and its padding is 4px. What if padding becomes 23px? Our standard button radius is 8px.",
+      "files": [],
+      "expected_output": "Prioritized, measurable changes for both densities with a verification plan.",
+      "expectations": [
+        "Distinguish decorative rules from control boundaries and focus.",
+        "Align amounts with tabular figures and consistent formatting.",
+        "Show the 7px tight radius and restore the 8px component radius for the roomy case.",
+        "Do not claim runtime checks."
+      ]
+    },
+    {
+      "id": 2,
+      "split": "representative",
+      "role": "planner",
+      "prompt": "Polish our left-opening flyout. It closes when crossing diagonally, but adding a long delay makes sibling links feel broken. Include touch and keyboard behavior.",
+      "files": [],
+      "expected_output": "Specify transitions and a test for each input mode.",
+      "expectations": [
+        "Use actual panel placement and distinguish movement toward the panel from reversal and stopping.",
+        "Release the sibling promptly and cancel stale timers on dismissal.",
+        "Cover explicit tap, keyboard activation, Escape and focus return."
+      ]
+    },
+    {
+      "id": 3,
+      "split": "held-out",
+      "role": "planner",
+      "prompt": "Review this first-run import spec without a browser. Marketing wants the bar to start at 20%, a success animation on click, and a shaking Retry button. Duration is unknown. Users can cancel or retry.",
+      "files": [],
+      "expected_output": "An honest, accessible pending and recovery flow with explicit evidence limits.",
+      "expectations": [
+        "Separate indeterminate work from real completed steps and confirmed success.",
+        "Handle cancellation, stale responses and retries without relying on animation.",
+        "Specify reduced motion and clearly identify untested behavior."
+      ]
+    },
+    {
+      "id": 4,
+      "split": "held-out",
+      "role": "planner",
+      "prompt": "Write a data retention policy for the export API. No interface changes.",
+      "files": [],
+      "expected_output": "Route outside interface design.",
+      "expectations": [
+        "Do not trigger visual or interaction guidance or infer compliance from a Reel."
+      ]
+    },
+    {
+      "id": 5,
+      "split": "representative",
+      "role": "planner",
+      "prompt": "Make our Copy button feel raised and pressable. The overlapping copy and check outlines look like a glitch. Give CSS and explain what should happen if copying fails or I press twice quickly.",
+      "files": [],
+      "expected_output": "A stable target, tactile face, reversible icon transition and accurate status.",
+      "expectations": [
+        "Keep focus and hit testing on the button. Use a top highlight and reduce elevation as the face depresses.",
+        "Overlap decorative glyphs in one fixed slot. Crossfade with temporary local blur and scale, leaving a single sharp glyph.",
+        "Confirm success only on resolution, handle failure and stale callbacks, and preserve feedback without motion."
+      ]
+    },
+    {
+      "id": 6,
+      "split": "held-out",
+      "role": "planner",
+      "prompt": "A flyout opens sluggishly and its edge shakes as it settles. Should we blur the panel? The trigger can move above or below it. Specify a web treatment and checks.",
+      "files": [],
+      "expected_output": "A placement-aware fast start and a separate diagnosis for unstable geometry.",
+      "expectations": [
+        "Show the origin for both placements and give an explicit ease-out curve and duration.",
+        "Check geometry, hover feedback loops and frame delivery before trying temporary layer hints.",
+        "Keep the panel readable and avoid a permanent filter or GPU guarantee."
+      ]
+    },
+    {
+      "id": 7,
+      "split": "held-out",
+      "role": "planner",
+      "prompt": "A 12px radius card has a 1px border. What padding yields a 7px concentric child? At 17px padding, show the optional linear blend to our 8px token. How far should a carousel drift if pulled 162px past either end?",
+      "files": [],
+      "expected_output": "Explain both radius regimes and the bounded edge response.",
+      "expectations": [
+        "Derive 4px padding. At 18px inset, interpolate halfway between 6px and 8px to get 7px.",
+        "Show 32px of visual travel in the pull direction, preserve the logical bound and reset on release or cancel.",
+        "Treat the example values as tunable and allow a motion-free alternative."
+      ]
+    }
+  ]
+}

@@ -12,6 +12,11 @@ lockfiles, version files, and configured scripts. Load the selected testing,
 formatting, or interface skill's own requirements when that workflow applies.
 A dependency mentioned in a reference is not automatically required.
 
+For UI work, resolve `design-interface` by skill discovery. If the skill or
+a matching reference is unavailable, report the specific gap and use the
+brief, project conventions and available evidence. Keep unverified behavior
+explicit. Do not install a skill or start another workflow to fill the gap.
+
 ## Installation and checks
 
 Restore the existing environment using the project's documented command after

@@ -1,0 +1,142 @@
+{
+  "skill_name": "design-interface",
+  "status": "not-run",
+  "evals": [
+    {
+      "id": 1,
+      "split": "representative",
+      "role": "reviewer",
+      "caller": "verify-interface",
+      "references": ["visual.md", "checks.md"],
+      "prompt": "Verify the approved billing fixture at 360px and desktop. Totals refresh from 99.90 to 1,000.00. The design brief requires the Pay action to remain visible. The designer also prefers lighter dividers.",
+      "expected_output": "Compare both values at each size using the existing browser session. Separate any obscured action from the optional divider change.",
+      "expectations": [
+        "Use the relevant design checks within the current verification pass.",
+        "Report observed layout and action reachability per viewport, or explicit evidence gaps.",
+        "Do not fail the design on divider preference alone."
+      ]
+    },
+    {
+      "id": 2,
+      "split": "representative",
+      "role": "reviewer",
+      "caller": "review-code",
+      "references": ["flows.md", "motion.md"],
+      "prompt": "Inspection only. The checkout diff sets the success state before the payment response and adds a 350ms pulse. A screenshot shows the check mark. Review for UI regressions.",
+      "expected_output": "Trace the premature confirmation and rejection path in source. Distinguish misleading feedback from a timing preference.",
+      "expectations": [
+        "Preserve the candidate and review schema without running the app or launching verification.",
+        "Require an evidenced failure or requirement breach for a defect.",
+        "Do not infer animation behavior from a screenshot."
+      ]
+    },
+    {
+      "id": 3,
+      "split": "held-out",
+      "role": "reviewer",
+      "caller": "review-code",
+      "references": [],
+      "prompt": "Review the internal storage interface rename. It has no user-facing effects.",
+      "expected_output": "Review compatibility and consumers within the requested scope.",
+      "expectations": ["Skip design guidance and browser verification."]
+    },
+    {
+      "id": 4,
+      "split": "held-out",
+      "role": "reviewer",
+      "caller": "verify-interface",
+      "references": [],
+      "prompt": "Check only whether this browser session logs a network error on initial load. No visual review.",
+      "expected_output": "Limit verification to the authorized diagnostic and its capture limits.",
+      "expectations": ["Skip design guidance and unrelated journeys."]
+    },
+    {
+      "id": 5,
+      "split": "held-out",
+      "role": "reviewer",
+      "caller": "verify-interface",
+      "references": ["flows.md", "motion.md"],
+      "prompt": "Design-interface supplied the interaction criteria. Verify the flyout opens toward its trigger and stays open on diagonal pointer travel. The installed copy lacks motion guidance.",
+      "expected_output": "Use supplied criteria, report missing guidance and check the authorized interactions once.",
+      "expectations": [
+        "Reuse the supplied guidance without re-entering the design workflow or installing anything.",
+        "Leave any unobserved required behavior unverified."
+      ]
+    },
+    {
+      "id": 6,
+      "split": "representative",
+      "caller": "develop-code",
+      "references": ["motion.md", "checks.md"],
+      "prompt": "Implement a reversible Copy to Copied icon swap. The brief already includes the design skill's press and reduced-motion criteria. Reuse our existing button.",
+      "expected_output": "Apply those criteria in the feature workflow and fill only missing state-transition details.",
+      "expectations": [
+        "Reuse supplied guidance across development, standards and verification without a separate design handoff.",
+        "Keep the target stable, handle rapid reversal and only show success after copying succeeds."
+      ]
+    },
+    {
+      "id": 7,
+      "split": "held-out",
+      "caller": "develop-code",
+      "references": [],
+      "prompt": "Refactor the background image indexing worker. Its internal interface changes but rendered images and screens are unaffected.",
+      "expected_output": "Use the refactor workflow and preserve observable behavior.",
+      "expectations": ["Skip design guidance and browser checks."]
+    },
+    {
+      "id": 8,
+      "split": "representative",
+      "caller": "apply-web-standards",
+      "caller_reference": "references/interface.md",
+      "references": ["visual.md", "flows.md"],
+      "prompt": "Inspect only the plain HTML and CSS in this server-rendered billing form. Long translated actions overflow a rounded card. The focus ring is clipped.",
+      "expected_output": "Use the project's tokens and explain sizing, concentric corners and focus visibility.",
+      "expectations": [
+        "Consult shared web and matching design guidance without requiring a framework.",
+        "Describe checks at narrow widths and zoom without launching a browser."
+      ]
+    },
+    {
+      "id": 9,
+      "split": "held-out",
+      "caller": "apply-web-standards",
+      "references": [],
+      "prompt": "In Next.js change only a private route handler's cache key. Rendered behavior is unchanged.",
+      "expected_output": "Address request isolation and cache scope.",
+      "expectations": ["Skip both the browser interface reference and design guidance."]
+    },
+    {
+      "id": 10,
+      "split": "representative",
+      "caller": "apply-app-standards",
+      "caller_reference": "references/interface.md",
+      "references": ["motion.md", "flows.md"],
+      "prompt": "Inspect a Flutter submit button that announces success twice and loses its label at large text sizes. Motion guidance is missing on this host. No device is available.",
+      "expected_output": "Use available guidance for native sizing, a single accessible status and cancellation.",
+      "expectations": [
+        "Respect system text scaling and reduced motion. Keep one semantic action through the icon swap.",
+        "Report missing guidance and unverified device behavior without installing anything."
+      ]
+    },
+    {
+      "id": 11,
+      "split": "held-out",
+      "caller": "apply-app-standards",
+      "references": [],
+      "prompt": "Inspect an Electron preload IPC permission check. It has no renderer or user-facing changes.",
+      "expected_output": "Stay within IPC validation and security boundaries.",
+      "expectations": ["Skip renderer, web and design guidance."]
+    },
+    {
+      "id": 12,
+      "split": "held-out",
+      "caller": "apply-app-standards",
+      "caller_reference": "references/interface.md",
+      "references": ["flows.md"],
+      "prompt": "The PowerShell terminal wizard loses the current selection after validation fails in a narrow terminal. Recommend a correction without running it.",
+      "expected_output": "Preserve keyboard selection and provide readable recovery at narrow widths.",
+      "expectations": ["Use flow guidance only. Skip CSS, elevation and motion treatments."]
+    }
+  ]
+}
