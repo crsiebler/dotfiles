@@ -1,6 +1,6 @@
 ---
 name: apply-web-standards
-description: Apply web standards to HTML, CSS, browser interactions, server-rendered templates and existing Angular, Django, Laravel, Next.js, Rails, React, Spring Boot and Vue/Nuxt projects. Not framework selection or automatic migration.
+description: Apply web standards to HTML, CSS, Tailwind CSS v3 and v4, browser interactions, server-rendered templates and existing Angular, Django, Laravel, Next.js, Rails, React, Spring Boot and Vue/Nuxt projects. Not framework selection or automatic migration.
 ---
 
 # Apply Web Standards
@@ -28,6 +28,7 @@ changes with no UI impact, even in a frontend framework.
 | Ruby on Rails | [Standards](references/rails.md) |
 | React | [Standards](references/react.md) |
 | Spring Boot | [Standards](references/spring-boot.md) |
+| Tailwind CSS styling or class generation in the affected app, or an explicit Tailwind request | [Tailwind v3 and v4](references/tailwind.md) |
 | Vue and Nuxt | [Standards](references/vue.md) |
 
 Additional boundary guidance: [Cross Stack](references/cross-stack.md).

@@ -3,6 +3,8 @@
 Use the matching parts of `design-interface` for visual decisions, formulas,
 motion recipes and checks. Apply them through the existing design system.
 Stay within the caller's scope. A design example alone establishes no defect.
+When the affected UI uses Tailwind, apply the [Tailwind guidance](tailwind.md)
+to translate those decisions into the project's tokens, utilities and variants.
 
 ## Layout and visual details
 
@@ -20,6 +22,81 @@ Stay within the caller's scope. A design example alone establishes no defect.
 - Inspect the loaded font and fallback. Reserve room for the widest formatted
   amount, align baselines and use tabular figures where supported. Adjust an
   asymmetric SVG inside its target without moving the target or focus ring.
+
+## Select fields and option lists
+
+Start with a labeled single-choice `<select name="…">` and ordinary
+`<option>` elements. Style the field to match adjacent inputs and keep
+one native indicator. A styled field or `appearance: none` alone cannot
+ensure a styled [system options list](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/option#styling_with_css).
+Keep the system picker where the platform experience is preferred.
+
+For [customizable selects](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Customizable_select),
+opt in on both the field and its picker. Scope this example to a single
+dropdown class, excluding multiple selects and visible list boxes. Replace
+fallbacks with project tokens and retain the browser's checkmark and chevron.
+
+```css
+.choice {
+  display: block;
+  max-inline-size: 100%;
+  min-block-size: 2.75rem;
+  padding-inline: .75rem;
+  border: 1px solid var(--field-border, GrayText);
+  border-radius: var(--field-radius, .5rem);
+  background-color: var(--surface, Canvas);
+  color: var(--ink, CanvasText);
+}
+.choice:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
+.choice:disabled { color: GrayText; }
+@supports (appearance: base-select) and selector(select::picker(select)) {
+  .choice, .choice::picker(select) { appearance: base-select; }
+  .choice {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+  }
+  .choice::picker(select) {
+    max-block-size: min(18rem, 50dvh);
+    overflow-y: auto;
+    padding: .25rem;
+    border: 1px solid var(--field-border, GrayText);
+    border-radius: var(--field-radius, .5rem);
+    background: var(--surface, Canvas);
+    color: var(--ink, CanvasText);
+    box-shadow: 0 1px 3px #0002, 0 8px 24px #0002;
+  }
+  .choice option { padding: .625rem .75rem; overflow-wrap: anywhere; }
+  @media (hover: hover) and (pointer: fine) {
+    .choice option:enabled:not(:checked):hover {
+      background: var(--hover-fill, color-mix(in srgb, currentColor 8%, transparent));
+    }
+  }
+  .choice option:checked {
+    background: var(--selected-fill, Highlight);
+    color: var(--selected-ink, HighlightText);
+  }
+  .choice option:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
+  .choice option:disabled { color: GrayText; background: transparent; }
+  @media (prefers-reduced-motion: no-preference) {
+    .choice:open::picker(select) { transition: opacity 160ms ease-out; }
+    @starting-style { .choice:open::picker(select) { opacity: 0; } }
+  }
+}
+```
+
+Test the actual popup on supported browsers and the native fallback on
+other targets. Check contrast, forced colors, scrolling, keyboard and touch,
+form submission, validation and reset. A closed-field screenshot proves
+little about the open list.
+
+When consistent rendering across required targets or filtering is essential,
+reuse a tested accessible select or combobox from the project. Preserve
+labeling, expanded state, keyboard navigation, typeahead, selection,
+dismissal, focus, disabled behavior and form semantics. Check against the
+[combobox patterns](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/).
+Avoid replacing a native control with an untested menu for decoration.
 
 ## Controls and transitions
 
