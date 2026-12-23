@@ -45,6 +45,22 @@ class CodingWorkflowContractTest(unittest.TestCase):
                         self.assertIn(reference, links)
                         self.assertTrue((provider.parent / 'references' / reference).is_file())
 
+    def test_both_ui_checks_resolve_the_same_design_palette_section(self):
+        provider = ROOT / 'ai/plugins/producing/skills/design-interface'
+        reference = 'references/checks.md'
+        checks = (provider / reference).read_text()
+        section = 'Palette and appearance checks'
+        target = section.lower().replace(' ', '-')
+        self.assertIn(f'## {section}', checks.splitlines())
+        palette = checks.split(f'## {section}\n', 1)[1].split('\n## ', 1)[0]
+        self.assertIn('](visual.md#three-color-rule)', palette)
+        visual = (provider / 'references/visual.md').read_text()
+        self.assertRegex(visual, r'(?m)^#+ Three-color rule$')
+        for caller in ('review-code', 'verify-interface'):
+            with self.subTest(caller=caller):
+                body = (SKILLS / caller / 'SKILL.md').read_text()
+                self.assertIn(f'`{reference}#{target}`', body)
+
     def test_push_requires_documented_checks_and_integrated_review(self):
         shipping = ' '.join((SKILLS / 'manage-changes/SKILL.md').read_text().split())
         self.assertIn('including push-only requests', shipping)

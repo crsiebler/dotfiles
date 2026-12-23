@@ -145,8 +145,11 @@ without a user-facing effect skip design consultation.
 [review-code](../ai/plugins/coding/skills/review-code/SKILL.md)
 assesses the implementation and available evidence. `verify-interface` checks
 rendered behavior within the authorized flow. Both consult relevant design
-guidance through skill discovery. They retain their own scope and report optional
-polish separately from defects. Non-UI reviews and diagnostics alone skip
+guidance through skill discovery. They enforce the shared
+[three-color check](../ai/plugins/producing/skills/design-interface/references/checks.md#palette-and-appearance-checks)
+by default within scope. Review traces source usage and verification
+checks rendered states. Both report confirmed violations separately from
+optional polish. Non-UI reviews and diagnostics alone skip
 this guidance. Missing references limit coverage without triggering setup or
 another workflow. Refresh both `coding` and `producing` together when authorized.
 

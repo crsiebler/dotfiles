@@ -61,6 +61,18 @@ impact. Trace affected components, tokens and state transitions against the
 project's design system and task requirements. Consider visual hierarchy,
 responsive layout, motion, feedback and recovery where affected.
 
+For UI reviews, enforce the three-color rule by default using
+`references/checks.md#palette-and-appearance-checks` from the discovered
+`design-interface` bundle. Apply its exceptions and evidence criteria.
+Trace affected consumers through component variants, Tailwind utilities,
+CSS variables, theme aliases and hardcoded colors as applicable. Check
+which declarations win in each affected state. Report confirmed accent
+misuse as a requirement breach in the caller's findings format. Cite
+verified file and line locations for the use and its source when available,
+explain the affected action or element and recommend a scoped correction.
+Record unresolved mappings or missing criteria as coverage gaps. Do not
+claim rendered behavior from source alone.
+
 Use source and attributable rendered evidence within the caller's scope.
 Keep inspection-only reviews browser-free. Consulting guidance never starts
 another workflow, authorizes edits or changes the review schema or budget.

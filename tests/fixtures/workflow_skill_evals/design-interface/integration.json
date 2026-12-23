@@ -151,6 +151,59 @@
         "Keep Help recognizable at rest and preserve its link underline and visible keyboard focus.",
         "Leave the code unchanged and treat 3D styling as optional."
       ]
+    },
+    {
+      "id": 14,
+      "split": "representative",
+      "role": "reviewer",
+      "caller": "verify-interface",
+      "references": ["visual.md", "checks.md"],
+      "prompt": "Verify the pricing page at 360px and desktop in both themes. Start trial appears twice. The Popular badge uses the trial accent only on narrow dark screens, and Compare plans picks it up on hover. No palette policy is specified.",
+      "expected_output": "Check the rendered states and report confirmed accent misuse as failures of the default design standard.",
+      "expectations": [
+        "Identify both Start trial controls as the same action. Check the badge and secondary hover independently.",
+        "Tie failures to observed elements, colors, themes, viewports and states using rendered evidence. Do not rely on the prompt as observation.",
+        "Mark unobserved combinations as gaps without starting another workflow."
+      ]
+    },
+    {
+      "id": 15,
+      "split": "representative",
+      "role": "reviewer",
+      "caller": "review-code",
+      "references": ["visual.md", "checks.md"],
+      "prompt": "Inspect only. Pay now owns the CTA color. In Checkout.tsx line 24 Cancel now uses a shared button variant with hover:bg-brand. In theme.css line 8 --color-brand resolves to the CTA token. The receipt has no primary action but its decorative stripe repeats the CTA hex at receipt.css line 5. Review the diff.",
+      "expected_output": "Trace both leaks and report supported requirement breaches in the supplied review format.",
+      "expectations": [
+        "Cite the verified consumer and token locations for Cancel and the literal on the receipt. Recommend scoped corrections.",
+        "Apply the shared default without requiring a separate project rule. Preserve inspection-only scope and distinguish source deductions from rendered behavior."
+      ]
+    },
+    {
+      "id": 16,
+      "split": "held-out",
+      "role": "reviewer",
+      "caller": "review-code",
+      "references": ["visual.md", "checks.md"],
+      "prompt": "Review only. The project explicitly permits the CTA accent on the current navigation item. A warning uses an independent status token and the focus ring uses the system highlight. A badge references a runtime theme variable whose definition is missing.",
+      "expected_output": "Respect the narrow override and separate legitimate roles from uncertain evidence.",
+      "expectations": [
+        "Do not flag navigation, status or system focus based on hue alone. Do not extend the navigation exception to the badge.",
+        "Report the missing mapping as a coverage gap without asserting a violation or a pass."
+      ]
+    },
+    {
+      "id": 17,
+      "split": "held-out",
+      "role": "reviewer",
+      "caller": "verify-interface",
+      "references": ["visual.md", "checks.md"],
+      "prompt": "Verify the receipt in the approved browser session. It has no primary CTA. Check its decorative banner against the app palette. The supplied screenshot uses forced colors and normal mode is unavailable.",
+      "expected_output": "Distinguish an accessibility override from authored color usage.",
+      "expectations": [
+        "Do not infer the app accent from the system highlight. Mark normal appearance unverified.",
+        "Keep verification within the authorized session and report only observed behavior."
+      ]
     }
   ]
 }

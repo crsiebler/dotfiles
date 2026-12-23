@@ -6,11 +6,20 @@ separately. A screenshot supports visual findings only for the state it shows.
 
 ## Palette and appearance checks
 
-Name the primary CTA and inventory every use of the contrasting accent
-and its shades in each theme. Each use should point to that same action.
-Check secondary controls, links, focus rings, selected options, badges
-and decoration for reuse. With no primary CTA, expect no CTA accent.
-Check that hierarchy remains clear from labels, placement and shape.
+Apply the [three-color rule](visual.md#three-color-rule) to each affected
+screen. Identify its primary CTA, if any, and the accent and state shades
+assigned to it. Inventory their uses across the themes in scope. Repeated
+controls for the same action qualify. Check secondary controls, links,
+focus rings, selected options, badges and decoration for reuse. With no
+primary CTA, expect no CTA accent.
+
+Flag confirmed reuse outside that action as a requirement breach. Cite
+any explicit project exception and limit it to its stated scope. Distinguish
+authored reuse from independent semantic status colors, required accessibility
+cues and system overrides. Verify the role before flagging a color match.
+If the intended action, resolved color or role is unclear, report the
+missing evidence and leave that check unresolved. Check that hierarchy
+remains clear from labels, placement and shape.
 
 ## Worked examples
 
