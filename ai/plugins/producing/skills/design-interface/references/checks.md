@@ -4,6 +4,14 @@ Choose the smallest set that can disprove the proposed improvement. State
 the starting conditions, action and expected result. Record actual observations
 separately. A screenshot supports visual findings only for the state it shows.
 
+## Palette and appearance checks
+
+Name the primary CTA and inventory every use of the contrasting accent
+and its shades in each theme. Each use should point to that same action.
+Check secondary controls, links, focus rings, selected options, badges
+and decoration for reuse. With no primary CTA, expect no CTA accent.
+Check that hierarchy remains clear from labels, placement and shape.
+
 ## Worked examples
 
 - **Nested corners.** Inspect the straight gap and the diagonal arc with

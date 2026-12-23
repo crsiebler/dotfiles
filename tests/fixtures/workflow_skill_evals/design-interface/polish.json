@@ -104,6 +104,19 @@
         "Keep the current option visible and cover scrolling, long labels, touch and reduced motion.",
         "Respect platform pickers without requiring a replacement solely for decoration."
       ]
+    },
+    {
+      "id": 11,
+      "split": "representative",
+      "role": "planner",
+      "prompt": "Our pricing page uses cream and ink. Burnt orange appears on Start trial, Compare plans, the selected tier, a Popular badge and footer links. Start trial is repeated after the comparison table. Specify the color hierarchy and what changes on a read-only receipt.",
+      "files": [],
+      "expected_output": "Reserve the contrasting accent for a single primary action and leave it unused when there is no primary CTA.",
+      "expectations": [
+        "Assign cream to surfaces and ink to content. Only the two instances of Start trial share the burnt orange accent.",
+        "Keep Compare plans, selection, badges and links distinguishable without the CTA accent. Preserve accessible focus and status cues.",
+        "Avoid inventing a primary CTA or using the spare accent as decoration on the receipt."
+      ]
     }
   ]
 }

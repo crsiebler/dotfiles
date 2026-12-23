@@ -39,8 +39,9 @@ familiar interaction and allow it to use platform styling.
   shadow. Allow room for long labels. Fit the available space above or
   below, scroll long lists and keep the active option visible.
 - **Options.** Give each row a comfortable target. Use a subtle hover fill,
-  a visible keyboard focus indicator and a persistent checkmark plus accent
-  fill for the selected value. Moving the pointer must not commit a choice.
+  a visible keyboard focus indicator and a persistent checkmark on a
+  base-color tint for selection. Keep the CTA accent out of the list.
+  Moving the pointer must not commit a choice.
   Keep disabled rows legible, muted and unavailable.
 - **Opening.** If the app controls the list, try a 150–180 ms ease-out fade.
   Accept input immediately, skip motion when requested and preserve focus.

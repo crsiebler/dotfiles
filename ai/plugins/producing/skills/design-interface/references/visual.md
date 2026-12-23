@@ -116,14 +116,43 @@ Preserve intentional square or pill shapes and smaller component tokens.
 
 ## Give color a job
 
-Start with a surface and readable ink, then reserve a distinct accent for
-the most important interaction. Cream, ink and burnt orange illustrate the
-roles. Also compare navy/white/pink or charcoal/sand/electric blue. Keep
-semantic colors for status with text or icons. Derive shades from
-a coherent hue, tune neutrals to the brand and reduce glare in dark themes.
+### Three-color rule
+
+Choose the primary action before assigning colors. Use two harmonious base
+colors with enough contrast for reading. Reserve the third color for the
+primary CTA alone. [Reel 7](sources.md) illustrates these combinations.
+
+| Surface | Ink for text and icons | Primary CTA accent |
+| --- | --- | --- |
+| Cream | Ink black | Burnt orange |
+| Navy | White | Hot pink |
+| Charcoal | Sand | Electric blue |
+
+On a pricing page, “Start trial” can repeat above and below the plan table.
+Both instances represent the same action. Give “Compare plans” an outline
+in the ink color. Use base shades for cards, dividers and selected rows,
+underlines for inline links and a checkmark for selection. Keep the accent
+off badges, navigation, illustrations and decorative gradients. Leave it
+unused on screens without a primary CTA.
+
+These are three palette roles. Derive tints and shades for depth and
+interaction states. Keep accent variants on the CTA through hover and
+press. Keep focus, status, destructive actions and data categories
+independent of the CTA accent. Preserve system overrides and pair
+meaningful colors with text, icons or shapes.
+
+### Brand and appearance
+
+Tune neutrals to the brand and reduce glare in dark themes.
 For example, compare `hsl(222 80% 56%)` and `hsl(222 86% 78%)`. Try a
 related dark ink on a warm fill and lower brand saturation in dark mode.
 Test both themes independently, including text on tints and chart labels.
+
+Share role names and contrast targets across products. Let each product
+choose its palette. Preserve locked artwork. For a fixed green and yellow
+logo, for example, try a light canvas, deep green ink and a yellow primary
+CTA with a dark label. Check the face against the canvas as well as the
+label against the face. Add a contrasting edge if needed.
 
 When a screen feels generic, compare two directions using the same real
 content. Vary type, density or imagery deliberately. Remove redundant

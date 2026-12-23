@@ -16,7 +16,7 @@ advice. Do not install, migrate or rewrite configuration implicitly.
 | Decision | Tailwind v3 | Tailwind v4 |
 | --- | --- | --- |
 | Locate the entry | Look for the `@tailwind` directives and active config. | Look for `@import "tailwindcss"` and any explicit `@config` bridge. |
-| Reuse a token such as `bg-action` | Look under `theme.extend.colors.action` or the configured palette. | Look for `--color-action` in `@theme`. Use `@theme inline` when mapping to a CSS variable resolved at the component. |
+| Reuse a token such as `bg-cta` | Look under `theme.extend.colors.cta` or the configured palette. | Look for `--color-cta` in `@theme`. Use `@theme inline` when mapping to a CSS variable resolved at the component. |
 | Find missing utilities | Check `content` paths and template extensions, including shared packages. | Check automatic detection and ignored paths. Register omitted sources with `@source` relative to the stylesheet when authorized. |
 | Light a face from above | `bg-gradient-to-b` | `bg-linear-to-b` |
 | Transition scale and translation utilities | Include `transform` in a custom transition list. | Include `scale` and `translate` individually. |
@@ -27,13 +27,38 @@ and the v4 [theme](https://tailwindcss.com/docs/theme),
 [source detection](https://tailwindcss.com/docs/detecting-classes-in-source-files)
 and [upgrade guide](https://tailwindcss.com/docs/upgrade-guide).
 
+## Three-color rule in Tailwind
+
+Map the surface, ink and primary CTA accent to the app's existing tokens.
+The names below are examples that require matching theme definitions.
+Use the same complete class strings across themes and change the paired
+token values in the app's theme layer.
+
+| Role | Example utilities |
+| --- | --- |
+| Page and ordinary content | `bg-surface text-ink` |
+| Primary CTA button | `bg-cta text-on-cta enabled:hover:bg-cta-hover enabled:active:bg-cta-pressed` |
+| Secondary action | `border border-ink bg-surface text-ink` |
+| Inline link | `text-ink underline underline-offset-2 hover:decoration-2` |
+| Selected row | `bg-selected text-on-selected` with a checkmark |
+| Keyboard focus | `focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus` with a visible outline style |
+
+Assign the CTA variant at the call site. Keep the shared button default
+neutral. For a primary CTA that navigates, keep a real link and use
+`hover:bg-cta-hover active:bg-cta-pressed` without the button's `enabled:`
+guard. Only repeated instances of the same primary action may share the
+accent. Omit it when there is no primary CTA. Keep selection, focus,
+status and decorative utilities independent. Trace aliases to their actual
+colors so a shared brand token cannot silently recolor unrelated elements.
+Check the label against every CTA fill and gradient in both themes.
+
 ## Compose reusable variants
 
 - Start with the project's semantic color pairs, spacing, type, radius,
   elevation and motion tokens. Keep its theme switching and breakpoints.
   Put common layout and focus styles on the component. Map independent
   size and intent options to complete class strings in a scanned file.
-- For example, map `primary` to `bg-action text-on-action` and `danger` to
+- Map destructive actions to a separate pair such as
   `bg-danger text-on-danger` when those tokens exist. Avoid building a
   class from fragments like `bg-${tone}`. Resolve conflicts by choosing
   one utility per property and state. Class attribute order cannot reliably
@@ -72,22 +97,22 @@ try `underline underline-offset-2 hover:decoration-2`. Preserve a visible
 `hover:` on hover capability by default. In v3 check the generated rule
 and gate optional hover effects with a media query where needed.
 
-For an optional raised button, keep the hit area stationary and move only
-the face. This v4 example assumes one direct child and the default palette.
-Substitute existing tokens. The translucent gradient stays fixed while the
+For an optional raised primary CTA, keep the hit area stationary and move
+only the face. This v4 example assumes one direct child and the semantic
+tokens above. The translucent gradient stays fixed while the
 fill changes. A highlight, lower edge and cast shadow create depth.
 On press, shorten the [shadow layers](https://tailwindcss.com/docs/box-shadow)
 as the face sinks. Release restores the hover or resting state.
 
 ```html
 <button type="button" class="inline-grid rounded-lg no-underline hover:no-underline
-  focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700
-  disabled:opacity-50 enabled:hover:[&>span]:bg-blue-700
-  enabled:active:[&>span]:bg-blue-900
+  focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus
+  disabled:opacity-50 enabled:hover:[&>span]:bg-cta-hover
+  enabled:active:[&>span]:bg-cta-pressed
   enabled:active:[&>span]:shadow-[inset_0_1px_2px_#0003,0_0_0_#0000,0_1px_2px_#0002]
   motion-safe:enabled:active:[&>span]:translate-y-px
   motion-safe:enabled:active:[&>span]:scale-[.97]">
-  <span class="pointer-events-none rounded-lg bg-blue-800 px-5 py-3 text-white
+  <span class="pointer-events-none rounded-lg bg-cta px-5 py-3 text-on-cta
     bg-linear-to-b from-white/10 to-black/5
     shadow-[inset_0_1px_0_#fff5,0_2px_0_#0003,0_4px_8px_#0002]
     motion-safe:transition-[background-color,box-shadow,translate,scale]

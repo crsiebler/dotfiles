@@ -64,6 +64,7 @@ Add a darker lower edge and a soft cast shadow. On hover, brighten the
 fill and lengthen the shadow. On press, darken the fill, sink the face and
 shorten the shadow. Release returns to hover or rest as appropriate.
 
+Here Save is the primary CTA. Use base shades for secondary button faces.
 This adaptation uses `<button class="pressable"><span class="face">Save</span></button>`.
 Keep the target and focus ring stationary. Size the face to fill the target
 and apply the component's padding and radius to it. Substitute project
