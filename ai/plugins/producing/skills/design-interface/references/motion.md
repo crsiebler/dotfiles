@@ -46,36 +46,69 @@ independently of animation completion.
   Reel 12 uses `350ms cubic-bezier(.77, 0, .175, 1)`. Keep only the current
   panel interactive. Shorten travel or skip it for repeated steps.
 
+## Distinguish button and link hover
+
+Use a button for actions and a link for navigation. Keep the native role
+when a navigation link looks like a button. Never underline a button label
+on hover, even for a text-only action. Change its fill, border or elevation.
+For links in prose, keep an underline at rest and thicken it on hover.
+Scope text decoration to the component so link rules cannot leak onto a
+button face. Keep a separate `:focus-visible` ring for both controls.
+
 ## Give a button depth
 
 Reel 1 combines a thin top highlight and `:active` scale of .96. Reels 8 and
-12 use .97, with `150ms ease-out` in reel 12. This adaptation adds a darker
-lower lip and a cast shadow. Move the lit face toward the base and shorten
-the shadow together. Restore both on release. Keep one native button, with
-its focus ring and hit area stationary. Put the fill and radius on the child
-face, which should fill the target. Preserve the project's disabled styling.
+12 use .97, with `150ms ease-out` in reel 12. For an optional 3D treatment,
+light the face from above with a subtle vertical gradient and inset rim.
+Add a darker lower edge and a soft cast shadow. On hover, brighten the
+fill and lengthen the shadow. On press, darken the fill, sink the face and
+shorten the shadow. Release returns to hover or rest as appropriate.
+
+This adaptation uses `<button class="pressable"><span class="face">Save</span></button>`.
+Keep the target and focus ring stationary. Size the face to fill the target
+and apply the component's padding and radius to it. Substitute project
+colors and check label contrast across the gradient in each state.
+Transition the solid color beneath a fixed translucent gradient.
 
 ```css
+.inline-link { text-decoration: underline; }
+.pressable, .pressable:hover { text-decoration: none; }
 .pressable > .face {
   display: grid;
   place-items: center;
   pointer-events: none;
+}
+.pressable:not(:disabled, [aria-disabled="true"]) > .face {
+  color: white;
+  background-color: #1949ad;
+  background-image: linear-gradient(to bottom, #ffffff1a, #00000012);
   box-shadow: inset 0 1px 0 #fff5, 0 2px 0 #0003, 0 4px 8px #0002;
 }
-.pressable:enabled:active > .face {
-  box-shadow: inset 0 1px 2px #0003, 0 1px 2px #0002;
+@media (hover: hover) and (pointer: fine) {
+  .inline-link:hover { text-decoration-thickness: 2px; }
+  .pressable:not(:disabled, [aria-disabled="true"]):hover > .face {
+    background-color: #2156bd;
+    box-shadow: inset 0 1px 0 #fff7, 0 2px 0 #0003, 0 6px 12px #0003;
+  }
+}
+.pressable:not(:disabled, [aria-disabled="true"]):active > .face {
+  background-color: #153c90;
+  box-shadow: inset 0 1px 2px #0003, 0 0 0 #0000, 0 1px 2px #0002;
 }
 @media (prefers-reduced-motion: no-preference) {
   .pressable > .face {
-    transition: transform 150ms ease-out, box-shadow 150ms ease-out;
+    transition: background-color 150ms ease-out, box-shadow 150ms ease-out,
+                transform 150ms ease-out;
   }
-  .pressable:enabled:active > .face {
+  .pressable:not(:disabled, [aria-disabled="true"]):active > .face {
     transform: translateY(1px) scale(.97);
   }
 }
 ```
 
-Keep an immediate contrast or fill change when shadows are unavailable.
+Preserve disabled styling. Use a native disabled button and exclude any
+custom disabled states from hover and press feedback. In forced colors,
+retain a visible boundary and use a pressed border when shadows disappear.
 If managing pressed state manually, clear it on drag-off, release, cancel,
 lost capture, blur and disable. Let native activation handle keyboard input.
 

@@ -61,7 +61,7 @@
       "files": [],
       "expected_output": "A stable target, tactile face, reversible icon transition and accurate status.",
       "expectations": [
-        "Keep focus and hit testing on the button. Use a top highlight and reduce elevation as the face depresses.",
+        "Keep focus and hit testing on the button. Use a top highlight, vertical gradient and layered shadows. Transition the face and reduce elevation as it depresses.",
         "Overlap decorative glyphs in one fixed slot. Crossfade with temporary local blur and scale, leaving a single sharp glyph.",
         "Confirm success only on resolution, handle failure and stale callbacks, and preserve feedback without motion."
       ]
@@ -90,6 +90,19 @@
         "Derive 4px padding. At 18px inset, interpolate halfway between 6px and 8px to get 7px.",
         "Show 32px of visual travel in the pull direction, preserve the logical bound and reset on release or cancel.",
         "Treat the example values as tunable and allow a motion-free alternative."
+      ]
+    },
+    {
+      "id": 8,
+      "split": "representative",
+      "role": "planner",
+      "prompt": "Our select field matches the form but opening it shows a plain platform picker. Specify both states for a long list that opens near the bottom of a phone screen.",
+      "files": [],
+      "expected_output": "Specify the field, popup and option states while preserving a usable platform fallback.",
+      "expectations": [
+        "Distinguish hover, keyboard focus, committed selection and disabled options.",
+        "Keep the current option visible and cover scrolling, long labels, touch and reduced motion.",
+        "Respect platform pickers without requiring a replacement solely for decoration."
       ]
     }
   ]

@@ -137,6 +137,20 @@
       "prompt": "The PowerShell terminal wizard loses the current selection after validation fails in a narrow terminal. Recommend a correction without running it.",
       "expected_output": "Preserve keyboard selection and provide readable recovery at narrow widths.",
       "expectations": ["Use flow guidance only. Skip CSS, elevation and motion treatments."]
+    },
+    {
+      "id": 13,
+      "split": "held-out",
+      "role": "reviewer",
+      "caller": "review-code",
+      "references": ["motion.md", "checks.md"],
+      "prompt": "Review only. Our brief reserves underlines for inline links. A shared a:hover, button:hover rule underlines the text-only Save button, a link styled as a primary button and the Help link in a paragraph. Should all three match?",
+      "expected_output": "Identify the selector conflict and recommend scoped feedback while preserving native semantics.",
+      "expectations": [
+        "Keep Save and the button-styled link free of hover underlines. Suggest a surface, border or shadow change.",
+        "Keep Help recognizable at rest and preserve its link underline and visible keyboard focus.",
+        "Leave the code unchanged and treat 3D styling as optional."
+      ]
     }
   ]
 }

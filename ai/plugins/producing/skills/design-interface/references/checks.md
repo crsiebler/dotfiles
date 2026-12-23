@@ -10,6 +10,16 @@ separately. A screenshot supports visual findings only for the state it shows.
   padding held at 4 px. A 12 px outer radius gives an 8 px inner radius
   without a border and 7 px with a 1 px border. Change density and check
   the [wide-gap treatment](visual.md) against the component token.
+- **Button and link hover.** Hover the label and padding of a button, a
+  button-styled link and an inline link. Only the inline link should show
+  an underline. Inspect broad selectors such as `a:hover` and shared label
+  styles for leaks. Check visible focus with Tab and recognition without
+  hover on touch. A disabled button should never lift or depress.
+- **Select field.** Open near a viewport edge with a long selected label.
+  Compare hover, keyboard focus, selection and disabled rows. Try arrow
+  keys, typeahead, Escape, confirmation and touch. Check scrolling, zoom,
+  reduced motion, focus after dismissal and the value submitted. Exercise
+  the system picker fallback separately. Record any unobserved platform UI.
 - **Copy button.** Compare rest, press, drag-off, release and keyboard
   activation. The face depresses while the target and ring stay fixed.
   Try success, failure, rapid reuse and an old reset firing late. Inspect

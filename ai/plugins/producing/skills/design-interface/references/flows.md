@@ -25,6 +25,27 @@ icons inside larger targets, for example `min-inline-size: 44px` and
 `min-block-size: 44px`. Compare actual travel from the preceding control,
 including one-handed use. Avoid overlapping expanded hit areas.
 
+## Design both states of a select
+
+Keep the platform picker for ordinary choices. Design the closed field and
+the open list together. Where the system draws the list, preserve its
+familiar interaction and allow it to use platform styling.
+
+- **Closed field.** Align height, type, padding, border and radius with
+  adjacent inputs. Keep a persistent label, room for the selected value
+  and one trailing chevron. Distinguish focus, error and disabled states.
+- **Open list.** Use the field width as a starting point. Match surface,
+  border and radius tokens, with a tight contact shadow and a softer cast
+  shadow. Allow room for long labels. Fit the available space above or
+  below, scroll long lists and keep the active option visible.
+- **Options.** Give each row a comfortable target. Use a subtle hover fill,
+  a visible keyboard focus indicator and a persistent checkmark plus accent
+  fill for the selected value. Moving the pointer must not commit a choice.
+  Keep disabled rows legible, muted and unavailable.
+- **Opening.** If the app controls the list, try a 150–180 ms ease-out fade.
+  Accept input immediately, skip motion when requested and preserve focus.
+  Use a searchable picker when finding a choice requires filtering.
+
 ## Show real progress
 
 - For known steps, connect the sequence visually and name the current step

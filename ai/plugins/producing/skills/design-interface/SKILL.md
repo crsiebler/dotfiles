@@ -19,6 +19,11 @@ Stay in the caller's workflow, permissions and output format. Skip the design
 steps and deliverables, including the handoff to verification. Reuse relevant
 evidence and treat example values as heuristics unless adopted by the project.
 
+**Button and link hover.** Never underline button text on hover, including
+text-only buttons and links styled as buttons. Change the face, border or
+shadow instead. Keep inline links identifiable at rest and use an underline
+or strengthen the existing one on hover. Preserve visible keyboard focus.
+
 1. **Define the task.** Who is doing what, how often, on which device?
    Identify what they should notice first, the next action and how they will
    know it worked. Preserve useful existing patterns and brand choices.
@@ -45,8 +50,8 @@ creating an interface and when refining one.
 | --- | --- |
 | Flow, state model, component handoff or platform constraints | [Interaction design](references/interaction-design.md) |
 | Hierarchy, spacing, typography, color, concentric radii, shadows, glass, grain or overflow | [Layout and visual detail](references/visual.md) |
-| Decisions, onboarding, forms, navigation, hover intent, trust or recovery | [Flows and controls](references/flows.md) |
-| Tactile buttons, icon swaps, easing, transitions, jitter, gestures or reduced motion | [Motion and feedback](references/motion.md) |
+| Decisions, onboarding, forms, select fields and option lists, navigation, hover intent, trust or recovery | [Flows and controls](references/flows.md) |
+| Button and link hover, 3D buttons, icon swaps, easing, transitions, jitter, gestures or reduced motion | [Motion and feedback](references/motion.md) |
 
 Return the requested artifact. For a design, provide inspectable flows, component
 states, accessibility behavior and tradeoffs. For critique, rank actionable

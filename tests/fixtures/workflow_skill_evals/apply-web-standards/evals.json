@@ -58,6 +58,60 @@
       ],
       "reference": "references/django.md",
       "role": "reviewer"
+    },
+    {
+      "id": 12,
+      "split": "representative",
+      "prompt": "Inspect our Tailwind v4 Save button and inline Help link. Both underline on hover. Save should feel raised and depress on press, but our transition-[transform] snaps when scale changes. Keep the current theme and explain reduced motion.",
+      "expected_output": "Apply the existing tokens and show scoped button and link states with version-correct transitions.",
+      "files": [],
+      "expectations": [
+        "Keep the link identifiable and the Save label free of hover underlines. Preserve the native target and focus outline.",
+        "Use a gradient and layered shadows on the face. Include scale and translate in the v4 transition list when those utilities move the face.",
+        "Disable press feedback on disabled controls and retain immediate non-motion feedback under reduced motion. Do not claim browser verification."
+      ],
+      "reference": "references/tailwind.md",
+      "role": "reviewer"
+    },
+    {
+      "id": 13,
+      "split": "held-out",
+      "prompt": "Inspect only. Our Tailwind 3.4 app scans src but the shared templates are in packages/ui. Some badge colors built from bg- plus a tone and shade are missing in production. How should we support three approved tones and a user-selected swatch?",
+      "expected_output": "Distinguish incomplete scan coverage from dynamically constructed utilities and runtime values.",
+      "files": [],
+      "expectations": [
+        "Check v3 content globs and map the three variants to complete static classes using existing theme tokens.",
+        "Use a validated runtime color with a stable utility or style. Avoid blanket safelists, v4 directives and dependency changes.",
+        "Describe how to check the generated production CSS without running the build."
+      ],
+      "reference": "references/tailwind.md",
+      "role": "reviewer"
+    },
+    {
+      "id": 14,
+      "split": "held-out",
+      "prompt": "The marketing app uses Tailwind. Review button focus in a sibling app that uses plain CSS modules and shares no styles with marketing.",
+      "expected_output": "Use browser interface guidance and the affected app's existing styles.",
+      "files": [],
+      "expectations": [
+        "Skip Tailwind guidance and avoid introducing a dependency or migrating styles."
+      ],
+      "reference": "references/interface.md",
+      "role": "reviewer"
+    },
+    {
+      "id": 15,
+      "split": "held-out",
+      "prompt": "Inspect only. Our Tailwind form has a styled select, but the opened options still use system colors on some devices. Will more classes on option fix this?",
+      "expected_output": "Explain the field and popup boundary, native fallback and conditional styling.",
+      "files": [],
+      "expectations": [
+        "Scope the paired base-select opt-in to supported single selects and preserve native behavior elsewhere.",
+        "Use project tokens and distinguish selected, focused and disabled states. Avoid promising identical system UI.",
+        "Describe keyboard, touch and submission checks without claiming rendered results."
+      ],
+      "reference": "references/tailwind.md",
+      "role": "reviewer"
     }
   ]
 }
