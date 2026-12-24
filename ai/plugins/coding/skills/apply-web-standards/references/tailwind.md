@@ -90,13 +90,13 @@ as the face sinks. Release restores the hover or resting state.
   <span class="pointer-events-none rounded-lg bg-blue-800 px-5 py-3 text-white
     bg-linear-to-b from-white/10 to-black/5
     shadow-[inset_0_1px_0_#fff5,0_2px_0_#0003,0_4px_8px_#0002]
-    motion-safe:transition-[background-color,box-shadow,translate,scale]
+    motion-safe:transition-[box-shadow,translate,scale]
     motion-safe:duration-150 motion-safe:ease-out">Save</span>
 </button>
 ```
 
 For v3, use `bg-gradient-to-b` and
-`motion-safe:transition-[background-color,box-shadow,transform]`.
+`motion-safe:transition-[box-shadow,transform]`.
 Stacked variants apply in reverse order compared with v4. A scoped
 `.save:enabled:active > .face` rule can express the same state more
 clearly. Keep optional movement and transitions inside the motion-safe

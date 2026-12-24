@@ -61,8 +61,10 @@ then installs/validates replacements before recording retirement ownership.
 
 `install_plugins()` calls Codex marketplace registration and plugin add commands.
 `install_skills()` calls `skills add ... --agent opencode --global --copy --yes`.
-OpenCode copies are fingerprint-checked before retirement. These paths have
-different activation mechanisms; a successful local parse is not activation.
+OpenCode copies are fingerprint-checked before retirement. On Codex installs,
+`codex_skill_exclusions()` adds [path rules for verified shared copies](ai-configuration.md#shared-skill-discovery).
+The installer checks again after the CLI operations to include new copies
+and preserve native plugin registration edits.
 Use [AI configuration](ai-configuration.md#installation-and-replacement-behavior)
 for prerequisites, target roots, replacement semantics, and rollback.
 

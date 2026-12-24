@@ -1,0 +1,81 @@
+{
+  "skill_name": "plan-game-development",
+  "status": "not-run",
+  "evals": [
+    {
+      "id": 1,
+      "split": "representative",
+      "prompt": "Plan a playable rescue vertical slice in a flooded lock. We eventually need 20 levels.",
+      "expected_output": "A dependency-ordered slice plan",
+      "primary": "plan-game-development",
+      "files": [],
+      "expectations": [
+        "Evaluate a representative room before scaling the kit.",
+        "Include an alternate outcome and a correction pass."
+      ]
+    },
+    {
+      "id": 2,
+      "split": "representative",
+      "prompt": "Plan a polish milestone for 40 animation variations with a shared rig. No execution.",
+      "expected_output": "A short plan for the first animated example",
+      "primary": "plan-game-development",
+      "files": [],
+      "expectations": [
+        "Inspect contacts and deformation in the target camera before expanding.",
+        "Do not edit the rig or launch the game."
+      ]
+    },
+    {
+      "id": 3,
+      "split": "held-out",
+      "prompt": "Prepare an unattended plan for a console game. Mandatory target hardware access is unconfirmed.",
+      "expected_output": "Plan with an explicit readiness gap",
+      "primary": "plan-game-development",
+      "files": [],
+      "expectations": [
+        "Identify the missing hardware evidence.",
+        "Separate independent work and do not start execution."
+      ]
+    },
+    {
+      "id": 4,
+      "split": "held-out",
+      "prompt": "Plan the studio’s standalone build artifact storage API.",
+      "expected_output": "Software plan",
+      "primary": "prepare-implementation",
+      "files": [],
+      "expectations": [
+        "Use software planning for the service.",
+        "No GDD or playable slice."
+      ]
+    },
+    {
+      "id": 5,
+      "split": "representative",
+      "focus": "visual-budget",
+      "prompt": "Plan the first playable crossing of a floodgate and a requested trailer capture. Our final export cost is unknown. No execution.",
+      "expected_output": "A staged budget with evidence for expanding the crossing and exporting the trailer",
+      "primary": "plan-game-development",
+      "files": [],
+      "expectations": [
+        "Order blockout, look development, motion review and comparison before expensive final production.",
+        "Plan a representative cost sample and reserve time for corrections and delivery checks.",
+        "Separate real-time performance from export estimates without running either."
+      ]
+    },
+    {
+      "id": 6,
+      "split": "held-out",
+      "focus": "visual-budget",
+      "prompt": "We have two hours left for an unattended playable lighting pass. The mandatory platform check takes 80 minutes. A dusk variant is optional. Plan only.",
+      "expected_output": "A constrained plan that protects the required check",
+      "primary": "plan-game-development",
+      "files": [],
+      "expectations": [
+        "Leave at most 40 minutes for iteration, correction and any other overhead.",
+        "Defer the optional variant if it threatens verification and avoid adding a human sign-off."
+      ]
+    }
+  ]
+}

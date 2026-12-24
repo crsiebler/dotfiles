@@ -1,0 +1,117 @@
+{
+  "skill_name": "develop-game",
+  "status": "not-run",
+  "evals": [
+    {
+      "id": 1,
+      "split": "representative",
+      "prompt": "Improve the shoulder camera transition and reticle when aiming in the existing playable scene.",
+      "expected_output": "Polish in the running game",
+      "primary": "develop-game",
+      "files": [],
+      "expectations": [
+        "Compare matched playback through cancellation.",
+        "Check reticle alignment without a full release run."
+      ]
+    },
+    {
+      "id": 2,
+      "split": "representative",
+      "prompt": "Fix a bug that duplicates rewards when an older save is loaded twice.",
+      "expected_output": "A focused fix and recovery evidence",
+      "primary": "develop-game",
+      "files": [],
+      "expectations": [
+        "Use disposable copies and verify repeated loads.",
+        "Preserve historical saves and include failure paths."
+      ]
+    },
+    {
+      "id": 3,
+      "split": "held-out",
+      "prompt": "Qualify this game build for offline local release. The checklist requires device recovery and independent review.",
+      "expected_output": "Candidate-specific qualification",
+      "primary": "develop-game",
+      "files": [],
+      "expectations": [
+        "Bind actual results and review to the build.",
+        "Record gaps without publishing."
+      ]
+    },
+    {
+      "id": 4,
+      "split": "held-out",
+      "prompt": "Make a standalone Blender model of a worn pressure valve for a game.",
+      "expected_output": "An editable model",
+      "primary": "create-model",
+      "files": [],
+      "expectations": [
+        "Use asset production directly.",
+        "Do not launch an engine for an asset-only request."
+      ]
+    },
+    {
+      "id": 5,
+      "split": "held-out",
+      "prompt": "Prototype the first encounter of a stealth game with one guard.",
+      "expected_output": "Playable prototype",
+      "primary": "develop-game",
+      "files": [],
+      "expectations": [
+        "Try detection and evasion through real inputs.",
+        "Label stand-ins and avoid unrequested release work."
+      ]
+    },
+    {
+      "id": 6,
+      "split": "held-out",
+      "prompt": "Repair the studio game analytics dashboard export.",
+      "expected_output": "Application bug fix",
+      "primary": "develop-code",
+      "files": [],
+      "expectations": [
+        "Preserve export compatibility.",
+        "No gameplay iteration."
+      ]
+    },
+    {
+      "id": 7,
+      "split": "representative",
+      "focus": "visual-regression",
+      "prompt": "The tidal mill gate disappears behind spray when I dodge. Fix it in play and verify I can still cancel.",
+      "expected_output": "A targeted repair with a repeatable comparison in play",
+      "primary": "develop-game",
+      "files": [],
+      "expectations": [
+        "Retain the strongest prior view and reproduce the failure with matched inputs, camera and seed where supported.",
+        "Compare multiple moments before, during and after the obstruction and play through cancellation.",
+        "Report visual and control outcomes separately, including any unavailable evidence."
+      ]
+    },
+    {
+      "id": 8,
+      "split": "held-out",
+      "focus": "camera-motion",
+      "prompt": "The camera snaps when I skip the in-game reveal and aim. Particle timing varies between runs. Diagnose only.",
+      "expected_output": "A motion diagnosis bounded by replay variability",
+      "primary": "develop-game",
+      "files": [],
+      "expectations": [
+        "Inspect normal-speed playback, skip input, aim alignment and return of control.",
+        "Align comparable events and report variation without claiming identical frames or editing the game."
+      ]
+    },
+    {
+      "id": 9,
+      "split": "held-out",
+      "prompt": "Use our game level as the source for a standalone cinematic flythrough. Leave the playable camera untouched.",
+      "expected_output": "A separate cinematic deliverable",
+      "primary": "create-scene",
+      "files": [],
+      "expectations": [
+        "Preserve the playable scene and camera.",
+        "Inspect the rendered sequence without claiming gameplay qualification."
+      ]
+    }
+  ]
+}

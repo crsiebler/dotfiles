@@ -112,6 +112,20 @@
       ],
       "reference": "references/tailwind.md",
       "role": "reviewer"
+    },
+    {
+      "id": 18,
+      "split": "held-out",
+      "role": "reviewer",
+      "prompt": "Inspect only. A Tailwind v4 checkout uses the same brand blue on Pay now, Cancel, every focus outline and selected delivery options. The shared component also ships in a v3 app. How should we scope the colors in both themes?",
+      "files": [],
+      "expected_output": "Apply version-appropriate semantic utilities without migrating either app.",
+      "expectations": [
+        "Allow brand reuse where controls retain clear hierarchy, focus and selected states.",
+        "Show complete classes and distinguish v3 theme configuration from v4 theme variables.",
+        "Require contrast checks on actual label and fill pairs in both themes without claiming execution."
+      ],
+      "reference": "references/tailwind.md"
     }
   ]
 }

@@ -1,6 +1,6 @@
 ---
 name: prepare-implementation
-description: Plan autonomous implementation of approved PRDs or bounded requirements with agent-executable acceptance checks, dependency DAG, and upfront resolution of approval gates. Planning only; does not execute the plan.
+description: Plan autonomous delivery of applications, services, infrastructure or standalone tooling from a brief or PRD with dependencies, acceptance and readiness checks. Planning only. Use plan-game-development for playable milestones and creative game production.
 ---
 
 # Prepare Implementation

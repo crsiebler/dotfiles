@@ -7,9 +7,11 @@ Compare meaningful alternatives and explain the selected tradeoff. Keep estimate
 distinct from commitments. Produce requested planning/design artifacts only;
 do not change implementation, create execution logs or start work.
 
-Discover write-requirements, prepare-implementation, plan-product or
-design-interface for the actual task. Use their existing formats and resource
-contracts. State required verification, resource ownership, stop conditions and
+For games, discover design-game for creative design or plan-game-development
+for playable milestones. For applications, services and tools, discover
+write-requirements, prepare-implementation, plan-product or design-interface
+as appropriate. Follow the selected skill's format and resource contracts.
+State required verification, resource ownership, stop conditions and
 authority needed for proposed operations. Do not turn recommendations into
 permission grants or dispatch workers. Missing evidence becomes an explicit
 assumption or bounded research request returned to the main session.

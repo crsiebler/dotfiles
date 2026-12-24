@@ -54,6 +54,9 @@ class CoreRolesTest(unittest.TestCase):
                         if target.suffix == '.md':
                             pending.append(target)
                 self.assertIn((destination / 'references/requirements.md').resolve(), visited)
+                if entry.parents[2].name == 'gaming' or entry.parent.name == 'create-scene':
+                    references = {p.resolve() for p in (destination / 'references').rglob('*.md')}
+                    self.assertEqual(references - visited, set())
 
     def test_pr_review_dispatch_uses_one_reviewer_and_optional_auditor(self):
         text = (ROOT / 'ai/opencode/commands/review-pr.md').read_text()
@@ -79,7 +82,7 @@ class CoreRolesTest(unittest.TestCase):
 
     def test_skills_and_dependencies_are_unique_and_indexed(self):
         skills = list(PLUGINS.glob('*/skills/*/SKILL.md'))
-        self.assertEqual(51, len(skills))
+        self.assertEqual(55, len(skills))
         names = []
         inventory = (ROOT / 'docs/skill-dependencies.md').read_text()
         for source in skills:

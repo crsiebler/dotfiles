@@ -162,6 +162,29 @@ class RetirementTest(unittest.TestCase):
         manager.record(verify=True)
         self.assertTrue((self.shared / 'current').is_symlink())
 
+    def test_shared_exclusions_require_exact_current_or_recorded_copies(self):
+        current = self.put(self.shared / 'current/SKILL.md')
+        older = self.put(self.shared / 'older/SKILL.md', 'previous release')
+        custom = self.put(self.shared / 'custom/SKILL.md')
+        self.put(self.shared / 'personal/SKILL.md')
+        self.put(self.shared / 'retired/SKILL.md')
+        self.put(self.target / 'skills/private/SKILL.md')
+        (self.shared / 'linked').symlink_to(current.parent, target_is_directory=True)
+        expected = self.m.fingerprint(current.parent)
+        prior = self.manager({'older': self.m.fingerprint(older.parent),
+                              'custom': expected, 'retired': expected})
+        prior.record()
+        self.put(custom.parent / 'extra.txt', 'local change')
+        desired = dict.fromkeys(('current', 'older', 'custom', 'private', 'linked'), expected)
+        for target in (self.target, self.home / 'codex'):
+            manager = self.m.Skills(self.source, target, self.shared, desired)
+            manager.prepare()
+            self.assertEqual(manager.verified_shared(self.target), {current, older})
+        # Another checkout's inventory cannot prove ownership.
+        other = self.m.Skills(self.root / 'another', self.home / 'codex', self.shared, desired)
+        other.prepare()
+        self.assertEqual(other.verified_shared(self.target), {current})
+
     def test_native_only_removes_recorded_missing_plugin_with_same_source(self):
         desired = [('keep', self.source / 'ai/plugins/keep')]
         self.put(desired[0][1] / '.codex-plugin/plugin.json', '{"name":"keep"}')
