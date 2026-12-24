@@ -5,6 +5,79 @@ execution prerequisite or a permission grant. Ordinary coding uses develop-code;
 explicit parallel plan execution uses run-agent-team. Planning alone never starts
 either workflow or creates progress/memory.
 
+## Game production
+
+Choose by the requested deliverable. A game repository can contain both a
+playable client and conventional tools. An explicit request for a skill or a
+specific artifact takes precedence. Enter directly at the relevant activity.
+
+| Request | Craft skill | OpenCode shortcut | First useful result |
+| --- | --- | --- | --- |
+| Design an encounter or critique a game HUD | [design-game](../ai/plugins/gaming/skills/design-game/SKILL.md) | `/design-game` | Player decision, alternatives and visible consequences |
+| Plan a vertical slice or game production | [plan-game-development](../ai/plugins/gaming/skills/plan-game-development/SKILL.md) | `/plan-game` | Playable milestone with dependencies, a quality target and evidence |
+| Build, diagnose, tune or qualify gameplay | [develop-game](../ai/plugins/gaming/skills/develop-game/SKILL.md) | `/develop-game` | Changed experience and focused evidence within the requested scope |
+| Compose a standalone 2D, 2.5D or 3D scene | [create-scene](../ai/plugins/producing/skills/create-scene/SKILL.md) | Use the skill by name | Brief, editable composition, still or sequence as requested |
+
+A standalone model belongs to `create-model`. A studio dashboard uses
+`design-interface` or `develop-code`. Planning a build service uses
+`prepare-implementation`. For a game HUD, consult shared interface guidance
+only for missing topics. Keep the existing native roles and approval rules.
+
+For example, start a rescue mission with one operator, threat and room.
+Try moving to cover, aiming, cancelling and committing. Inspect silhouettes
+and contacts from both cameras and verify the actual action cost. Correct
+the representative example before producing a larger kit. A reversible
+lighting adjustment usually needs a matched shot. A save migration needs
+historical fixtures, failure and recovery evidence even during polish.
+Qualification retains the required checks and independent review.
+
+### Visual production
+
+Choose the workflow by what the user wants to do with the result. These
+examples all use the same location.
+
+| Request | Owner and evidence |
+| --- | --- |
+| Show players that the tide is rising before they choose a route | `design-game` describes [environmental cues](../ai/plugins/gaming/skills/design-game/references/environment-direction.md), competing directions and the view most likely to hide a warning. |
+| Plan the first playable crossing | `plan-game-development` [budgets the passes](../ai/plugins/gaming/skills/plan-game-development/references/production-budgets.md) and reserves time for corrections and final checks. |
+| Keep the warning visible during a dodge | `develop-game` checks the [playable scene](../ai/plugins/gaming/skills/develop-game/references/scene-production.md) with real controls, including cancellation and camera recovery. |
+| Paint a flat backdrop of the crossing | `create-scene` uses the [2D guide](../ai/plugins/producing/skills/create-scene/references/2d-scenes.md) to check composition, layer alignment, masks and export edges. |
+| Pan past the crossing with a painted skyline behind it | `create-scene` uses the [2.5D guide](../ai/plugins/producing/skills/create-scene/references/2-5d-scenes.md) to check parallax, occlusion and coverage at both ends of the move. |
+| Film a modeled crossing at dawn and in a storm | `create-scene` uses the [3D guide](../ai/plugins/producing/skills/create-scene/references/3d-scenes.md) to check scale, materials, light and camera clearance. |
+| Supply an animated pixel-art gate sheet or encode existing frames | `create-sprites` owns the sheet. `create-gif` handles GIF assembly. |
+| Supply interchangeable walkway pieces or animate one gate | `build-modular-kit` verifies assembled joins. `animate-model` verifies the gate clip. Neither requires a full scene production run. |
+
+Choose scene guidance by the source and the views it must support. A painted
+isometric map can be 2D, while the same projection over modeled buildings
+uses the 3D checks. Combine the relevant checks for mixed scenes. Keep a
+[shared editable base](../ai/plugins/producing/skills/create-scene/references/procedural-environments.md)
+when producing variants.
+
+For visual revisions, retain the best verified pass. Compare the same crop
+or camera view before and after the change, with matched timestamps for motion.
+Watch inexpensive previews at normal speed and inspect demanding details at
+delivery resolution before a costly export. A storm might improve the sense
+of danger while hiding the warning. Preserve the lighting and correct the
+obscuring spray, then replay the transition. See [visual regression](../ai/plugins/gaming/skills/develop-game/references/visual-regression.md)
+and [scene previews](../ai/plugins/producing/skills/create-scene/references/visual-iteration.md).
+Keep claims specific to the evidence. A flythrough cannot establish traversal,
+responsiveness or real-time cost.
+
+### Evaluating workflow selection
+
+The [scenario fixtures](../tests/fixtures/workflow_skill_evals/) under the
+three gaming skill names and [create-scene](../tests/fixtures/workflow_skill_evals/create-scene/evals.json)
+describe representative and held-out requests. The optional `focus` field
+identifies a visual risk, and `primary` names the expected workflow. Scene
+cases use `dimension` to cover each guide in both splits. These fixtures
+are specifications. For a comparison, present only the prompt and
+supplied inputs in fresh sessions with the same model, permissions and project
+baseline. Record the chosen workflow, first playable or standalone result, first visual
+comparison, repeated checks, unnecessary workflow or agent starts and defects
+found at integration. Compare matched captures against the same art brief.
+Record time and token costs only when measured. Keep held-out cases separate
+during tuning and never infer quality or speed from static validation.
+
 ## Approval scope across workflows
 
 Check the user's existing authorization before prompting. A bounded grant survives

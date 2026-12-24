@@ -1,6 +1,6 @@
 ---
 name: write-requirements
-description: Define scoped outcomes and verifiable acceptance for bounded tasks or larger PRDs.
+description: Define scoped software or product requirements and verifiable acceptance for bounded tasks or larger PRDs. Use design-game for game mechanics, creative direction and game design documents.
 ---
 
 # Write Requirements

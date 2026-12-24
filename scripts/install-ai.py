@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Local AI configuration installer. Requires Python 3.11+, no pip packages.
 
-Managed files replace installed files with private backups. Only explicit
-DOTFILES placeholders are expanded; native environment references stay intact.
+Managed files replace installed files with private backups. Codex excludes
+verified shared skill copies. Native environment references stay intact.
 No login, dependency bootstrap, shell setup, or binary install.
 """
 import argparse
@@ -422,24 +422,38 @@ def install_skills(plugins, execute=run):
         say(f'Installed skills bundle {name}.')
 
 
-def check_skill_copies(plugins, target):
-    """Refuse CLI copy if its directory replacement would delete custom files."""
+def check_skill_copies(plugins, target, *, desired=None):
+    """Preflight both possible CLI copy destinations before replacing any files."""
     backups = []
     stamp = datetime.datetime.now().strftime('%Y%m%d_%H%M%S_%f')
+    backup_root = target / '.install-ai-backups' / stamp
+    # Keep the existing private backup layout. Global OpenCode copies can
+    # instead land in the shared root, even with a custom XDG_CONFIG_HOME.
+    roots = [(target / 'skills', 'skills'), (Path.home() / '.agents/skills', 'shared-skills')]
     for _, plugin in plugins:
         for skill in (plugin / 'skills').glob('*/SKILL.md'):
             source = skill.parent
-            destination = target / 'skills' / source.name
-            if any(p.is_symlink() for p in [destination, *destination.parents]):
-                raise ValueError(f'skill destination uses a symlink: {destination}; resolve manually')
-            for old in destination.rglob('*'):
-                relative = old.relative_to(destination)
-                new = source / relative
-                if old.is_symlink() or not new.exists() or old.is_dir() != new.is_dir():
-                    raise ValueError(f'skill copy would replace or remove an unmanaged asset: {old}; inspect the destination before installing')
-                if old.is_file() and old.read_bytes() != new.read_bytes():
-                    backups.append((target / '.install-ai-backups' / stamp / 'skills' / source.name / relative,
-                                    old.read_bytes()))
+            for base, label in roots:
+                destination = base / source.name
+                # Check parents first. A file at a copy root makes its children
+                # appear absent, even though the CLI cannot create them.
+                for path in (*reversed(destination.parents), destination):
+                    if path.is_symlink():
+                        raise ValueError(f'skill destination uses a symlink: {path}; resolve manually')
+                    if path.exists() and not path.is_dir():
+                        raise ValueError(f'skill destination is not a directory: {path}')
+                for old in destination.rglob('*'):
+                    relative = old.relative_to(destination)
+                    new = source / relative
+                    key = relative.as_posix() + ('/' if old.is_dir() else '')
+                    if (old.is_symlink() or not (old.is_dir() or old.is_file())
+                            or not new.exists() or old.is_dir() != new.is_dir()
+                            or (desired is not None and key not in desired[source.name])):
+                        raise ValueError(f'skill copy would replace or remove an unmanaged asset: {old}; inspect the destination before installing')
+                    if old.is_file():
+                        content = old.read_bytes()
+                        if content != new.read_bytes():
+                            backups.append((backup_root / label / source.name / relative, content))
     return backups
 
 
@@ -525,6 +539,31 @@ def render_config(source, environment, *, validate=False):
         raise ValueError(f'{source.name}: invalid rendered configuration') from None
 
 
+def codex_skill_exclusions(content, paths):
+    """Append path-only rules without rewriting source or native plugin settings."""
+    paths = set(paths)
+    if not paths:
+        return content
+    try:
+        config = tomllib.loads(content.decode())
+        existing = config.get('skills', {}).get('config', [])
+        by_path = {rule['path']: rule.get('enabled') for rule in existing if 'path' in rule}
+        extra = []
+        for path in sorted(paths):
+            if not path.is_absolute():
+                raise ValueError('Codex skill exclusions require absolute paths')
+            if str(path) in by_path:
+                if by_path[str(path)] is not False:
+                    raise ValueError('conflicting Codex skills.config path rule')
+                continue
+            extra.append(f'\n[[skills.config]]\npath = {toml_value(str(path))}\nenabled = false\n')
+        result = content + ''.join(extra).encode()
+        tomllib.loads(result.decode())
+        return result
+    except (tomllib.TOMLDecodeError, AttributeError, TypeError, UnicodeError):
+        raise ValueError('invalid Codex skills.config; use [[skills.config]] tables') from None
+
+
 def config_bytes(path, source, environment=None, base_config=None):
     content, managed = render_config(source, environment or {})
     if content != source.read_bytes() and path.resolve().is_relative_to(ROOT / 'ai'):
@@ -593,20 +632,24 @@ def main():
     skill_retirement = None
     plugin_retirement = None
     desired = {}
-    skill_target = Path.home()
+    home = Path.home()
+    codex_home = Path(os.environ.get('CODEX_HOME', home / '.codex'))
+    opencode_home = Path(os.environ.get('XDG_CONFIG_HOME', home / '.config')) / 'opencode'
+    skill_target, other_home = ((opencode_home, codex_home) if 'opencode' in targets
+                                else (codex_home, opencode_home))
+    codex_config = codex_home / 'config.toml'
+    exclusions = set()
     if args.target != 'validate':
         spec = importlib.util.spec_from_file_location('ai_retirement', ROOT / 'scripts/ai_retirement.py')
         assert spec and spec.loader
         retirement = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(retirement)
-        skill_target = (Path(os.environ.get('XDG_CONFIG_HOME', Path.home() / '.config')) / 'opencode'
-                        if 'opencode' in targets else Path(os.environ.get('CODEX_HOME', Path.home() / '.codex')))
         if not skill_target.is_absolute():
             raise ValueError('CODEX_HOME and XDG_CONFIG_HOME must be absolute paths when set')
         desired = {p.parent.name: retirement.skill_copy_fingerprint(p.parent)
                    for _, source in plugins for p in (source / 'skills').glob('*/SKILL.md')}
         skill_retirement = retirement.Skills(
-            ROOT, skill_target, Path.home() / '.agents/skills', desired,
+            ROOT, skill_target, home / '.agents/skills', desired,
             agent='opencode' if 'opencode' in targets else 'codex',
             lock_path=(Path(os.environ['XDG_STATE_HOME']) / 'skills/.skill-lock.json'
                        if os.environ.get('XDG_STATE_HOME') else None))
@@ -615,16 +658,15 @@ def main():
             if run(['skills', '--version']).strip() != '1.5.24':
                 raise ValueError('Skills CLI 1.5.24 required for scoped retirement; preview and reconcile the CLI version')
         if 'codex' in targets:
-            plugin_target = Path(os.environ.get('CODEX_HOME', Path.home() / '.codex'))
-            if not plugin_target.is_absolute():
+            if not codex_home.is_absolute():
                 raise ValueError('CODEX_HOME must be absolute')
-            retirement.safe(plugin_target)
-            plugin_retirement = retirement.Plugins(ROOT, plugin_target, manifest['name'], plugins)
+            retirement.safe(codex_home)
+            plugin_retirement = retirement.Plugins(ROOT, codex_home, manifest['name'], plugins)
             if args.preview:
                 plugin_retirement.prepare(None)
             else:
                 PROGRESS.destination_preflight = True
-                plugin_target.mkdir(parents=True, exist_ok=True)
+                codex_home.mkdir(parents=True, exist_ok=True)
                 check_plugins(ROOT, manifest['name'], plugins)
                 installed = parse_json(run(['codex', 'plugin', 'list', '--marketplace',
                                             manifest['name'], '--json']), 'CLI JSON while listing plugins')
@@ -645,14 +687,11 @@ def main():
     plans = []
     inventories = []
     skill_backups = []
-    home = Path.home()
-    codex_home = Path(os.environ.get('CODEX_HOME', home / '.codex'))
     instructions = common_instructions.read_bytes()
     for harness in targets:
         PROGRESS.phase = f'preparing {harness}'
         source = ROOT / 'ai' / harness
-        target = (codex_home if harness == 'codex' else
-                  Path(os.environ.get('XDG_CONFIG_HOME', home / '.config')) / 'opencode')
+        target = codex_home if harness == 'codex' else opencode_home
         if not target.is_absolute():
             raise ValueError('CODEX_HOME and XDG_CONFIG_HOME must be absolute paths when set')
         filename = 'config.toml' if harness == 'codex' else 'opencode.json'
@@ -670,9 +709,22 @@ def main():
         for file in [source / filename, *sorted(source.glob('*.config.toml')),
                      *sorted(source.glob('cli.json'))]:
             if args.target == 'validate':
-                render_config(file, {}, validate=True)
+                content, _ = render_config(file, {}, validate=True)
+                if file.name == 'config.toml':
+                    codex_skill_exclusions(content, [Path('/validation/.agents/skills/example/SKILL.md')])
                 continue
             content = config_bytes(target / file.name, file, os.environ, base_config)
+            if file.name == 'config.toml':
+                assert skill_retirement is not None
+                if codex_config.resolve().is_relative_to(ROOT / 'ai'):
+                    raise ValueError('refusing to write Codex configuration into the AI source directory')
+                # Check compatibility before writes, including on a fresh home
+                # where the copies will only appear after skills add.
+                if args.target == 'all':
+                    codex_skill_exclusions(content, (skill_retirement.shared / name / 'SKILL.md'
+                                                     for name in desired))
+                exclusions = skill_retirement.verified_shared(other_home)
+                content = codex_skill_exclusions(content, exclusions)
             data = tomllib.loads(content.decode()) if file.suffix == '.toml' else json.loads(content)
             if file.name == filename:
                 base_config = data
@@ -686,7 +738,7 @@ def main():
         plans.append((target / 'AGENTS.md', instructions))
         if harness == 'opencode':
             if args.target != 'validate':
-                skill_backups = check_skill_copies(plugins, target)
+                skill_backups = check_skill_copies(plugins, target, desired=desired)
             for file in native_agents:
                 plans.append((target / 'agents' / file.name, file.read_bytes()))
             for folder in ('commands',):
@@ -745,8 +797,8 @@ def main():
         say(f'Installed files in {target}: {rendered + native} agents '
             f'({rendered} rendered + {native} native), {commands} commands.')
     if 'codex' in targets:
-        PROGRESS.phase = f'installing Codex plugins; config {codex_home / "config.toml"}'
-        with_native_backup(codex_home / 'config.toml',
+        PROGRESS.phase = f'installing Codex plugins; config {codex_config}'
+        with_native_backup(codex_config,
                            lambda: install_plugins(ROOT, manifest['name'], plugins))
         assert plugin_retirement is not None
         plugin_retirement.verify(run)
@@ -768,8 +820,18 @@ def main():
     skill_retirement.apply(run)
     skill_retirement.record()
     if plugin_retirement:
-        with_native_backup(codex_home / 'config.toml', lambda: plugin_retirement.apply(run))
+        with_native_backup(codex_config, lambda: plugin_retirement.apply(run))
         plugin_retirement.record()
+        PROGRESS.phase = 'verifying Codex shared skill exclusions'
+        # The CLI can copy into either root. Check the shared tree itself,
+        # then extend the live TOML so native registration edits survive.
+        verified = skill_retirement.verified_shared(other_home)
+        if not exclusions <= verified:
+            raise ValueError('managed shared skills changed during installation; inspect and retry')
+        retirement.safe(codex_config)
+        content = codex_skill_exclusions(codex_config.read_bytes(), verified)
+        write_managed(codex_config, content)
+        say(f'Codex excludes {len(verified)} verified shared skill copies.')
     say(f'Completed {PROGRESS.plugins} plugins and {PROGRESS.bundles} skill bundles.')
     say('AI configuration installed. Restart the selected harness. No authentication performed.')
 

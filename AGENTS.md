@@ -18,7 +18,13 @@ defines the native role contract.
 
 - Portable skills live in `ai/plugins/<plugin>/skills/<action>/`. The checkout-local
   `craft` marketplace at `.agents/plugins/marketplace.json` contains `coding`,
-  `reporting`, `researching`, `delegating`, and `producing`.
+  `reporting`, `researching`, `delegating`, `producing`, and `gaming`.
+  `gaming` owns `design-game`, `plan-game-development` and `develop-game`.
+  Keep creative direction, planning and playable implementation distinct.
+  Standalone asset creation stays in `producing` and software tools in `coding`.
+  Use `create-scene` in `producing` for standalone 2D, 2.5D and 3D compositions.
+  Select references by how the scene represents depth. Keep playable locations
+  and in-game camera changes in `develop-game`. Preserve project style and tools.
   `producing` owns `create-model`, `rig-model`, `animate-model`, `build-modular-kit`, `create-audio`, `create-sprites`, `create-gif`, `create-docx`,
   `create-pptx`, `create-xlsx`, and `create-pdf`; `coding` owns `create-skill`
   and `create-mcp-server`.
@@ -27,7 +33,7 @@ defines the native role contract.
   Prefer adequate native tools for simple reads. Resolve bundled resources from
   the loaded skill. Each skill links to `references/requirements.md` for required
   and optional dependencies, installation instructions, and availability checks.
-  Keep the 51-skill [dependency inventory](docs/skill-dependencies.md) aligned with
+  Keep the 55-skill [dependency inventory](docs/skill-dependencies.md) aligned with
   source changes. Core-method additions include operate-systems and assess-controls
   in coding, analyze-data/research-users in researching, plan-product in reporting,
   write-content/design-interface in producing, and prepare-handoff in delegating.
@@ -99,7 +105,7 @@ defines the native role contract.
 - `use-subagents` bundles discovery tooling; do not install it globally.
   Inspecting a definition is not a native delegated invocation.
 - OpenCode commands are `/create-sprite`, `/define-requirements`, `/plan-work`,
-  `/ship`, `/find-agents`, and unchanged `/review-pr`. `create-sprites` owns common
+  `/design-game`, `/plan-game`, `/develop-game`, `/ship`, `/find-agents`, and `/review-pr`. `create-sprites` owns common
   generation rules; load its Godot reference only for Godot requests or relevant
   project context. Asset-only work must not require a Godot binary.
 - `create-audio` owns the audio generation workflow and backend adapters;
@@ -111,8 +117,10 @@ defines the native role contract.
   installations are not automatically moved or removed. No chat-provider entry
   is added for an audio-only model.
 - Managed AI JSON/TOML files replace installed settings. Preserve source bytes
-  except for [explicit private placeholders](docs/ai-configuration.md#private-installation-values)
-  and the optional Home Assistant MCP fragment. Keep desired local settings
+  except for [explicit private placeholders](docs/ai-configuration.md#private-installation-values),
+  the optional Home Assistant MCP fragment and generated [Codex exclusions](docs/ai-configuration.md#shared-skill-discovery).
+  Exclude only verified shared Craft copies by absolute `SKILL.md` path.
+  Keep desired local settings
   and permission restrictions in source before installation. Preserve preflight
   checks and timestamped backups. After installation, verify the installed files,
   retain needed rollback copies outside cleanup locations before `make clean`.
@@ -131,6 +139,10 @@ defines the native role contract.
   `make preview-ai-cleanup` (optional `AI_TARGET=opencode|codex`) is read-only and
   does not invoke either CLI. Inventories bind to the checkout; never hand-edit
   them to manufacture ownership. Preserve unverified/customized/symlinked assets.
+  Preflight current OpenCode skill names in both the private and shared roots.
+  Retain changed-file backups in separate `skills/` and `shared-skills/`
+  subdirectories under the timestamped OpenCode backup root. Check both
+  before cleanup.
   Native removal is limited to previously recorded plugins removed from the
   current marketplace; preserve current Craft bundles and unrelated plugins.
 - `make install` additionally modifies shell/env/global Git and installs OpenCode but not Codex or global subagents. Never use it as

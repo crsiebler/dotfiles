@@ -54,6 +54,30 @@ class InstallTest(unittest.TestCase):
                 source = ROOT / relative
                 self.assertEqual(m.config_bytes(source, source), source.read_bytes())
 
+    def test_codex_exclusions_cover_the_marketplace_by_file_only(self):
+        m = self.module()
+        plugins = m.local_plugins(ROOT, m.load_config(ROOT / '.agents/plugins/marketplace.json'))
+        shared = Path('/home/space "café"\\user/.agents/skills')
+        paths = [shared / file.parent.name / 'SKILL.md'
+                 for _, source in plugins for file in (source / 'skills').glob('*/SKILL.md')]
+        self.assertTrue(paths)
+        self.assertEqual(len(paths), len(set(paths)))
+        base = (b'# Keep formatting.\r\n[[skills.config]]\r\n'
+                b'path = "/outside/personal/SKILL.md"\r\nenabled = true')
+        self.assertEqual(m.codex_skill_exclusions(base, []), base)
+        result = m.codex_skill_exclusions(base, paths + paths)
+        self.assertTrue(result.startswith(base))
+        self.assertEqual(m.codex_skill_exclusions(result, paths), result)
+        self.assertEqual(m.codex_skill_exclusions(base, reversed(paths)), result)
+        self.assertEqual(tomllib.loads(result.decode())['skills']['config'], [
+            {'path': '/outside/personal/SKILL.md', 'enabled': True},
+            *({'path': str(path), 'enabled': False} for path in sorted(paths)),
+        ])
+        with self.assertRaisesRegex(ValueError, 'skills.config'):
+            m.codex_skill_exclusions(b'[skills]\nconfig = []\n', paths)
+        with self.assertRaisesRegex(ValueError, 'conflicting'):
+            m.codex_skill_exclusions(base, [Path('/outside/personal/SKILL.md')])
+
     def test_private_values_are_serialized_once_and_only_in_string_values(self):
         m = self.module()
         private = 'fixture"\\\n\t# café 😀\x7f {{DOTFILES_SECOND}}'
@@ -588,17 +612,41 @@ class InstallTest(unittest.TestCase):
         self.assertEqual(calls, [['skills', 'add', str(ROOT / 'ai/plugins/coding/skills'),
                                  '--agent', 'opencode', '--global', '--copy', '--yes']])
 
+    def test_gaming_discovery_and_install_targets(self):
+        m = self.module()
+        manifest = json.loads((ROOT / '.agents/plugins/marketplace.json').read_text())
+        plugins = m.local_plugins(ROOT, manifest)
+        gaming = dict(plugins)['gaming']
+        self.assertEqual(gaming, ROOT / 'ai/plugins/gaming')
+        names = {p.parent.name for p in (gaming / 'skills').glob('*/SKILL.md')}
+        self.assertEqual(names, {'design-game', 'plan-game-development', 'develop-game'})
+        calls = []
+
+        def capture(argv):
+            calls.append(argv)
+            if argv[1:4] == ['plugin', 'marketplace', 'list']:
+                return '{"marketplaces": []}'
+            if argv[1:3] == ['plugin', 'list']:
+                return '{"installed": [], "available": []}'
+            return '{}'
+
+        m.install_plugins(ROOT, manifest['name'], plugins, capture)
+        m.install_skills(plugins, capture)
+        self.assertEqual(calls.count(['codex', 'plugin', 'add', 'gaming@craft']), 1)
+        self.assertEqual(calls.count(['skills', 'add', str(gaming / 'skills'),
+                                      '--agent', 'opencode', '--global', '--copy', '--yes']), 1)
+
     def test_producing_plugin_owns_media_bundles(self):
         m = self.module()
         manifest = json.loads((ROOT / '.agents/plugins/marketplace.json').read_text())
         plugins = dict(m.local_plugins(ROOT, manifest))
         self.assertEqual(set(plugins),
-                         {'coding', 'reporting', 'researching', 'delegating', 'producing'})
+                         {'coding', 'reporting', 'researching', 'delegating', 'producing', 'gaming'})
         source = plugins['producing']
         metadata = json.loads((source / '.codex-plugin/plugin.json').read_text())
         self.assertEqual(metadata['description'],
                          'Creative asset and document production workflows.')
-        for name in ('create-audio', 'create-sprites'):
+        for name in ('create-audio', 'create-sprites', 'create-scene'):
             owners = [plugin for plugin, path in plugins.items()
                       if (path / 'skills' / name / 'SKILL.md').is_file()]
             self.assertEqual(owners, ['producing'])
@@ -607,7 +655,7 @@ class InstallTest(unittest.TestCase):
         self.assertTrue((source / 'skills/create-sprites/references').is_dir())
         calls = []
         m.install_skills(list(plugins.items()), calls.append)
-        self.assertEqual(len(calls), 5)
+        self.assertEqual(len(calls), 6)
         self.assertIn(str(source / 'skills'), [call[2] for call in calls])
         self.assertEqual(len(m.local_plugins(ROOT, dict(manifest, plugins=manifest['plugins'][:4]))), 4)
 
@@ -693,11 +741,14 @@ class InstallTest(unittest.TestCase):
 from pathlib import Path
 if sys.argv[1] == 'add':
     target = Path(os.environ['XDG_CONFIG_HOME']) / 'opencode/skills'
+    if os.environ.get('FIXTURE_SHARED') == 'yes':
+        target = Path.home() / '.agents/skills'
     for source in Path(sys.argv[2]).iterdir():
         shutil.copytree(source, target / source.name, dirs_exist_ok=True,
                         ignore=shutil.ignore_patterns('metadata.json', '.git', '__pycache__', '__pypackages__'))
 ''')
             fake.chmod(0o755)
+            working_skills = fake.read_text()
             opencode = put('fakebin/opencode', '#!/bin/sh\nprintf "2.0.29\\n"\n')
             opencode.chmod(0o755)
             early_codex = put('fakebin/codex', '#!/bin/sh\nprintf "%s\\n" "--json --marketplace --available"\n')
@@ -820,6 +871,7 @@ if sys.argv[1] == 'add':
                              'validation must not write harness configuration')
             fake_codex = put('fakebin/codex', f'#!{sys.executable}\n' + '''import sys
 import json
+import os
 from pathlib import Path
 if sys.argv[1:] == ['--version']:
     print('codex-cli 0.160.0')
@@ -827,6 +879,9 @@ elif sys.argv[-1] == '--help':
     print('--json --marketplace --available')
 elif sys.argv[1:4] == ['plugin', 'marketplace', 'list']:
     print('{"marketplaces": []}')
+elif sys.argv[1:] == ['plugin', 'add', 'coding@craft'] and os.environ.get('FIXTURE_SHARED') == 'yes':
+    with (Path(os.environ['CODEX_HOME']) / 'config.toml').open('a') as out:
+        print('\\n[plugins."coding@craft"]\\nenabled = true', file=out)
 else:
     manifest = json.loads(Path('.agents/plugins/marketplace.json').read_text())
     print(json.dumps({'installed': [
@@ -857,6 +912,7 @@ else:
             codex_home = root / 'home/codex'
             self.assertNotIn(url, installed_codex.stdout + installed_codex.stderr)
             servers = tomllib.loads((codex_home / 'config.toml').read_text())['mcp_servers']
+            self.assertNotIn('skills', tomllib.loads((codex_home / 'config.toml').read_text()))
             self.assertEqual(servers['homeassistant']['url'], url)
             self.assertEqual(fragment.read_bytes(), fragment_template)
             self.assertNotIn(url, (root / 'ai/codex/config.toml').read_text())
@@ -923,6 +979,56 @@ else:
                             self.assertEqual(backup.read_bytes(), instruction_bytes)
             self.assertFalse((root / 'home/.codex').exists())
             self.assertFalse((root / 'home/.config/opencode').exists())
+            # The first combined install can create shared copies after native
+            # plugin registration. Repeat installs must not accumulate rules.
+            config = codex_home / 'config.toml'
+            shared = root / 'home/.agents/skills'
+            fake.write_text(working_skills)
+
+            def installed_config(harness, *, copy_shared=False):
+                result = subprocess.run(
+                    [sys.executable, str(root / 'scripts/install-ai.py'), harness],
+                    env=dict(env, FIXTURE_SHARED='yes' if copy_shared else 'no'),
+                    cwd=root, capture_output=True, text=True)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                return tomllib.loads(config.read_text())
+
+            expected_paths = [str(shared / name / 'SKILL.md')
+                              for name in sorted(p['name'] for p in plugins)]
+            for harness in ('all', 'all', 'codex', 'opencode'):
+                before = config.read_bytes()
+                parsed = installed_config(harness, copy_shared=True)
+                self.assertEqual(parsed.get('skills', {}).get('config'), [
+                    {'path': path, 'enabled': False} for path in expected_paths])
+                self.assertEqual(parsed['mcp_servers']['homeassistant']['url'], url)
+                self.assertTrue(parsed['plugins']['coding@craft']['enabled'])
+                if harness == 'opencode':
+                    self.assertEqual(config.read_bytes(), before)
+                self.assertTrue(all(Path(path).is_file() for path in expected_paths))
+            self.assertEqual((root / 'ai/codex/config.toml').read_text(), 'model = "fixture"\n')
+            self.assertEqual(external_skill.read_text(), 'unmanaged external skill')
+            # A Codex-only refresh must drop stale exclusions even when the
+            # matching private copies are still installed for OpenCode.
+            for item in plugins:
+                (shared / item['name']).rename(root / ('saved-' + item['name']))
+            custom = put('home/.agents/skills/coding/SKILL.md', 'personal')
+            (shared / 'reporting').symlink_to(root / 'saved-reporting', target_is_directory=True)
+            self.assertNotIn('skills', installed_config('codex'))
+            self.assertEqual(custom.read_text(), 'personal')
+            self.assertTrue((shared / 'reporting').is_symlink())
+            custom.parent.rename(root / 'personal-coding')
+            (shared / 'reporting').rename(root / 'linked-reporting')
+            # Only the Codex inventory records this older release. A combined
+            # install updating private copies must still hide that shared tree.
+            source = root / 'ai/plugins/reporting/skills/reporting/SKILL.md'
+            current = source.read_text()
+            source.write_text(current + ' previous release')
+            older = put('home/.agents/skills/reporting/SKILL.md', source.read_text())
+            installed_config('codex')
+            source.write_text(current)
+            self.assertEqual(installed_config('all').get('skills', {}).get('config'),
+                             [{'path': str(older), 'enabled': False}])
+            self.assertEqual(older.read_text(), current + ' previous release')
             # Removed source bundles retire only their recorded skill trees.
             manifest_path = root / '.agents/plugins/marketplace.json'
             manifest_path.write_text(json.dumps({'name': 'craft', 'plugins': plugins[:-1]}))
@@ -1057,6 +1163,62 @@ else:
             with self.assertRaises(ValueError):
                 m.check_skill_copies([('plugin', root / 'plugin')], root / 'opencode')
             self.assertEqual((target / 'custom.txt').read_text(), 'retain')
+
+    def test_private_and_shared_gaming_copies_have_separate_backups(self):
+        m = self.module()
+        with tempfile.TemporaryDirectory(dir=ROOT / 'tests') as directory:
+            home = Path(directory)
+            target = home / 'xdg/opencode'
+            plugins = [('gaming', ROOT / 'ai/plugins/gaming')]
+            copies = {target / 'skills': b'private', home / '.agents/skills': b'shared'}
+            for base, content in copies.items():
+                path = base / 'develop-game/SKILL.md'
+                path.parent.mkdir(parents=True)
+                path.write_bytes(content)
+            with patch.object(Path, 'home', return_value=home):
+                backups = m.check_skill_copies(plugins, target)
+            self.assertEqual(len(backups), 2)
+            for path, content in backups:
+                self.assertTrue(path.is_relative_to(target / '.install-ai-backups'))
+                m.write_managed(path, content)
+            self.assertEqual({path.read_bytes() for path, _ in backups}, set(copies.values()))
+            for base, content in copies.items():
+                self.assertEqual((base / 'develop-game/SKILL.md').read_bytes(), content)
+
+    def test_skill_copy_rejects_files_at_or_above_both_roots(self):
+        m = self.module()
+        for relative in ('.agents', '.agents/skills', 'xdg/opencode', 'xdg/opencode/skills'):
+            with self.subTest(relative=relative), tempfile.TemporaryDirectory(dir=ROOT / 'tests') as directory:
+                home = Path(directory)
+                conflict = home / relative
+                conflict.parent.mkdir(parents=True, exist_ok=True)
+                conflict.write_text('keep')
+                with patch.object(Path, 'home', return_value=home), self.assertRaises(ValueError) as error:
+                    m.check_skill_copies([('gaming', ROOT / 'ai/plugins/gaming')], home / 'xdg/opencode')
+                self.assertIn(str(conflict), str(error.exception))
+                self.assertEqual(conflict.read_text(), 'keep')
+
+    def test_shared_skill_conflicts_block_before_copy(self):
+        m = self.module()
+        for conflict in ('extra', 'link', 'root-file', 'linked-parent'):
+            with self.subTest(conflict=conflict), tempfile.TemporaryDirectory(dir=ROOT / 'tests') as directory:
+                home = Path(directory)
+                root = home / '.agents/skills'
+                root.mkdir(parents=True)
+                skill = root / 'design-game'
+                if conflict == 'root-file':
+                    skill.write_text('preserve')
+                elif conflict == 'linked-parent':
+                    skill.symlink_to(ROOT / 'ai/plugins/gaming/skills/design-game', target_is_directory=True)
+                else:
+                    skill.mkdir()
+                    if conflict == 'link':
+                        (skill / 'SKILL.md').symlink_to(home / 'absent')
+                    else:
+                        (skill / 'custom.txt').write_text('preserve')
+                with patch.object(Path, 'home', return_value=home), self.assertRaises(ValueError):
+                    m.check_skill_copies([('gaming', ROOT / 'ai/plugins/gaming')], home / 'opencode')
+                self.assertFalse((home / 'opencode').exists())
 
     def test_other_skill_directories_are_untouched(self):
         m = self.module()

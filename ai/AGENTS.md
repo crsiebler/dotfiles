@@ -19,11 +19,20 @@
 - Use supplied context first and inspect relevant artifacts proportionally.
   Make routine scoped decisions; ask for facts or authority that materially
   change the next action.
-- For coding tasks, follow project instructions and matching advertised skills:
-  `develop-code` for implementation/diagnosis/refactoring, `review-code` for
-  independent assessment and authorized verification. Use other advertised capabilities when
-  relevant. Report missing required guidance; never claim an unavailable skill
-  was applied. Do not activate coding procedures for unrelated tasks.
+- Follow project instructions and explicit skill requests. Choose one primary
+  workflow for the requested outcome, even in a mixed repository.
+  - For applications, services and standalone tooling, use `write-requirements`,
+    `prepare-implementation`, `design-interface` or `develop-code` as appropriate
+    for requirements, planning, UI design or implementation/diagnosis/refactoring.
+  - For playable games, use `design-game` for creative direction, mechanics and
+    in-game UI design, `plan-game-development` for production planning and
+    `develop-game` for implementation, diagnosis, polish and qualification.
+  - For standalone assets, use the matching production skill directly.
+- Use `review-code` for independent engineering assessment and authorized
+  verification. Judge creative quality from playable or rendered evidence.
+- Reuse relevant specialist guidance without starting a second lifecycle.
+  Preserve required verification and review. Report missing required guidance
+  and skip unrelated procedures. Never claim an unavailable skill was applied.
 - Select researcher, planner, reviewer, auditor or operator by the requested
   task and authority. Implementation uses the main session or an available native
   execution agent with assigned paths, acceptance criteria and matching skills.

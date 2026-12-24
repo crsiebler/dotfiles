@@ -45,12 +45,21 @@ make install-ai        # Both AI harnesses; no shell/env/git setup or binaries
 make preview-ai-cleanup # Read-only retirement preview; AI_TARGET=opencode or codex
 ```
 
-The five checkout-local `craft` plugins are `coding`, `reporting`, `researching`,
-`delegating`, and `producing`. Skill ownership is:
+Use `make install-ai` when both clients share a machine. Codex loads Craft
+skills from its native plugins. The installer [excludes verified shared
+copies](docs/ai-configuration.md#shared-skill-discovery) by absolute file path
+in Codex, leaving `~/.agents/skills` available to OpenCode. After an
+OpenCode-only install changes the shared skill set, run `make install-codex`
+to refresh those exclusions.
+
+The six checkout-local `craft` plugins are `coding`, `reporting`, `researching`,
+`delegating`, `producing` and `gaming`. The table shows which plugin owns each task.
 
 | Purpose | Plugin and skills |
 | --- | --- |
-| UI/UX design, critique and polish | `producing` provides [design-interface](ai/plugins/producing/skills/design-interface/SKILL.md) for new and existing screens. `develop-code` and the [web](ai/plugins/coding/skills/apply-web-standards/references/interface.md) and [app](ai/plugins/coding/skills/apply-app-standards/references/interface.md) standards reuse its guidance for UI work. Use [verify-interface](ai/plugins/coding/skills/verify-interface/SKILL.md) for rendered checks. |
+| [Game production](docs/agent-workflows.md#game-production) | `gaming` provides [design-game](ai/plugins/gaming/skills/design-game/SKILL.md), [plan-game-development](ai/plugins/gaming/skills/plan-game-development/SKILL.md) and [develop-game](ai/plugins/gaming/skills/develop-game/SKILL.md). |
+| Standalone 2D, 2.5D and 3D scenes | `producing` provides [create-scene](ai/plugins/producing/skills/create-scene/SKILL.md) for illustrated backgrounds, parallax scenes, modeled environments, stills and cinematic sequences. See [scene workflows](docs/agent-workflows.md#visual-production). |
+| Application UI/UX design, critique and polish | `producing` provides [design-interface](ai/plugins/producing/skills/design-interface/SKILL.md) for new and existing screens. `develop-code` and the [web](ai/plugins/coding/skills/apply-web-standards/references/interface.md) and [app](ai/plugins/coding/skills/apply-app-standards/references/interface.md) standards reuse its guidance for UI work. Use [verify-interface](ai/plugins/coding/skills/verify-interface/SKILL.md) for rendered checks. |
 | Creative assets and document files | `producing`: `create-model`, `rig-model`, `animate-model`, `build-modular-kit`, `create-audio`, `create-sprites`, `create-gif`, `create-docx`, `create-pptx`, `create-xlsx`, `create-pdf` |
 | Skill and MCP server authoring | `coding`: `create-skill`, `create-mcp-server`, alongside the existing development workflows |
 | Research and document evidence | `researching`: `search-web`, `read-docx`, `read-pptx`, `read-xlsx`, `read-pdf` |
@@ -60,7 +69,7 @@ Use a native tool when it adequately handles a simple document read. Production
 skills create files; researching extracts evidence; reporting owns synthesis and
 communication. Each skill documents its own dependency and verification requirements.
 
-All 51 Craft skills link to a bundled `references/requirements.md` describing
+All 55 Craft skills link to a bundled `references/requirements.md` describing
 required/optional utilities, installation steps, and availability checks.
 See the [skill dependency audit and inventory](docs/skill-dependencies.md).
 Source updates require an authorized plugin refresh or skill installation before
@@ -331,7 +340,7 @@ inspection-only auditing and authorized operations: researcher, planner, reviewe
 auditor and operator. Implementation uses the main session or native execution
 agents with matching skills and a supplied task contract.
 The main session coordinates; these are not mandatory pipeline stages.
-Specialized knowledge lives in conditional skills across the existing five
+Specialized knowledge lives in conditional skills across the six Craft
 plugins. See [role selection](ai/plugins/delegating/skills/use-subagents/references/core-roles.md).
 
 The canonical collection contains **5 TOML roles**, copied unchanged to Codex
@@ -378,6 +387,9 @@ AI installation now reconciles verified retired repository-owned skills after
 installing replacements. Codex keeps native `craft` plugins and their Desktop
 presentation; OpenCode uses the `skills` CLI. See [automatic retirement](docs/remove-old-ai-files.md#automatic-managed-retirement)
 for ownership, shared-directory scope, and preserved conflicts.
+For active skill copies, review both `skills/` and `shared-skills/` inside
+the timestamped OpenCode backup directory before cleanup. They preserve
+changed files from the private and shared destinations respectively.
 
 1. Verify the installed configuration and copy any backups needed for rollback
    to a private location outside the cleanup paths before running `make clean`.
