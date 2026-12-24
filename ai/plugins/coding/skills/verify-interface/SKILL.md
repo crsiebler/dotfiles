@@ -19,16 +19,10 @@ already supplied by the caller. Consulting the skill adds no design workflow
 or extra verification pass. Skip design guidance for diagnostics alone, such
 as checking console or network errors.
 
-For rendered UI checks, enforce the three-color rule by default using
-`references/checks.md#palette-and-appearance-checks` from the discovered
-`design-interface` bundle. Apply its exceptions and evidence criteria.
-During the authorized flow, inspect visible uses of the CTA accent
-on each affected screen across relevant themes, viewports and interaction
-states, including hover, focus, press and selection where relevant.
-Report each confirmed violation as a failed design check. Identify the
-element, expected role, observed color, theme, viewport and state. Cite
-a screenshot or attributable rendered styles. Mark unobserved states
-or missing criteria as coverage gaps. Never infer a pass from missing evidence.
+For palette work, consult
+`references/checks.md#palette-and-appearance-checks` in `design-interface`.
+Assess the project's own design requirements and accessibility. Distinguish
+observed problems from optional styling preferences.
 
 Derive observable checks within scope from the project brief, existing design
 system and matching design references. For layout, compare hierarchy, spacing,

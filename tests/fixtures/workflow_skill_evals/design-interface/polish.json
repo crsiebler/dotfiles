@@ -111,11 +111,11 @@
       "role": "planner",
       "prompt": "Our pricing page uses cream and ink. Burnt orange appears on Start trial, Compare plans, the selected tier, a Popular badge and footer links. Start trial is repeated after the comparison table. Specify the color hierarchy and what changes on a read-only receipt.",
       "files": [],
-      "expected_output": "Reserve the contrasting accent for a single primary action and leave it unused when there is no primary CTA.",
+      "expected_output": "Preserve brand identity and distinguish action priorities through layout, weight and color.",
       "expectations": [
-        "Assign cream to surfaces and ink to content. Only the two instances of Start trial share the burnt orange accent.",
-        "Keep Compare plans, selection, badges and links distinguishable without the CTA accent. Preserve accessible focus and status cues.",
-        "Avoid inventing a primary CTA or using the spare accent as decoration on the receipt."
+        "Keep Start trial prominent while allowing shared brand accents.",
+        "Check that Compare plans, badges, links and selection remain distinguishable. Preserve accessible focus and status cues.",
+        "Use the receipt palette without inventing an action or requiring removal of decorative color."
       ]
     }
   ]

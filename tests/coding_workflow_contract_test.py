@@ -53,9 +53,9 @@ class CodingWorkflowContractTest(unittest.TestCase):
         target = section.lower().replace(' ', '-')
         self.assertIn(f'## {section}', checks.splitlines())
         palette = checks.split(f'## {section}\n', 1)[1].split('\n## ', 1)[0]
-        self.assertIn('](visual.md#three-color-rule)', palette)
+        self.assertIn('](visual.md#give-color-a-job)', palette)
         visual = (provider / 'references/visual.md').read_text()
-        self.assertRegex(visual, r'(?m)^#+ Three-color rule$')
+        self.assertRegex(visual, r'(?m)^#+ Give color a job$')
         for caller in ('review-code', 'verify-interface'):
             with self.subTest(caller=caller):
                 body = (SKILLS / caller / 'SKILL.md').read_text()

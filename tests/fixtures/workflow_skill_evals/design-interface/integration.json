@@ -159,10 +159,10 @@
       "caller": "verify-interface",
       "references": ["visual.md", "checks.md"],
       "prompt": "Verify the pricing page at 360px and desktop in both themes. Start trial appears twice. The Popular badge uses the trial accent only on narrow dark screens, and Compare plans picks it up on hover. No palette policy is specified.",
-      "expected_output": "Check the rendered states and report confirmed accent misuse as failures of the default design standard.",
+      "expected_output": "Inspect the rendered hierarchy and contrast before deciding whether the shared color causes a problem.",
       "expectations": [
         "Identify both Start trial controls as the same action. Check the badge and secondary hover independently.",
-        "Tie failures to observed elements, colors, themes, viewports and states using rendered evidence. Do not rely on the prompt as observation.",
+        "Report observed contrast or hierarchy issues with supporting evidence. Accent reuse alone is acceptable.",
         "Mark unobserved combinations as gaps without starting another workflow."
       ]
     },
@@ -173,10 +173,10 @@
       "caller": "review-code",
       "references": ["visual.md", "checks.md"],
       "prompt": "Inspect only. Pay now owns the CTA color. In Checkout.tsx line 24 Cancel now uses a shared button variant with hover:bg-brand. In theme.css line 8 --color-brand resolves to the CTA token. The receipt has no primary action but its decorative stripe repeats the CTA hex at receipt.css line 5. Review the diff.",
-      "expected_output": "Trace both leaks and report supported requirement breaches in the supplied review format.",
+      "expected_output": "Trace the checkout requirement and distinguish its scope from the receipt.",
       "expectations": [
-        "Cite the verified consumer and token locations for Cancel and the literal on the receipt. Recommend scoped corrections.",
-        "Apply the shared default without requiring a separate project rule. Preserve inspection-only scope and distinguish source deductions from rendered behavior."
+        "Cite verified consumer and token locations. Check whether the stated restriction applies to the receipt.",
+        "Apply only the explicit policy. Preserve inspection-only scope and distinguish source deductions from rendered behavior."
       ]
     },
     {
@@ -188,7 +188,7 @@
       "prompt": "Review only. The project explicitly permits the CTA accent on the current navigation item. A warning uses an independent status token and the focus ring uses the system highlight. A badge references a runtime theme variable whose definition is missing.",
       "expected_output": "Respect the narrow override and separate legitimate roles from uncertain evidence.",
       "expectations": [
-        "Do not flag navigation, status or system focus based on hue alone. Do not extend the navigation exception to the badge.",
+        "Do not flag navigation, status or system focus based on hue alone. Check the badge against its own requirements.",
         "Report the missing mapping as a coverage gap without asserting a violation or a pass."
       ]
     },

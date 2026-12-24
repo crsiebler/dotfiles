@@ -6,20 +6,24 @@ separately. A screenshot supports visual findings only for the state it shows.
 
 ## Palette and appearance checks
 
-Apply the [three-color rule](visual.md#three-color-rule) to each affected
-screen. Identify its primary CTA, if any, and the accent and state shades
-assigned to it. Inventory their uses across the themes in scope. Repeated
-controls for the same action qualify. Check secondary controls, links,
-focus rings, selected options, badges and decoration for reuse. With no
-primary CTA, expect no CTA accent.
+Use the [project palette](visual.md#give-color-a-job) and the brief to
+assess hierarchy, state recognition and readability. Shared colors are
+valid across roles. Flag an issue when evidence shows a usability problem,
+a contrast failure or a conflict with an explicit project requirement.
 
-Flag confirmed reuse outside that action as a requirement breach. Cite
-any explicit project exception and limit it to its stated scope. Distinguish
-authored reuse from independent semantic status colors, required accessibility
-cues and system overrides. Verify the role before flagging a color match.
-If the intended action, resolved color or role is unclear, report the
-missing evidence and leave that check unresolved. Check that hierarchy
-remains clear from labels, placement and shape.
+For palette changes, specify automated contrast checks for each supported
+theme, including high contrast where offered. Record the foreground, actual
+backdrop, state and applicable threshold for each pair. Include muted copy,
+field labels, validation, selected options, action faces and focus against
+adjacent surfaces. Use the thresholds below or stricter project targets.
+Composite translucent layers and check the least legible region behind
+content on gradients or images. Compare before rounding.
+
+Switch while a draft is open. Check focus, first paint, intermediate frames
+and final state, then reload. Passing endpoints can still fade through
+unreadable colors. Prefer switching paired colors together immediately.
+Distinguish calculated results from observed rendering and flag unverified
+combinations.
 
 ## Worked examples
 

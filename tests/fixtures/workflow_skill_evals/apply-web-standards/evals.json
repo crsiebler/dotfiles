@@ -119,10 +119,10 @@
       "role": "reviewer",
       "prompt": "Inspect only. A Tailwind v4 checkout uses the same brand blue on Pay now, Cancel, every focus outline and selected delivery options. The shared component also ships in a v3 app. How should we scope the colors in both themes?",
       "files": [],
-      "expected_output": "Map the three-color rule to version-appropriate semantic utilities without migrating either app.",
+      "expected_output": "Apply version-appropriate semantic utilities without migrating either app.",
       "expectations": [
-        "Keep the accent and its hover and pressed shades exclusive to Pay now. Use the base pair for Cancel and distinct focus and selection roles.",
-        "Show complete classes and distinguish v3 theme configuration from v4 theme variables. Avoid aliasing all roles to the accent.",
+        "Allow brand reuse where controls retain clear hierarchy, focus and selected states.",
+        "Show complete classes and distinguish v3 theme configuration from v4 theme variables.",
         "Require contrast checks on actual label and fill pairs in both themes without claiming execution."
       ],
       "reference": "references/tailwind.md"
