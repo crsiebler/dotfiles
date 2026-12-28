@@ -1,6 +1,6 @@
 ---
 name: animate-model
-description: Author or revise Blender animation clips on an existing 3D model, armature, or articulated prop. Use for keyed motion, skeletal actions, loops, contact timing, and checking exported clips for a game.
+description: Author, revise or check Blender animation clips on an existing 3D model, armature or articulated prop. Use for locomotion biomechanics, walks and runs, IK and FK timing, skeletal actions, foot sliding, joint snaps, loops and exported clips.
 ---
 
 # Animate a 3D model
@@ -17,12 +17,17 @@ animation.
    prop can use object transforms; a skeletal character needs a compatible rig.
    If rigging or retargeting is required, identify the missing input and resolve
    that scope before changing the skeleton.
-2. **Define the clip.** Record its purpose, duration, effective frame rate,
+2. **Research locomotion before keying.** For each new or revised gait, follow
+   [locomotion biomechanics](references/locomotion.md) before generating even
+   blocking keys. Record the evidence, cadence, stride length, torso lean,
+   anatomical limits, contacts and arm offsets for each movement. Check the
+   plan against the rig. Skip gait work for props and unrelated actions.
+3. **Define the clip.** Record its purpose, duration, effective frame rate,
    start/end convention, loop behavior, root-motion policy, and contact events.
    Derive names and timing from the consumer. For example, a one-second cycle
    at 24 fps spans 24 frame intervals. A duplicate closing pose is useful for
    authoring; including it twice in looping playback can introduce a hold.
-3. **Author on a working copy.** Use a new named action or duplicate the action
+4. **Author on a working copy.** Use a new named action or duplicate the action
    being revised. Bind the correct target and action slot. Preserve existing
    actions, rest transforms, bone names, weights, and unrelated scene content.
    Before replacing an action's only user, retain it on the working copy
@@ -30,12 +35,18 @@ animation.
    Block the defining poses first, then refine spacing, transitions, arcs and
    interpolation. Key the intended channels. For an in-place clip, check root
    displacement separately from the motion of the hips or body.
-4. **Inspect motion over time.** Scrub or render key poses and intermediate
+   For locomotion, plant with IK and recover with hip-driven FK. Layer
+   pelvis–torso counter-rotation, head stabilization and staggered shoulder,
+   elbow and wrist timing within the planned limits.
+5. **Measure and inspect.** Require [automated motion checks](references/motion-checks.md)
+   for foot sliding during plants, joint limits and snapping on skeletal
+   clips, and pose and velocity continuity on loops. Fix failures and rerun.
+   Scrub or render key poses and intermediate
    frames from the intended camera. Inspect planted contacts in world space for
    sliding or penetration. For a loop, play two cycles or sample across the seam
    to check pose and velocity continuity. For one-shot motion, check anticipation,
    impact or contact, and the final settle as appropriate.
-5. **Verify the delivery format.** Save and reopen the editable animated
+6. **Verify the delivery format.** Save and reopen the editable animated
    `.blend` in a separate session. Check that the new and prior actions are
    available and bind to their intended targets. For an
    export, select the intended action and target hierarchy; exclude unrelated
@@ -45,6 +56,7 @@ animation.
    Bake constraints or other unsupported channels on an export copy if needed.
    Use the consumer's skeletal or object-animation import path and any required
    sidecar. Reopen the export independently and check clip names/count, duration,
-   target bindings, sampled transforms, and the loop or final pose. Report the
-   source and export paths, clip range and fps, checks performed, and any
-   untested runtime behavior.
+   target bindings, sampled transforms, and the loop or final pose. Repeat
+   applicable automated checks on reopened source and reimported motion.
+   Report paths, range, fps, measured peaks against thresholds, failing
+   bones and frames, and any unverified checks or runtime behavior.

@@ -25,7 +25,11 @@ for pixel-art sheets.
    and contact points before adding detail. For modular pieces, check a pair
    snapped together at the intended grid interval. Inspect front, side, and
    intended gameplay views; resolve floating parts or an unreadable silhouette
-   while the geometry is still simple.
+   while the geometry is still simple. For characters intended to walk or
+   run, preserve measurable limb lengths, joint pivots, heel and toe contact
+   surfaces and clearance through the planned stride. Pass dimensions and
+   rest axes to `rig-model`. If motion is requested, use `animate-model` for
+   biomechanics research and gait planning before any locomotion keys.
 4. **Finish the editable model.** Name objects and materials for their roles.
    Keep useful modifiers editable. Check normals, shading, and texture scale;
    add UVs or bake procedural materials when the target format requires them.

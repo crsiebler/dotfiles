@@ -48,6 +48,7 @@ entry points, not newly observed passing results.
 | Completed-run archival | `archive_run_test.py` | Real temporary Git delivery evidence, preserved bytes, locks and failure cases |
 | Shell extensions, aliases and env synchronization | `zsh_extensions_test.py`, `zsh_aliases_test.sh`, `test_sync_env.py` | Local Git extension fixtures, Zsh alias behavior, append-only key/export handling |
 | Document/media helper behavior | `document_skills_contract_test.py`, format-specific `create_*_test.py` / `read_*_test.py`, `audio_generation_test.py`, `audio_service_test.py` | Helper/runtime fixtures; rendering and live generation require separate evidence |
+| Locomotion | `locomotion_test.py` | Plan validation and synthetic evaluated armatures, including deliberate sliding, snapping and broken seams. Set `BLENDER` to an executable if unavailable on PATH or at the macOS application path. The Blender case skips without a binary. |
 
 Python tests use unittest entry points and discovery, as recorded in AGENTS.md.
 Zsh tests require Zsh. Native plugin/MCP tests can skip unsupported or absent CLI

@@ -4,6 +4,11 @@ Use the project's coordinate system, units and orientation. Establish a
 reference dimension and check the observer's height against it. A fixed
 orthographic view still needs consistent spatial relationships.
 
+When authoring a character's locomotion in a shot, consult `animate-model`
+for biomechanics and a gait plan before keying. Run its automated contact,
+joint and loop checks on the motion in the scene. Keep camera-only shots
+and static figures independent of gait work.
+
 1. **Block out volume and contact.** Place the main masses, supports and
    openings. Check proportions, grounding, penetrations and clearances from
    the intended view. Inspect a second angle when reuse or camera travel

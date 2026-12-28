@@ -66,7 +66,8 @@ responsiveness or real-time cost.
 ### Evaluating workflow selection
 
 The [scenario fixtures](../tests/fixtures/workflow_skill_evals/) under the
-three gaming skill names and [create-scene](../tests/fixtures/workflow_skill_evals/create-scene/evals.json)
+three gaming skill names, [create-scene](../tests/fixtures/workflow_skill_evals/create-scene/evals.json)
+and [animate-model](../tests/fixtures/workflow_skill_evals/animate-model/evals.json)
 describe representative and held-out requests. The optional `focus` field
 identifies a visual risk, and `primary` names the expected workflow. Scene
 cases use `dimension` to cover each guide in both splits. These fixtures
