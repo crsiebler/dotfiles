@@ -18,6 +18,11 @@ before judging detail. For successive passes, [compare the same moments](visual-
 Preserve editable sources and export only the intended runtime content.
 For asset tasks discover `create-model`, `rig-model`, `animate-model`,
 `build-modular-kit`, `create-sprites` or `create-gif` as appropriate.
+For 3D character locomotion, consult `animate-model` before generating keys.
+Carry the researched gait, joint limits, IK plants, FK recovery and upper-body
+timing into playback. Match stride speed to actual controller travel. Rerun
+automated foot slide, joint snap and loop continuity checks on sampled runtime
+motion, including blends and speed changes. Report missing runtime evidence.
 Use `create-scene` for a standalone backdrop, layered scene or filmed
 sequence. Scrolling, occlusion and camera changes that affect play stay here,
 including transitions to and from a cinematic.

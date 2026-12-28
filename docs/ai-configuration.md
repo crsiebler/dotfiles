@@ -684,6 +684,13 @@ for motion on an existing model. [rig-model](../ai/plugins/producing/skills/rig-
 These skills read the active project's asset contract.
 Each also supports an isolated Blender executable for file-based work.
 
+For 3D locomotion, [prepare the rig](../ai/plugins/producing/skills/rig-model/references/locomotion-rig.md)
+and [research each movement](../ai/plugins/producing/skills/animate-model/references/locomotion.md)
+before keying. The [motion checks](../ai/plugins/producing/skills/animate-model/references/motion-checks.md)
+include a per-movement JSON example and a Blender script for straight gaits.
+The script measures planted foot drift, joint range and snapping, and loop
+pose and velocity errors on evaluated bones. It requires no add-on.
+
 On 2026-11-20 `create-model` and `animate-model` passed the create-skill validator and package
 round-trip. Disposable Blender 5.3 background scenes exercised these checks:
 

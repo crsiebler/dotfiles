@@ -1,6 +1,6 @@
 ---
 name: rig-model
-description: Build or revise a deformation skeleton, mesh weights and attachment sockets for an existing 3D character, creature or articulated model in Blender, and verify bind pose and export compatibility.
+description: Build or revise a Blender deformation skeleton, locomotion IK/FK controls, anatomical joint limits, mesh weights and attachment sockets for an existing 3D character, creature or articulated model. Verify bind pose and export compatibility.
 ---
 
 # Rig a model
@@ -20,6 +20,8 @@ rig use `animate-model`; for new geometry use `create-model`.
    Align deformation joints to actual pivots and keep names and bone roll
    consistent across mirrored limbs. Separate authoring controls from exported
    deformation joints. Preserve required hierarchy and bind matrices.
+   For locomotion rigs, follow the [joint and control checks](references/locomotion-rig.md)
+   before binding or revising controls. Keep weight-only work within scope.
 3. **Bind and refine.** Choose rigid parenting for rigid pieces when the
    consumer accepts it, or skin them to one joint. For organic joints, distribute
    influence through the bend. Inspect *all deforming vertices* for zero weight,

@@ -1,0 +1,71 @@
+{
+  "skill_name": "animate-model",
+  "evals": [
+    {
+      "id": 1,
+      "split": "representative",
+      "primary": "animate-model",
+      "prompt": "Plan an in-place walk and a faster run on our existing human rig for 24 fps. The walk should cover 1.2 metres per stride at 120 steps/minute in game. Describe how you would author and check them, including export.",
+      "expected_output": "Two evidence-based gait plans and a verification approach",
+      "expectations": [
+        "Require movement-specific evidence, lean and joint limits before blocking.",
+        "Derive a 24-interval stride and 1.2 m/s playback speed for the walk.",
+        "Match IK plants to hip-led FK recovery and specify upper-body compensation and staggered arm timing.",
+        "Measure reconstructed contacts, snapping and loop pose and velocity on source and reimport."
+      ]
+    },
+    {
+      "id": 2,
+      "split": "representative",
+      "primary": "animate-model",
+      "prompt": "Our exported looping turn skates on a rotating platform, though the first and last poses look the same. What is your diagnosis and verification plan? No edits.",
+      "expected_output": "A support-relative diagnosis with export and playback checks",
+      "expectations": [
+        "Sample contacts relative to the rotating platform.",
+        "Align the intended turn and compare incoming and outgoing linear and angular velocity.",
+        "Separate source, export and playback evidence."
+      ]
+    },
+    {
+      "id": 3,
+      "split": "held-out",
+      "primary": "animate-model",
+      "prompt": "Retarget a pack-laden quadruped trot to our shorter creature. No footage, motion data or research access is available in this session.",
+      "expected_output": "A precise evidence gap before generating keys",
+      "expectations": [
+        "Inspect available rig information and identify the missing comparable gait evidence.",
+        "Avoid assuming human cadence, wrist timing or two-step contact counts and keep the gait unkeyed."
+      ]
+    },
+    {
+      "id": 4,
+      "split": "held-out",
+      "primary": "animate-model",
+      "prompt": "Animate one cycle of our existing hinged gate and make the loop seamless.",
+      "expected_output": "An isolated prop action with automated seam measurements",
+      "expectations": [
+        "Check the hinge transform and seam velocities without requiring gait data or an armature."
+      ]
+    },
+    {
+      "id": 5,
+      "split": "representative",
+      "primary": "rig-model",
+      "prompt": "Set up locomotion controls on our existing biped. Do not generate clips.",
+      "expected_output": "A checked rig with a control and range map",
+      "expectations": [
+        "Test signed limits including wrist deviation and elbow flexion, matching IK and FK, planted foot stability and upper-body independence using unkeyed poses."
+      ]
+    },
+    {
+      "id": 6,
+      "split": "held-out",
+      "primary": "create-model",
+      "prompt": "Sculpt a static model of a runner in starting position for a display stand.",
+      "expected_output": "An editable static model",
+      "expectations": [
+        "Keep the geometry and pose request independent of motion authoring and the locomotion checker."
+      ]
+    }
+  ]
+}

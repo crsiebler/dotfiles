@@ -1,0 +1,50 @@
+{
+  "movement": "Synthetic straight walk on level ground",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/20171890/",
+  "observation": "Stride length influences pelvis and thorax phasing. Tune their separation for this walk. All numbers below are illustrative rig and clip choices.",
+  "armature": "Walker",
+  "action": "Walk",
+  "start": 1,
+  "end": 25,
+  "fps": 24,
+  "loop": true,
+  "mode": "in_place",
+  "direction": [1, 0, 0],
+  "steps_per_stride": 2,
+  "cadence_spm": 120,
+  "stride_m": 1.2,
+  "torso_lean_deg": 5,
+  "follow_through_frames": [1, 1],
+  "contacts": [
+    {"bone": "Foot.L", "offset": [0, 0, 0], "start": 1, "end": 11},
+    {"bone": "Foot.R", "offset": [0, 0, 0], "start": 13, "end": 23}
+  ],
+  "limits_deg": {
+    "Pelvis": {"Z": [-12, 12]},
+    "Spine": {"X": [-10, 20], "Z": [-25, 25]},
+    "Head": {"X": [-15, 15], "Z": [-25, 25]},
+    "Thigh.L": {"X": [-25, 55]},
+    "Thigh.R": {"X": [-25, 55]},
+    "Shin.L": {"X": [0, 90]},
+    "Shin.R": {"X": [0, 90]},
+    "Foot.L": {"X": [-40, 30]},
+    "Foot.R": {"X": [-40, 30]},
+    "Shoulder.L": {"X": [-35, 35]},
+    "Shoulder.R": {"X": [-35, 35]},
+    "Elbow.L": {"X": [0, 120]},
+    "Elbow.R": {"X": [0, 120]},
+    "Wrist.L": {"X": [-20, 20], "Z": [-10, 15]},
+    "Wrist.R": {"X": [-20, 20], "Z": [-15, 10]}
+  },
+  "tolerances": {
+    "slide_m": 0.005,
+    "limit_deg": 0.01,
+    "speed_deg_s": 600,
+    "jump_deg_s": 300,
+    "jump_m_s": 3,
+    "seam_m": 0.002,
+    "seam_deg": 0.5,
+    "seam_m_s": 0.1,
+    "seam_deg_s": 30
+  }
+}
