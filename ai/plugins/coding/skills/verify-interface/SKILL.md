@@ -19,6 +19,11 @@ already supplied by the caller. Consulting the skill adds no design workflow
 or extra verification pass. Skip design guidance for diagnostics alone, such
 as checking console or network errors.
 
+For palette work, consult
+`references/checks.md#palette-and-appearance-checks` in `design-interface`.
+Assess the project's own design requirements and accessibility. Distinguish
+observed problems from optional styling preferences.
+
 Derive observable checks within scope from the project brief, existing design
 system and matching design references. For layout, compare hierarchy, spacing,
 type and color at affected sizes and states. For navigation, forms or motion,

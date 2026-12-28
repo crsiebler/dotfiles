@@ -37,8 +37,10 @@ entry points, not newly observed passing results.
 | Changed responsibility | Representative tests | Evidence boundary |
 | --- | --- | --- |
 | AI install/replacement and backup cleanup | `ai_install_test.py`, `make_clean_test.py` | Temporary destinations, managed bytes, preservation and recognized backup selection |
+| [Shared skill discovery](ai-configuration.md#shared-skill-discovery) | `ai_install_test.py`, `ai_retirement_test.py` | Marketplace coverage, absolute Codex exclusions, first and repeat installs, verified historical copies and custom skills. Verify enabled skill counts separately in both live clients. |
 | Skill/plugin retirement | `ai_retirement_test.py`, `skills_retirement_native_test.py` | Ownership fingerprints, preserved conflicts, retirement and CLI integration |
 | Agent sources and rendering | `agent_contract_test.py`, `core_roles_test.py`, `technology_standards_test.py` | Current native contracts, generated OpenCode/Codex definitions and skill resource closure; no historical role map required |
+| Gaming and standalone scenes | `gaming_workflow_test.py`, `ai_install_test.py`, `core_roles_test.py`, `document_skills_contract_test.py` | Command targets, skill ownership, 2D, 2.5D and 3D scenario coverage and linked guides after relocation. See [evaluation guidance](agent-workflows.md#evaluating-workflow-selection) for live comparison. |
 | Marketplace and discovery | `plugin_test.py`, `subagents_test.py` | Isolated native Codex plugin registration or catalog lookup; discovery is not role invocation |
 | MCP definitions and approvals | `mcp_configuration_test.py`, `mcp_permissions_test.py` | Static/native parsing and fake Node launcher contracts; no real database or Jev evaluation |
 | Planning, execution prompts and review gates | `story_execution_test.py`, `story_blocker_test.py`, `coding_workflow_contract_test.py` | Instruction/resource contracts; assertions do not establish model compliance |

@@ -136,12 +136,41 @@ class Skills:
         except (ValueError, KeyError, TypeError):
             raise ValueError(f'invalid or unsupported skills CLI lock: {self.lock_path}') from None
 
+    def _inventory(self, path):
+        entries = load(path, self.root, 'skills')
+        for name, trees in entries.items():
+            if not NAME.fullmatch(name) or not isinstance(trees, list) or not all(valid_tree(t) for t in trees):
+                raise ValueError(f'invalid skill installation inventory: {path}')
+        return entries
+
+    def verified_shared(self, other_home):
+        """Find current shared skills, including unchanged older managed versions."""
+        # Either harness may have recorded the last shared installation.
+        # Consult the other inventory without extending retirement authority.
+        other = {}
+        if other_home != self.target and other_home.is_absolute():
+            try:
+                other = self._inventory(other_home / self.state_path.name)
+            except ValueError:
+                # An invalid or foreign secondary inventory provides no proof.
+                pass
+        verified = set()
+        for name, expected in self.desired.items():
+            path = self.shared / name
+            if not path.is_dir():
+                continue
+            try:
+                actual = fingerprint(path)
+            except ValueError:
+                continue
+            if (actual == expected or actual in self.previous.get(name, ())
+                    or actual in other.get(name, ())):
+                verified.add(path / 'SKILL.md')
+        return verified
+
     def prepare(self):
         self.retired, self.conflicts, self.pending = {}, [], set()
-        self.previous = load(self.state_path, self.root, 'skills')
-        for name, trees in self.previous.items():
-            if not NAME.fullmatch(name) or not isinstance(trees, list) or not all(valid_tree(t) for t in trees):
-                raise ValueError(f'invalid skill installation inventory: {self.state_path}')
+        self.previous = self._inventory(self.state_path)
         candidates = dict(self.legacy)
         for name, trees in self.previous.items():
             candidates[name] = [*candidates.get(name, []), *trees]

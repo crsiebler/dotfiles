@@ -34,7 +34,7 @@ and connection setup are separate, explicitly authorized operations.
 | `ai/codex/agents/*.toml` | 5 canonical custom-agent sources; all copied unchanged to Codex, Markdown generated for OpenCode |
 | `run-agent-team/references/story-execution.md` and `review-story/references/contract.md` in coding skills | Team delivery and reusable staged-review contract |
 | `ai/opencode/agents/*.md` | One native OpenCode-only agent: `sprite-artist`; copied unchanged |
-| `ai/opencode/commands/` | `/create-sprite`, `/define-requirements`, `/plan-work`, `/ship`, `/find-agents`, and unchanged `/review-pr` |
+| `ai/opencode/commands/` | `/create-sprite`, `/define-requirements`, `/plan-work`, `/design-game`, `/plan-game`, `/develop-game`, `/ship`, `/find-agents` and `/review-pr` |
 | `scripts/install-ai.py`, `scripts/render-agents.py` | Local installer and two-harness agent renderer |
 | `ai/plugins/delegating/skills/use-subagents/scripts/subagents` | Skill-bundled discovery helper |
 
@@ -54,7 +54,7 @@ OpenCode Markdown; edit the one OpenCode-only agent in its native Markdown.
 Agent metadata lives in native sources, with generic TOML-to-Markdown rendering;
 there are no exclusions or overrides JSON files.
 
-### Five plugins and skill names
+### Six plugins and skill names
 
 | Plugin | Skills |
 | --- | --- |
@@ -62,7 +62,8 @@ there are no exclusions or overrides JSON files.
 | `reporting` | `assess-work-item`, `plan-product`, `report-progress`, `report-project-status` |
 | `researching` | `analyze-data`, `read-docx`, `read-pdf`, `read-pptx`, `read-xlsx`, `research-users`, `search-web` |
 | `delegating` | `prepare-handoff`, `use-subagents` |
-| `producing` | `animate-model`, `build-modular-kit`, `create-audio`, `create-docx`, `create-gif`, `create-model`, `create-pdf`, `create-pptx`, `create-sprites`, `create-xlsx`, `design-interface`, `rig-model`, `write-content` |
+| `gaming` | `design-game`, `plan-game-development`, `develop-game` |
+| `producing` | `animate-model`, `build-modular-kit`, `create-audio`, `create-docx`, `create-gif`, `create-model`, `create-pdf`, `create-pptx`, `create-scene`, `create-sprites`, `create-xlsx`, `design-interface`, `rig-model`, `write-content` |
 
 Use the skill identifier actually advertised by the harness; do not guess Codex
 namespace syntax or cached installation paths. Resolve bundled resources from
@@ -71,15 +72,31 @@ instruction to log in during installation.
 
 Every Craft skill links to its bundled `references/requirements.md`. Read it
 before selecting external utilities or running helpers. The
-[dependency audit](skill-dependencies.md) inventories all 51 skills and explains
+[dependency audit](skill-dependencies.md) inventories all 55 skills and explains
 setup, authorization, and availability checks. AI installation copies these
 instructions; it does not install Python packages, CLIs, browsers, renderers,
 model weights, or provider authentication.
 
+### Gaming workflow activation
+
+See [game production](agent-workflows.md#game-production) for task selection.
+The shared policy and canonical planner use the same skill names in both
+harnesses. OpenCode also exposes the three game commands. The existing
+`/plan-work` and `/define-requirements` shortcuts keep their software workflows.
+
+Use `make validate-ai` for source validation. After separately authorized
+installation, refresh gaming along with coding, producing, delegating, the policy and
+planner. Restart the selected harness and start a new task. Verify discovery
+of the three gaming skills, the OpenCode shortcuts where applicable and the
+existing software paths. Check `create-scene` separately under `producing`
+by skill name. It has no dedicated slash command. Preserve local customizations
+and existing rollback copies.
+A simulated installation cannot verify live discovery.
+
 ### Coding workflow consolidation
 
-`develop-code` owns feature implementation, diagnosis/fixes and behavior-preserving
-refactors, with conditional architecture and testing references. `review-code`
+`develop-code` owns software and tooling implementation, diagnosis, fixes and
+behavior-preserving refactors, with conditional architecture and testing references. `review-code`
 remains independently discoverable for local changes, PRs, components and bounded
 audits, with nine conditional review lenses. Helpers select project-native tools.
 The three old development bundles are retired without aliases.
@@ -98,7 +115,7 @@ routing or behavioral quality.
 The five custom roles are researcher, planner, reviewer, auditor and operator.
 Implementation uses the main session or native execution agents: Codex worker or
 OpenCode general for delegated work, with matching skills and task contracts.
-The existing five plugins contain 51 skills. Select roles by responsibility and
+The six plugins contain 55 skills. Select roles by responsibility and
 load specialized knowledge from the relevant skill, without aliases or automatic dispatch.
 Only auditor retains read-only metadata; reviewer supports scoped verification.
 The main session owns coordination. See
@@ -145,8 +162,10 @@ without a user-facing effect skip design consultation.
 [review-code](../ai/plugins/coding/skills/review-code/SKILL.md)
 assesses the implementation and available evidence. `verify-interface` checks
 rendered behavior within the authorized flow. Both consult relevant design
-guidance through skill discovery. They retain their own scope and report optional
-polish separately from defects. Non-UI reviews and diagnostics alone skip
+guidance through skill discovery. They use the shared
+[palette checks](../ai/plugins/producing/skills/design-interface/references/checks.md#palette-and-appearance-checks)
+to assess project requirements, hierarchy and contrast. Shared accents are
+a design choice. Non-UI reviews and diagnostics alone skip
 this guidance. Missing references limit coverage without triggering setup or
 another workflow. Refresh both `coding` and `producing` together when authorized.
 
@@ -200,6 +219,19 @@ for separately authorized activation and installed-copy cleanup.
 
 ### Producing and document skill activation
 
+For standalone 2D, 2.5D and 3D environments, stills and cinematic sequences,
+[create-scene](../ai/plugins/producing/skills/create-scene/SKILL.md)
+uses the project's drawing, compositing or rendering tools. The skill ships
+instructions only. It adds no engine, model dependency or connection.
+See [visual production](agent-workflows.md#visual-production) for routing
+between standalone scenes, individual assets and playable work.
+
+The former 3D-only skill has no alias. After an authorized refresh of
+`producing` and `gaming`, verify that `create-scene` is discoverable once
+and that its three dimension guides resolve. For older installed copies,
+follow [managed retirement](remove-old-ai-files.md#automatic-managed-retirement).
+Preserve unverified or customized copies.
+
 Production skills create artifact files; researching skills extract source-located
 evidence; reporting skills own report content and communication. Use an adequate
 native reader for simple reads. `create-skill` supports portable authoring,
@@ -233,10 +265,12 @@ No general Office editing, OCR, automatic conversion or formula engine is suppli
    Audio/sprite names and command references stay unchanged; their same-named active
    installed paths are not obsolete merely because source ownership changed.
    The installer preserves changed skill assets in its documented backup location.
-5. Restart the selected harness and start a new Codex task. Verify seven producing
-   skills, create-skill in coding, and the four readers plus search-web in researching,
-   without unwanted duplicates. Run the loaded helper's `check` in the intended
-   dependency environment; missing packages are a setup gap, not permission to install.
+5. Restart the selected harness and start a new Codex task. Verify the
+   [listed producing skills](#six-plugins-and-skill-names), create-skill in coding,
+   and the four readers plus search-web in researching without unwanted
+   duplicates. Follow each bundle's `references/requirements.md` for its
+   availability check in the intended environment. Installing missing
+   packages requires separate authorization.
 6. Only after verification, review exact obsolete standalone copies using the
    [rollout cleanup procedure](remove-old-ai-files.md#producing-and-document-rollout).
    Cleanup/deletion and native replacement need separate scoped approval. Retain
@@ -321,9 +355,42 @@ guarantee the entire installation will succeed. See [V2 upgrade steps](opencode-
 
 The installer registers the local checkout with Codex's native plugin interface
 and adds `coding@craft`, `reporting@craft`, `researching@craft`,
-`delegating@craft`, and `producing@craft`. OpenCode uses local `skills add` copies
+`delegating@craft`, `producing@craft` and `gaming@craft`. OpenCode uses local `skills add` copies
 rather than symlinks.
 The checkout must remain available for subsequent local marketplace refreshes.
+
+### Shared skill discovery
+
+Use `make install-ai` to update both clients together. Codex can discover a
+skill through a native plugin and again through `$HOME/.agents/skills`.
+For each verified shared Craft copy, the installer adds a `[[skills.config]]`
+table to the installed Codex `config.toml` with `enabled = false` and the
+absolute path to that copy's `SKILL.md`. For example, Codex keeps
+`producing:create-scene` enabled and OpenCode can still load `create-scene`.
+The checkout stays portable. Generated rules contain no skill-name selectors,
+wildcards or private plugin paths.
+
+The installer takes the skill names from the current local marketplace. Each
+shared directory must match the expected CLI copy or a version recorded for
+that skill in this checkout's installation inventory. A private copy alone,
+a symlink, or a custom tree cannot establish ownership. The existing OpenCode
+[copy checks and backups](#managed-retirement) still apply. The installer
+checks again after the CLI runs so a first combined install also covers newly
+created shared copies.
+
+`make install-codex` rebuilds the exclusions from the source configuration and
+verified copies already present. This drops generated rules for absent, retired
+or customized skills. `make install-opencode` leaves Codex configuration alone.
+If that changes the shared skill set, refresh Codex afterwards. Keep unrelated
+rules in the source as separate `[[skills.config]]` tables.
+
+For live verification use the same checkout in both clients. In a fresh Codex
+app server, call `skills/list` with `forceReload` enabled. Group by the final
+skill name after any plugin prefix and require exactly one enabled result
+per marketplace skill, from the expected Craft plugin. Disabled shared rows
+can remain in the response. In OpenCode, require one result per skill name
+in `opencode api skill.list` and check the copy location. If a workspace is
+still loading, repeat the query against the same server and project directory.
 
 ### Managed retirement
 
@@ -425,9 +492,14 @@ including adjacent configuration/agent/command backups, timestamped skill and
 retirement archives, and hashed plugin source snapshots. It preserves active
 files, plugin caches, inventories, and unknown backup names. See the
 [cleanup steps](../README.md#removing-backup-files). User-level `AGENTS.md` and same-name shipped agents/commands
-are replaced, not prose-merged. Changed OpenCode skill files are backed up under
-`.install-ai-backups/<timestamp>/skills/`. Unrelated files and stale assets are
-not removed automatically, except verified managed retirements described above.
+are replaced, not prose-merged. Before the OpenCode CLI copies a skill, the
+installer checks both the private OpenCode skills directory and
+`$HOME/.agents/skills`. Extra assets, incompatible file types and symlinks
+block replacement. Changed files with matching source paths are backed up
+under the OpenCode configuration root in `.install-ai-backups/<timestamp>/`.
+Private copies use `skills/` and shared copies use `shared-skills/` so the
+two originals can be restored independently. Other skill names remain
+untouched except for verified managed retirements described above.
 
 Writes use per-file atomic replacement, but installation is not a whole-operation
 transaction. A later native CLI failure can leave earlier files installed. Native

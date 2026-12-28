@@ -190,8 +190,9 @@ No compatibility wrappers or new ownership fingerprints are installed.
 6. Preserve any remaining old installed tree, review its exact path and obtain
    separate removal approval before manual reconciliation. Never remove the active
    `develop-code` or `review-code` copy. Retain retirement archives under
-   `.install-ai-backups/<timestamp>/retired/`, changed-copy backups under `skills/`,
-   and plugin snapshots under `.install-ai-backups/plugin-sources/` until verified.
+   `.install-ai-backups/<timestamp>/retired/`, changed files in the adjacent
+   `skills/` and `shared-skills/` directories, and plugin snapshots under
+   `.install-ai-backups/plugin-sources/` until verified.
 7. To roll back, inspect those retained source/configuration backups, preview the
    exact restore and native plugin/copy operations, then obtain scoped approval.
    Restore a coherent policy/roles/skills set using supported installation methods;
@@ -228,7 +229,8 @@ No compatibility wrappers or new ownership fingerprints are installed.
    [activation steps](ai-configuration.md#producing-and-document-skill-activation).
    Use the native Codex manager for any reviewed replacement; never manually delete
    plugin-cache directories or remove the whole active marketplace by default.
-3. Restart the harness and use a new Codex task. Verify the seven producing skills,
+3. Restart the harness and use a new Codex task. Verify the
+   [current producing skills](ai-configuration.md#six-plugins-and-skill-names),
    create-skill in coding, and four document readers in researching. Check that
    audio/sprite command references still resolve by their unchanged skill names.
 4. Inspect separately installed standalone copies and any unwanted duplicates in
@@ -381,8 +383,9 @@ adjacent `*.backup.<timestamp>` files and directory backups under the configurat
 roots, including agent/command subdirectories. Older installs may also have left
 `.zshrc.backup.*`, `.env.backup.*`, or binary backups under `/usr/local/bin`.
 
-Changed OpenCode skill files are backed up under
-`.install-ai-backups/<timestamp>/skills/`. Earlier manual cleanup may have created
+Check both directories under OpenCode's `.install-ai-backups/<timestamp>/`.
+`skills/` holds changed files from OpenCode's private copies. `shared-skills/`
+holds changed files from `$HOME/.agents/skills`. Earlier manual cleanup may have created
 `.install-ai-retired-skills/`, `.install-ai-retired-agents/`, or separate archives.
 Inspect these individually; they may contain custom work or secrets.
 

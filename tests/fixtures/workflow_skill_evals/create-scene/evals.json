@@ -1,0 +1,169 @@
+{
+  "skill_name": "create-scene",
+  "status": "not-run",
+  "evals": [
+    {
+      "id": 1,
+      "split": "representative",
+      "dimension": "3D",
+      "focus": "scene-variants",
+      "prompt": "Outline a silent, stylized 3D flythrough of a tidal mill. I need a dawn cut and a storm cut from the same editable world. There is no renderer here. Do not build anything.",
+      "expected_output": "A standalone scene brief with a camera path and two treatments",
+      "primary": "create-scene",
+      "files": [],
+      "expectations": [
+        "Describe the spatial reveal and a feature that must remain legible.",
+        "Separate shared geometry and camera marks from weather and lighting changes.",
+        "Respect silence and planning scope. Leave rendered results unverified."
+      ]
+    },
+    {
+      "id": 2,
+      "split": "representative",
+      "dimension": "3D",
+      "focus": "camera-motion",
+      "prompt": "Create an architectural walkthrough of a glass footbridge at dusk. Deliver an editable scene and a silent movie. Preserve the view of the river through the railings.",
+      "expected_output": "An editable source and a checked sequence",
+      "primary": "create-scene",
+      "files": [],
+      "expectations": [
+        "Inspect a blockout, matched timeline samples and a normal-speed rough cut for occlusion and shimmer.",
+        "Check difficult details at delivery resolution before the full export.",
+        "Reopen the source and inspect the delivered movie for timing and silence, or report specific blockers."
+      ]
+    },
+    {
+      "id": 3,
+      "split": "held-out",
+      "dimension": "3D",
+      "focus": "scene-variants",
+      "prompt": "The winter still of our procedurally modeled 3D station moved the arches and buried the signs. Keep the new lanterns, recover the summer layout and give me just the repaired still.",
+      "expected_output": "A corrected still with protected shared structure and prior versions",
+      "primary": "create-scene",
+      "files": [],
+      "expectations": [
+        "Retain the prior best, match the camera and generation inputs, and isolate winter overrides.",
+        "Verify arch alignment, lanterns and sign visibility in the saved image without exporting a movie."
+      ]
+    },
+    {
+      "id": 4,
+      "split": "representative",
+      "prompt": "Make a reusable kit of mill walkways with corners and snapped joins.",
+      "expected_output": "Interoperable modules",
+      "primary": "build-modular-kit",
+      "files": [],
+      "expectations": ["Check rotated joins and assembled examples without requiring film production."]
+    },
+    {
+      "id": 5,
+      "split": "held-out",
+      "prompt": "Model a single editable lantern for the station scene with a mounting pivot.",
+      "expected_output": "A standalone prop",
+      "primary": "create-model",
+      "files": [],
+      "expectations": ["Verify dimensions and pivot without expanding into the entire location."]
+    },
+    {
+      "id": 6,
+      "split": "held-out",
+      "prompt": "Animate the existing mill wheel as a seamless loop. Export only its clip.",
+      "expected_output": "A checked animation clip",
+      "primary": "animate-model",
+      "files": [],
+      "expectations": ["Verify the seam and exported action without staging a flythrough."]
+    },
+    {
+      "id": 7,
+      "split": "held-out",
+      "prompt": "Integrate the cinematic into the playable level. Skipping it should restore steering and preserve the checkpoint.",
+      "expected_output": "An in-game transition verified with real input",
+      "primary": "develop-game",
+      "files": [],
+      "expectations": ["Exercise both completion and skip with control and state checks."]
+    },
+    {
+      "id": 8,
+      "split": "representative",
+      "dimension": "2D",
+      "focus": "layer-alignment",
+      "prompt": "Plan a flat 2D painted theater backdrop with separate foreground scenery. I only need the editable composition and a transparent still.",
+      "expected_output": "A plan for the layered composition and aligned still",
+      "primary": "create-scene",
+      "files": [],
+      "expectations": [
+        "Plan the canvas, focal area, foreground overlap and independently editable layers.",
+        "Specify alignment and alpha-edge checks without requiring a 3D runtime or producing files."
+      ]
+    },
+    {
+      "id": 9,
+      "split": "held-out",
+      "dimension": "2D",
+      "focus": "scene-variants",
+      "prompt": "Use our existing tiles to compose an isometric orchard map as flat pixel art. Deliver spring and autumn stills with the barn in exactly the same place.",
+      "expected_output": "Two registered map compositions using the supplied artwork",
+      "primary": "create-scene",
+      "files": [],
+      "expectations": [
+        "Keep the projected grid, tile seams and native pixel edges consistent.",
+        "Compare the barn and paths across variants without generating a sprite sheet or building a playable level."
+      ]
+    },
+    {
+      "id": 10,
+      "split": "representative",
+      "dimension": "2.5D",
+      "focus": "camera-motion",
+      "prompt": "Outline a 2.5D scrolling skyline using separate painted planes. The camera travels the length of the pier in both directions.",
+      "expected_output": "A parallax plan with a reference plane and motion checks",
+      "primary": "create-scene",
+      "files": [],
+      "expectations": [
+        "Explain relative layer movement and how to cover newly exposed regions.",
+        "Include both travel limits and normal-speed reversal checks for seams, jitter and drift."
+      ]
+    },
+    {
+      "id": 11,
+      "split": "held-out",
+      "dimension": "2.5D",
+      "focus": "layer-alignment",
+      "prompt": "Stage a single still of a paper-cutout traveler standing among modeled columns. Their boots float and the nearest column appears behind them. Keep the fixed view.",
+      "expected_output": "A mixed-media still with stable contact and corrected overlap",
+      "primary": "create-scene",
+      "files": [],
+      "expectations": [
+        "Check the figure's anchor, scale and contact shadow against the spatial floor.",
+        "Resolve depth order or masking at the column and compare the same crop without adding motion."
+      ]
+    },
+    {
+      "id": 12,
+      "split": "representative",
+      "prompt": "Make a single transparent pixel-art sprite sheet of the conductor.",
+      "expected_output": "A sprite sheet",
+      "primary": "create-sprites",
+      "files": [],
+      "expectations": ["Check frame alignment and transparency without composing a background."]
+    },
+    {
+      "id": 13,
+      "split": "held-out",
+      "prompt": "Turn the finished scene frames into a looping GIF. Keep the artwork and timing unchanged.",
+      "expected_output": "An assembled and inspected GIF",
+      "primary": "create-gif",
+      "files": [],
+      "expectations": ["Inspect decoded timing and loop behavior without rebuilding the scene."]
+    },
+    {
+      "id": 14,
+      "split": "representative",
+      "prompt": "Fix the foreground hiding the player during a jump in the live level.",
+      "expected_output": "An in-game visibility correction",
+      "primary": "develop-game",
+      "files": [],
+      "expectations": ["Verify player visibility with real input through the jump and landing."]
+    }
+  ]
+}

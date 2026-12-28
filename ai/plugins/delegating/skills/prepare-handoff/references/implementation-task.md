@@ -17,8 +17,12 @@ Include these execution boundaries in the packet:
 
 - Inspect existing work, contracts and consumers. Make the smallest cohesive
   change; preserve compatibility, source data, security and unrelated work.
-- For code, follow develop-code and only applicable standards. For content,
-  design or media, discover the relevant production and format/generation skills.
+- Carry the selected primary workflow and its mode into the packet. For
+  gameplay and in-game presentation use `develop-game`. For applications,
+  services and standalone tooling use `develop-code`. Keep any required
+  playable comparison, risk checks and review gates. Consult only applicable
+  standards. For standalone content, design or media, discover the matching
+  production and format skills.
 - Author or repair tests only within scope; never weaken assertions to hide
   failures. Run relevant project-native checks. Diagnosis-only means no fixes;
   inspection-only means no execution; planning-only means no implementation.

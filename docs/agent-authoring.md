@@ -74,7 +74,7 @@ Use the task, requested mode and authority to choose a role. The same technology
 can require different roles. These are available contracts, not a mandatory
 pipeline, and native discovery does not establish invocation support.
 
-Specialized methods and knowledge live in the existing five plugins. Load only
+Specialized methods and knowledge live in the six Craft plugins. Load only
 matching references and pass relevant loaded content/constraints in worker
 packets; parent context is not assumed. Preserve reviewer independence and each
 workflow's candidate, schema, passes, blockers and same-session requirements.

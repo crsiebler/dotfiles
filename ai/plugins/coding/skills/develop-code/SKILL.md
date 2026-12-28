@@ -1,6 +1,6 @@
 ---
 name: develop-code
-description: Implement features, diagnose and fix bugs, or refactor code while preserving contracts and verifying behavior. Use for development work, including diagnosis-only requests; not standalone planning, conceptual explanations, or read-only code review.
+description: Implement, diagnose, fix or refactor applications, services, infrastructure, libraries and standalone tools, including diagnosis-only requests. Use develop-game for gameplay, game rendering and in-game interaction. Excludes standalone planning, explanations and independent review.
 ---
 
 # Develop Code
@@ -18,6 +18,11 @@ applicable project instructions, relevant code, callers and tests, and existing
 changes. Preserve user work. Identify required behavior, compatibility, errors,
 side effects and material unknowns; do not silently drop requirements to simplify
 the solution. Use supplied context first and inspect only affected contracts.
+
+When consulted by a game workflow, supply only the relevant engineering
+guidance within that workflow's scope. Keep required compatibility and
+security checks. A game studio's service or standalone editor remains
+ordinary software work.
 
 When implementing, diagnosing or refactoring a user-facing screen, control or
 flow, discover `design-interface` before choosing the treatment. Reuse the

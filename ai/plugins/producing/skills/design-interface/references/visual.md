@@ -116,14 +116,33 @@ Preserve intentional square or pill shapes and smaller component tokens.
 
 ## Give color a job
 
-Start with a surface and readable ink, then reserve a distinct accent for
-the most important interaction. Cream, ink and burnt orange illustrate the
-roles. Also compare navy/white/pink or charcoal/sand/electric blue. Keep
-semantic colors for status with text or icons. Derive shades from
-a coherent hue, tune neutrals to the brand and reduce glare in dark themes.
+Start with a readable surface and text pair. Follow the product's brand
+and established color roles. Accents can support actions, navigation,
+links, selection and visual identity. Use layout, weight, labels and
+shape to communicate priority. Preserve system overrides and pair
+meaningful colors with text, icons or shapes.
+
+Tune neutrals to the brand and reduce glare in dark themes.
 For example, compare `hsl(222 80% 56%)` and `hsl(222 86% 78%)`. Try a
 related dark ink on a warm fill and lower brand saturation in dark mode.
 Test both themes independently, including text on tints and chart labels.
+
+Share role names and contrast targets across products. Let each product
+choose its palette. Preserve locked artwork. Check the face against
+the canvas and the label against the face. Add a contrasting edge if needed.
+
+Specify light and dark pairs for canvas, raised surfaces, primary and muted
+text, fields, links, actions, focus and feedback. Show each action face
+with its label at rest, hover and press. Tune the dark palette separately
+to preserve hierarchy. Keep meaningful category colors recognizable and
+pair them with labels or distinct shapes.
+
+For a theme rollout, reuse the existing appearance selector. If absent,
+place a visible, keyboard-accessible light/dark button in the persistent
+header or settings. Show the current mode and explain what activation
+does. Keep System available where supported. Remember explicit choices,
+preserve high contrast and keep appearance separate from content skins.
+Changing theme should preserve focus, scroll position and unfinished work.
 
 When a screen feels generic, compare two directions using the same real
 content. Vary type, density or imagery deliberately. Remove redundant

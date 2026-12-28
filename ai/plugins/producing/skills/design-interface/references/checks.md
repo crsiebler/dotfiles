@@ -4,6 +4,27 @@ Choose the smallest set that can disprove the proposed improvement. State
 the starting conditions, action and expected result. Record actual observations
 separately. A screenshot supports visual findings only for the state it shows.
 
+## Palette and appearance checks
+
+Use the [project palette](visual.md#give-color-a-job) and the brief to
+assess hierarchy, state recognition and readability. Shared colors are
+valid across roles. Flag an issue when evidence shows a usability problem,
+a contrast failure or a conflict with an explicit project requirement.
+
+For palette changes, specify automated contrast checks for each supported
+theme, including high contrast where offered. Record the foreground, actual
+backdrop, state and applicable threshold for each pair. Include muted copy,
+field labels, validation, selected options, action faces and focus against
+adjacent surfaces. Use the thresholds below or stricter project targets.
+Composite translucent layers and check the least legible region behind
+content on gradients or images. Compare before rounding.
+
+Switch while a draft is open. Check focus, first paint, intermediate frames
+and final state, then reload. Passing endpoints can still fade through
+unreadable colors. Prefer switching paired colors together immediately.
+Distinguish calculated results from observed rendering and flag unverified
+combinations.
+
 ## Worked examples
 
 - **Nested corners.** Inspect the straight gap and the diagonal arc with

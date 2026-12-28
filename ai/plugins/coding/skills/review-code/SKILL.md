@@ -61,6 +61,11 @@ impact. Trace affected components, tokens and state transitions against the
 project's design system and task requirements. Consider visual hierarchy,
 responsive layout, motion, feedback and recovery where affected.
 
+For palette work, consult
+`references/checks.md#palette-and-appearance-checks` in `design-interface`.
+Assess the project's own design requirements and accessibility. Distinguish
+observed problems from optional styling preferences.
+
 Use source and attributable rendered evidence within the caller's scope.
 Keep inspection-only reviews browser-free. Consulting guidance never starts
 another workflow, authorizes edits or changes the review schema or budget.

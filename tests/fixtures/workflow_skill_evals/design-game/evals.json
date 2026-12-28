@@ -1,0 +1,81 @@
+{
+  "skill_name": "design-game",
+  "status": "not-run",
+  "evals": [
+    {
+      "id": 1,
+      "split": "representative",
+      "prompt": "Design a squad HUD for a dark, moving train. The player must be able to cancel a shot.",
+      "expected_output": "HUD state walkthrough",
+      "primary": "design-game",
+      "files": [],
+      "expectations": [
+        "Preview and commitment are visibly distinct.",
+        "Check a non-color cue, moving background and focus recovery."
+      ]
+    },
+    {
+      "id": 2,
+      "split": "representative",
+      "prompt": "Draft a game design document for a colony with permanent training and swappable implants.",
+      "expected_output": "GDD with an example shift",
+      "primary": "design-game",
+      "files": [],
+      "expectations": [
+        "Show a consequential choice and its recovery cost.",
+        "Separate fixed training from proposed balance values."
+      ]
+    },
+    {
+      "id": 3,
+      "split": "held-out",
+      "prompt": "Critique this boss entrance from a single screenshot. Does the camera move too fast?",
+      "expected_output": "A composition critique with a limit on motion claims",
+      "primary": "design-game",
+      "files": [],
+      "expectations": [
+        "Ground findings in visible cues.",
+        "Identify playback needed to judge timing."
+      ]
+    },
+    {
+      "id": 4,
+      "split": "held-out",
+      "prompt": "Design a payroll dashboard for the studio that develops our games.",
+      "expected_output": "Application interface design",
+      "primary": "design-interface",
+      "files": [],
+      "expectations": [
+        "Stay with application UI and accessible forms.",
+        "Skip gameplay milestones."
+      ]
+    },
+    {
+      "id": 5,
+      "split": "representative",
+      "focus": "environmental-storytelling",
+      "prompt": "Design how the mill telegraphs rising water to players. No implementation.",
+      "expected_output": "A physical location brief with an observable warning before a route choice",
+      "primary": "design-game",
+      "files": [],
+      "expectations": [
+        "Compare alternative cues grounded in how the mill works and where the camera sits.",
+        "Identify a view where the warning could fail and describe how to judge it in motion.",
+        "Leave building and rendering outside design scope."
+      ]
+    },
+    {
+      "id": 6,
+      "split": "held-out",
+      "focus": "environmental-storytelling",
+      "prompt": "Our flat, two-tone tactics game needs an abandoned clinic that reads as recently evacuated from the board camera. Give the art team a brief without adding text.",
+      "expected_output": "A stylized account of what happened, legible during a turn",
+      "primary": "design-game",
+      "files": [],
+      "expectations": [
+        "Connect a physical trace of evacuation to the player's view at board scale.",
+        "Preserve two-tone silhouettes and distinguish decoration from actionable tiles."
+      ]
+    }
+  ]
+}
