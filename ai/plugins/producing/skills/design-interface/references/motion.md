@@ -46,6 +46,22 @@ independently of animation completion.
   Reel 12 uses `350ms cubic-bezier(.77, 0, .175, 1)`. Keep only the current
   panel interactive. Shorten travel or skip it for repeated steps.
 
+## Collapsing app bars
+
+Decide which row stays visible. When only a utility strip hides, keep
+navigation flush with the strip as it retreats and returns. Collapse the
+whole strip, including its spacing, in one reversible movement. Ignore
+small scroll reversals and reveal it at the top. Keep keyboard access and
+restore the strip before focus can disappear. Use a restrained dark shadow
+on the surface below the bar. Check for a pale halo in dark mode.
+
+## Carousel indicators
+
+Give the current slide a distinct shape or fill, such as a solid dot
+among hollow rings. Choose theme colors for both states against the actual
+backdrop. Add a stable backing if photos vary. Keep focus distinct from
+selection and let users tap the space around each small marker.
+
 ## Distinguish button and link hover
 
 Use a button for actions and a link for navigation. Keep the native role
@@ -63,6 +79,13 @@ light the face from above with a subtle vertical gradient and inset rim.
 Add a darker lower edge and a soft cast shadow. On hover, brighten the
 fill and lengthen the shadow. On press, darken the fill, sink the face and
 shorten the shadow. Release returns to hover or rest as appropriate.
+
+When raised and raised-outline actions sit together, give both the same
+lower edge, cast shadow and travel at rest, hover and press. Use fill and
+outline to show priority. For example, a 2px edge can grow to 4px as both
+faces lift 2px on hover, then disappear as they sink 1px below rest on
+press. Keep hover obvious through a fill or border change even without
+motion. Leave deliberately flat actions flat.
 
 This adaptation uses `<button class="pressable"><span class="face">Save</span></button>`.
 Keep the target and focus ring stationary. Size the face to fill the target

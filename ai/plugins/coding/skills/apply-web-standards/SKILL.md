@@ -13,6 +13,8 @@ binaries or examples. Missing information blocks only decisions depending on it.
 Load only matching references, not this entire bundle. They supply technology
 standards to a generic role, not a new agent identity.
 
+For paired button shadows, collapsing app bars and carousel indicators,
+check each state on its actual surface in every supported theme.
 For changes affecting browser layout, controls or interaction, use the
 [web interface reference](references/interface.md) alongside any matching
 framework. Reuse `design-interface` guidance from the caller or discover

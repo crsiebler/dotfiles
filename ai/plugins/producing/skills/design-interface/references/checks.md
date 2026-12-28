@@ -41,6 +41,14 @@ combinations.
   keys, typeahead, Escape, confirmation and touch. Check scrolling, zoom,
   reduced motion, focus after dismissal and the value submitted. Exercise
   the system picker fallback separately. Record any unobserved platform UI.
+- **Raised pairs.** Compare the edge, cast shadow and face position of
+  filled and outlined actions in equivalent states on the same surface.
+- **App bar.** Reverse scroll midway, return to the top and tab through
+  the bar at narrow and wide widths. Look for jumps, clipped focus,
+  residual padding or a glowing edge. Repeat with reduced motion.
+- **Carousel.** In every theme, check first, middle and last slides across
+  changing images. Identify the current slide without hue and confirm
+  keyboard focus stays visible when it moves away from the current dot.
 - **Copy button.** Compare rest, press, drag-off, release and keyboard
   activation. The face depresses while the target and ring stay fixed.
   Try success, failure, rapid reuse and an old reset firing late. Inspect

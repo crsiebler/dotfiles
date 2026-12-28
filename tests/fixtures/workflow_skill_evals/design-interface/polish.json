@@ -117,6 +117,19 @@
         "Check that Compare plans, badges, links and selection remain distinguishable. Preserve accessible focus and status cues.",
         "Use the receipt palette without inventing an action or requiring removal of decorative color."
       ]
+    },
+    {
+      "id": 12,
+      "split": "representative",
+      "role": "planner",
+      "prompt": "A raised outlined action looks flat next to its filled sibling. The contact strip jumps on scroll and leaves a gap. The selected gallery dot disappears on dark photos. Specify the visual states.",
+      "files": [],
+      "expected_output": "Describe matching depth, a continuous collapse and distinguishable slide markers.",
+      "expectations": [
+        "Match shadow layers and travel while preserving fill and outline hierarchy.",
+        "Keep navigation flush on reversal and check keyboard focus and reduced motion.",
+        "Use a non-color cue and check both marker states on changing backdrops."
+      ]
     }
   ]
 }
