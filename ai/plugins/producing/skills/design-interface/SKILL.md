@@ -52,7 +52,7 @@ creating an interface and when refining one.
 | Flow, state model, component handoff or platform constraints | [Interaction design](references/interaction-design.md) |
 | Hierarchy, spacing, typography, color, concentric radii, shadows, glass, grain or overflow | [Layout and visual detail](references/visual.md) |
 | Decisions, onboarding, forms, select fields and option lists, navigation, hover intent, trust or recovery | [Flows and controls](references/flows.md) |
-| Button and link hover, 3D buttons, icon swaps, easing, transitions, jitter, gestures or reduced motion | [Motion and feedback](references/motion.md) |
+| Button and link hover, 3D buttons, app bars, carousel indicators, icon swaps, easing, transitions, jitter, gestures or reduced motion | [Motion and feedback](references/motion.md) |
 
 Return the requested artifact. For a design, provide inspectable flows, component
 states, accessibility behavior and tradeoffs. For critique, rank actionable

@@ -126,6 +126,20 @@
         "Require contrast checks on actual label and fill pairs in both themes without claiming execution."
       ],
       "reference": "references/tailwind.md"
+    },
+    {
+      "id": 19,
+      "split": "held-out",
+      "role": "reviewer",
+      "prompt": "Source inspection only. A sticky header offsets a wrapping row by a fixed height. Its raised link uses a lighter shadow than the adjacent raised button. Gallery dots change hue after clicks but stay stale after swipes. What would you verify?",
+      "files": [],
+      "expected_output": "Identify implementation risks and propose checks without claiming browser results.",
+      "expectations": [
+        "Compare computed shadows and face movement in matching states.",
+        "Collapse natural height including padding and account for reversal and keyboard reachability.",
+        "Check named targets, a single synchronized current indicator, non-color selection and 3:1 marker contrast in each theme."
+      ],
+      "reference": "references/interface.md"
     }
   ]
 }

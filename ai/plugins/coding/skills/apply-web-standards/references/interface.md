@@ -116,6 +116,42 @@ Avoid replacing a native control with an untested menu for decoration.
   with `prefers-reduced-motion`. A cancelled transition or absent
   `transitionend` must leave focus, semantics and actions usable.
 
+## Paired raised actions
+
+Share per-state edge and shadow tokens between raised and raised-outline
+variants on the same surface. Apply them to the moving face. Compare
+computed `box-shadow` layers (color, offset, blur and spread), transform
+and individual translate values in equivalent resting, hovered and pressed
+states. Check both themes and button-styled links. Keep the target still,
+use fill or border for hierarchy and preserve visible feedback when
+reduced motion removes travel. Exclude disabled controls from lift and press.
+
+## Scroll-responsive app bars
+
+Use one scroll state to drive the collapsing row. For example, transition
+a grid track from `1fr` to `0fr` with a clipped, zero-minimum-height child
+and put vertical padding on a wrapper nested inside that child. Keep the
+grid child itself free of padding and borders. Let content set the expanded
+height. Keep persistent navigation in flow and elevation independent of
+position. Avoid a second offset or spacer that leaves a gap.
+Accumulate directional travel to filter jitter, reset at the top and
+reverse from the current position. Keep focusable content reachable,
+revealing it on focus and keeping it open during keyboard use. Verify
+wrapped labels, slow scrolling, rapid reversal, zero collapsed height,
+flush navigation and immediate reduced-motion changes.
+
+## Carousel slide pickers
+
+For a group of dot buttons use native `type="button"` controls with
+descriptive names such as “Go to slide 2 of 5”. Set `aria-current="true"`
+on exactly the displayed slide's control. Keep it synchronized after
+swipes, navigation and autoplay. Preserve focus and provide pause controls
+for auto-rotation. Respect reduced motion. Use a generous target (for
+example 44px square) around each visible marker. Test that the active fill
+and inactive ring each reach 3:1 against adjacent surfaces in every theme.
+Check the rendered backdrop, including image overlays, and distinguish
+selection by more than color. Verify keyboard activation and focus visibility.
+
 For authorized rendered checks exercise narrow and wide layouts, keyboard
 activation, rapid reversal and reduced motion as applicable. Reuse the
 caller's evidence. In source-only work identify what needs rendering.
