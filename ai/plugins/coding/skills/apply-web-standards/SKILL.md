@@ -32,6 +32,7 @@ backend-only work and changes with no UI impact, even in a frontend framework.
 | Spring Boot | [Standards](references/spring-boot.md) |
 | Tailwind CSS styling or class generation in the affected app, or an explicit Tailwind request | [Tailwind v3 and v4](references/tailwind.md) |
 | Vue and Nuxt | [Standards](references/vue.md) |
+| Vercel-hosted builds and functions using Node.js | [Node.js version alignment](references/cross-stack.md) |
 
 Additional boundary guidance: [Cross Stack](references/cross-stack.md).
 

@@ -4,6 +4,30 @@ Use only topics relevant to the requested task and actual stack. These are
 conditional review/design prompts, not mandatory architecture or authority to
 operate services. Verify version-sensitive details against project evidence.
 
+### Node.js version alignment on Vercel
+
+Confirm Vercel hosting and identify the deployed app's root directory.
+Next.js alone does not establish the host. Use the project's approved Node.js
+release and verify [Vercel's supported majors](https://vercel.com/docs/functions/runtimes/node-js/node-js-versions).
+For an approved release of `26.15.1`, apply this pattern across frameworks.
+
+| Location | Value | Purpose |
+| --- | --- | --- |
+| Local `.nvmrc` | `26.15.1` | Pin the exact development release. |
+| App `package.json` → `engines.node` | `26.x` | Keep builds and functions on one major. |
+| Vercel Project Settings → Node.js Version | `26.x` | Match the app's declared major. |
+
+`engines.node` overrides the project setting. Vercel manages minor and patch
+updates. Avoid exact patch pins and open-ended ranges such as `>=26` in the
+deployed manifest. Derive the major from the approved release on each upgrade.
+Preserve other hosts' runtime contracts and shared libraries' compatibility ranges.
+
+When diagnosing warnings, compare the local pin, deployed app manifest and
+project setting with the commit and build logs for each affected environment.
+A successful preview can coexist with an older production deployment. Verify
+the next authorized production build separately. Report unavailable evidence
+and obtain applicable authorization before changing settings or deploying.
+
 ### Data flow architecture
 - Database design with proper relationships
 - API endpoints following RESTful/GraphQL patterns

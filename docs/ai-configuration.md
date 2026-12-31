@@ -129,13 +129,15 @@ separately authorized.
 
 Both harnesses load the CLI preference from the [shared agent instructions](../ai/AGENTS.md).
 The CLI runs through the existing shell tool. On Galena, a noninteractive shell
-can use the installed Node 24.18.0 copy directly:
+can use the active NVM default:
 
 ```sh
-PATH="$HOME/.nvm/versions/node/v24.18.0/bin:$PATH" playwright-cli --version
+source "$HOME/.nvm/nvm.sh" --no-use
+nvm use --silent default
+playwright-cli --version
 ```
 
-Use the same PATH prefix for browser commands if the shell needs it. If the
+Select the default in each fresh shell. If the
 Node version changes, locate the installed CLI as described in the shared
 instructions.
 
