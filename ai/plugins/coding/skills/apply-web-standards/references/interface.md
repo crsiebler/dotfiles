@@ -23,6 +23,58 @@ to translate those decisions into the project's tokens, utilities and variants.
   amount, align baselines and use tabular figures where supported. Adjust an
   asymmetric SVG inside its target without moving the target or focus ring.
 
+## Color schemes and theme switching
+
+- Keep brand values in the app. Map each theme to shared semantic CSS
+  properties and override foregrounds and backgrounds together. Include
+  native controls, dialogs and portals. Set CSS `color-scheme` to match
+  the resolved mode. Switch paired colors immediately unless intermediate
+  contrast is verified. Raised faces can still animate shadow and movement.
+- Keep one preference owner. Reuse the existing selector, cookie or account
+  setting. For a new binary control, use a persistent `<button type="button">`
+  with a stable accessible name such as “Dark mode”, `aria-pressed` reflecting
+  the active mode, visible focus and a discernible state. Use a labeled
+  choice control for System, Light and Dark. Preserve high-contrast overrides.
+- Honor a valid explicit choice first. Otherwise follow
+  `prefers-color-scheme` unless the product specifies a default. React to OS
+  changes only while following the system. With local storage, namespace the
+  key, handle denied reads and writes, retain changes in memory and sync
+  other tabs on change or removal. Clean up listeners on unmount.
+- For server rendering, align first paint and hydration with the same
+  preference rules. Use an existing server-readable preference or a CSS
+  system fallback and the project's CSP-compatible early initialization
+  when needed. Preserve focus, scroll position and drafts. Avoid remounting
+  the page or masking hydration errors. Check first paint before client effects.
+- For apps already using `@crsiebler/ui`, verify the installed theme API.
+  Where supported, use one `ThemeToggle` with a site-specific `storageKey`
+  or have the existing owner set `data-dls-theme` on the document element.
+
+## Automated contrast tests
+
+1. Use the existing test runner. Exercise shared defaults and each
+   consumer's actual CSS or exported tokens, including local overrides.
+   Enumerate supported modes and real foreground/background pairs for
+   text, links, fields, status, focus and resting, hovered, pressed and
+   selected controls. Fail on missing roles or unresolved values.
+2. Compare WCAG relative luminance ratios before rounding. Require 4.5:1
+   for ordinary text, 3:1 for qualifying large text and 3:1 against adjacent
+   colors for essential control boundaries, state cues and focus indicators.
+   Respect applicable exceptions and stricter project targets. Composite
+   alpha over the actual backdrop first. For gradients and imagery check
+   the weakest region under the content. In projects using
+   `@crsiebler/design-tokens`, confirm the installed `contrastRatio` API
+   before using it for opaque sRGB `#RRGGBB` pairs.
+3. Report theme, component, state, roles, resolved colors, measured ratio
+   and threshold on failure. Include a known failing pair to check the
+   assertion. For example, 4.499:1 fails ordinary text even if displayed
+   as 4.5. Keep these checks in the regular test suite.
+4. In authorized browser tests, exercise actual overrides and interactive
+   states across supported themes at narrow and wide sizes. Check keyboard
+   activation, focus retention, first paint, reload, OS changes, blocked
+   storage and cross-tab behavior where applicable. Check forced colors
+   and reduced motion. Supplement automated scans with rendered checks for
+   gradients, transient states and overlays. Report uncovered cases.
+
 ## Select fields and option lists
 
 Start with a labeled single-choice `<select name="…">` and ordinary

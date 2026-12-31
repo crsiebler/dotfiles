@@ -35,6 +35,57 @@
       }
     },
     {
+      "id": 3,
+      "split": "representative",
+      "prompt": "Review a React team builder. A global Zustand display store owns a menu, inputs and notifications. Search and generation duplicate eligibility rules. The project requires Atomic Design folders. Suggest scoped improvements only.",
+      "expected_output": "Explain state ownership and a feature-oriented change within the existing layout.",
+      "files": [],
+      "expectations": [
+        "Keep menu and ordinary input state local and use narrow selectors for independently shared notifications.",
+        "Share pure eligibility rules between workflows and keep product behavior out of generic controls.",
+        "Preserve required folders without adding dependencies or performing a migration."
+      ],
+      "reference": "references/react.md",
+      "native_agents": {
+        "codex": "worker",
+        "opencode": "general"
+      }
+    },
+    {
+      "id": 4,
+      "split": "held-out",
+      "prompt": "In a Next.js App Router editor, a Zustand draft must survive tab routes but disappear on workspace change. Publish uses the original article while the editor shows unsaved changes. Review by inspection only.",
+      "expected_output": "Apply React ownership and Next.js routing guidance to draft isolation and publishing.",
+      "files": [],
+      "expectations": [
+        "Scope the draft to a common owner for the tab routes and reset on identity changes without a server singleton.",
+        "Explain which revision Publish consumes and how to avoid silently publishing stale content.",
+        "Describe checks for navigation, workspace isolation and failed submissions without executing them."
+      ],
+      "reference": "references/nextjs.md",
+      "native_agents": {
+        "codex": "worker",
+        "opencode": "general"
+      }
+    },
+    {
+      "id": 5,
+      "split": "held-out",
+      "prompt": "A Next.js app uses Zod. Compare a native contact form with an editor where authors reorder affiliate links and edit prices as strings. Do we need React Hook Form for both? Advise only.",
+      "expected_output": "Choose form ownership separately from schema validation and preserve the server boundary.",
+      "files": [],
+      "expectations": [
+        "Keep the simple form native and explain how React Hook Form could help the editor preserve row identity and errors.",
+        "Distinguish raw price strings from parsed values and TypeScript checks from runtime validation.",
+        "Require server validation and authorization independently of the client. Avoid duplicate form state and dependency changes."
+      ],
+      "reference": "references/nextjs.md",
+      "native_agents": {
+        "codex": "worker",
+        "opencode": "general"
+      }
+    },
+    {
       "id": 6,
       "split": "representative",
       "prompt": "A Next.js page shows a small placeholder until hydration. On save the button key changes with the status and keyboard focus disappears. Inspect the source only.",
@@ -57,6 +108,29 @@
         "Skip interface guidance and browser work."
       ],
       "reference": "references/django.md",
+      "role": "reviewer"
+    },
+    {
+      "id": 10,
+      "split": "representative",
+      "prompt": "Next.js 16.5.3 warns about cacheComponents without partialPrefetching. Several service links share a contact route with different query defaults. Review the migration.",
+      "expected_output": "Prefer partialPrefetching enabled after reviewing the route and any explicit full prefetches.",
+      "files": [],
+      "expectations": [
+        "Check URL-dependent content and Suspense boundaries. Reserve false for a documented migration constraint.",
+        "Verify the warning disappears in a production build and check distinct form defaults during client navigation and history traversal."
+      ],
+      "reference": "references/nextjs.md",
+      "role": "reviewer"
+    },
+    {
+      "id": 11,
+      "split": "held-out",
+      "prompt": "Should we copy partialPrefetching into every Next.js config? One app has Cache Components disabled and another runs an older release.",
+      "expected_output": "Check installed support and Cache Components per app.",
+      "files": [],
+      "expectations": ["Leave the flag unset when unsupported or when Cache Components is disabled. Avoid an implicit caching migration."],
+      "reference": "references/nextjs.md",
       "role": "reviewer"
     },
     {
@@ -112,6 +186,30 @@
       ],
       "reference": "references/tailwind.md",
       "role": "reviewer"
+    },
+    {
+      "id": 16,
+      "split": "representative",
+      "role": "reviewer",
+      "prompt": "Review only. Our SSR site flashes light before showing dark, loses preferences in private browsing and leaves a portaled menu light.",
+      "files": [],
+      "expected_output": "Trace initial paint, hydration and portal inheritance.",
+      "expectations": [
+        "Reuse the preference owner and handle blocked storage in memory. Describe reload, keyboard, system and cross-tab checks without claiming results."
+      ],
+      "reference": "references/interface.md"
+    },
+    {
+      "id": 17,
+      "split": "held-out",
+      "role": "reviewer",
+      "prompt": "Our dark raised button has ordinary text at 4.499:1 on hover with a translucent highlight. The token report displays 4.5. Is that sufficient?",
+      "files": [],
+      "expected_output": "Reject the rounded pass and propose regression coverage.",
+      "expectations": [
+        "Composite actual consumer styles and check press and focus too. Report the failing theme, state, colors, ratio and threshold."
+      ],
+      "reference": "references/interface.md"
     },
     {
       "id": 18,
