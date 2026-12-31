@@ -61,7 +61,7 @@ there are no exclusions or overrides JSON files.
 | `coding` | `apply-ai-standards`, `apply-app-standards`, `apply-blockchain-standards`, `apply-database-standards`, `apply-infrastructure-standards`, `apply-integration-standards`, `apply-language-standards`, `apply-web-standards`, `archive-run`, `assess-controls`, `create-mcp-server`, `create-skill`, `develop-code`, `format-code`, `manage-changes`, `map-codebase`, `operate-systems`, `prepare-implementation`, `resolve-review-feedback`, `review-code`, `review-story`, `run-agent-team`, `run-tests`, `verify-interface`, `write-requirements` |
 | `reporting` | `assess-work-item`, `plan-product`, `report-progress`, `report-project-status` |
 | `researching` | `analyze-data`, `read-docx`, `read-pdf`, `read-pptx`, `read-xlsx`, `research-users`, `search-web` |
-| `delegating` | `prepare-handoff`, `use-subagents` |
+| `delegating` | `prepare-handoff`, `use-local-inference`, `use-subagents` |
 | `gaming` | `design-game`, `plan-game-development`, `develop-game` |
 | `producing` | `animate-model`, `build-modular-kit`, `create-audio`, `create-docx`, `create-gif`, `create-model`, `create-pdf`, `create-pptx`, `create-scene`, `create-sprites`, `create-xlsx`, `design-interface`, `rig-model`, `write-content` |
 
@@ -72,10 +72,19 @@ instruction to log in during installation.
 
 Every Craft skill links to its bundled `references/requirements.md`. Read it
 before selecting external utilities or running helpers. The
-[dependency audit](skill-dependencies.md) inventories all 55 skills and explains
+[dependency audit](skill-dependencies.md) inventories all 56 skills and explains
 setup, authorization, and availability checks. AI installation copies these
 instructions; it does not install Python packages, CLIs, browsers, renderers,
 model weights, or provider authentication.
+
+### Optional local inference
+
+The shared policy points to [use-local-inference](../ai/plugins/delegating/skills/use-local-inference/SKILL.md).
+Codex discovers it through the existing `delegating` plugin and OpenCode through
+the copied bundle after a separately authorized refresh. Neither installer
+probes models. Each request selects a backend independently of the harness
+provider, the Bonsai and Nemotron launchers, and team model selection.
+See [configuration, examples and qualification](local-inference.md).
 
 ### Gaming workflow activation
 
@@ -133,7 +142,7 @@ routing or behavioral quality.
 The five custom roles are researcher, planner, reviewer, auditor and operator.
 Implementation uses the main session or native execution agents: Codex worker or
 OpenCode general for delegated work, with matching skills and task contracts.
-The six plugins contain 55 skills. Select roles by responsibility and
+The six plugins contain 56 skills. Select roles by responsibility and
 load specialized knowledge from the relevant skill, without aliases or automatic dispatch.
 Only auditor retains read-only metadata; reviewer supports scoped verification.
 The main session owns coordination. See

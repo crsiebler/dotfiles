@@ -33,7 +33,7 @@ defines the native role contract.
   Prefer adequate native tools for simple reads. Resolve bundled resources from
   the loaded skill. Each skill links to `references/requirements.md` for required
   and optional dependencies, installation instructions, and availability checks.
-  Keep the 55-skill [dependency inventory](docs/skill-dependencies.md) aligned with
+  Keep the 56-skill [dependency inventory](docs/skill-dependencies.md) aligned with
   source changes. Core-method additions include operate-systems and assess-controls
   in coding, analyze-data/research-users in researching, plan-product in reporting,
   write-content/design-interface in producing, and prepare-handoff in delegating.
@@ -104,6 +104,8 @@ defines the native role contract.
   standards through the relevant skill; no historical role lookup is required.
 - `use-subagents` bundles discovery tooling; do not install it globally.
   Inspecting a definition is not a native delegated invocation.
+- `delegating` also owns `use-local-inference`. Keep the optional local text
+  adapters in the bundle, independent of installation and team dispatch.
 - OpenCode commands are `/create-sprite`, `/define-requirements`, `/plan-work`,
   `/design-game`, `/plan-game`, `/develop-game`, `/ship`, `/find-agents`, and `/review-pr`. `create-sprites` owns common
   generation rules; load its Godot reference only for Godot requests or relevant

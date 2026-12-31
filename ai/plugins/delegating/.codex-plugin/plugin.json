@@ -1,1 +1,1 @@
-{"name":"delegating","version":"1.0.0","description":"Native agent discovery and delegation","skills":"./skills/"}
+{"name":"delegating","version":"1.0.0","description":"Native agent discovery, handoffs and optional local text inference","skills":"./skills/"}

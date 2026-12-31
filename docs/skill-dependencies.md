@@ -2,13 +2,13 @@
 
 ## Scope and findings
 
-This source audit covers all 55 repository-owned Craft skills under
+This source audit covers all 56 repository-owned Craft skills under
 `ai/plugins/*/skills/*/`. It examines skill entry points, supporting references,
 shipped helper imports/subprocesses, and declared Python requirements. It does
 not modify or inventory installed vendor skills, authenticate providers, install
 utilities, provision models, or establish live integration compatibility.
 
-All 55 bundles contain a linked references/requirements.md that travels with
+All 56 bundles contain a linked references/requirements.md that travels with
 the installed bundle. The standards and core-method additions are instruction-only;
 project execution uses the target project's declared toolchain. Existing Python
 pins and historical tested-environment records are preserved.
@@ -24,7 +24,8 @@ The principal distinctions are:
   project environments; no global Python package installation is necessary.
 - Audio's outer helper uses standard library, while generation needs a separately
   provisioned Apple Silicon MLX runtime and verified weights. Discovery/archive
-  helpers also use standard library.
+  helpers also use standard library. The optional local inference helper uses
+  Python's standard library and one independently available local backend.
 - Browser verification selects one available backend with Chrome as the baseline.
   Installing Playwright CLI, Playwright MCP, project Playwright, and Computer Use
   together is not a requirement.
@@ -71,6 +72,7 @@ are bundled pins, not recommendations to upgrade another project.
 | coding / [archive-run](../ai/plugins/coding/skills/archive-run/references/requirements.md) | Python 3.11+, Git and POSIX | Exact-path archival authority; no packages or model/runtime dependency |
 | coding / [verify-interface](../ai/plugins/coding/skills/verify-interface/references/requirements.md) | One exposed/installed browser backend | `design-interface` guidance for layout and interactions. Chrome baseline, Node/CLI or MCP, Computer Use plugin, other browsers targeted. Accessibility scans use project Playwright, `@axe-core/playwright` and resolved `axe-core`. |
 | coding / [write-requirements](../ai/plugins/coding/skills/write-requirements/references/requirements.md) | None for supplied context | Selected reader/research skill prerequisites |
+| delegating / [use-local-inference](../ai/plugins/delegating/skills/use-local-inference/references/requirements.md) | Python 3.11+ standard library for the wrapper | On-device Apple `fm` or an existing loopback Ollama daemon with a verified local tag and local source selector |
 | delegating / [use-subagents](../ai/plugins/delegating/skills/use-subagents/references/requirements.md) | POSIX shell; Python 3.11+ for discovery helper | Exposed native delegation capability/budget for invocation |
 | gaming / [design-game](../ai/plugins/gaming/skills/design-game/references/requirements.md) | Supplied brief or accessible references | Readers or capture playback for a critique |
 | gaming / [plan-game-development](../ai/plugins/gaming/skills/plan-game-development/references/requirements.md) | Brief and project evidence | Read-only inspection of target capabilities for unattended readiness |
