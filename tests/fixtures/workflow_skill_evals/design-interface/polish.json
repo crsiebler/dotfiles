@@ -106,6 +106,28 @@
       ]
     },
     {
+      "id": 9,
+      "split": "representative",
+      "role": "planner",
+      "prompt": "Our landscaping site has a fixed green and yellow logo and currently lacks an appearance control. Design a switch between light and dark themes. Can all links be yellow?",
+      "files": [],
+      "expected_output": "Specify color roles and an accessible theme action.",
+      "expectations": [
+        "Preserve the logo. Test link and action pairs on each surface, including press and focus. Remember explicit choices."
+      ]
+    },
+    {
+      "id": 10,
+      "split": "held-out",
+      "role": "planner",
+      "prompt": "Settings already offer System, Light and Dark. Switching clears my draft and disables high contrast. Critique only.",
+      "files": [],
+      "expected_output": "Preserve existing controls and user context.",
+      "expectations": [
+        "Retain focus, drafts and high contrast. Check intermediate frames and avoid a duplicate toggle."
+      ]
+    },
+    {
       "id": 11,
       "split": "representative",
       "role": "planner",
