@@ -140,6 +140,31 @@
         "Check named targets, a single synchronized current indicator, non-color selection and 3:1 marker contrast in each theme."
       ],
       "reference": "references/interface.md"
+    },
+    {
+      "id": 8,
+      "split": "representative",
+      "prompt": "Review only. Our Vercel app pins 26.15.1 in both .nvmrc and engines.node. Project Settings says 24.x. Why does the preview warn, and how should we align them?",
+      "expected_output": "Keep the exact local pin and recommend 26.x for both the app manifest and Vercel.",
+      "files": [],
+      "expectations": [
+        "Explain manifest precedence and Vercel-managed minor and patch updates.",
+        "Check the preview revision separately from the existing production deployment. Make no changes."
+      ],
+      "reference": "references/cross-stack.md",
+      "role": "reviewer"
+    },
+    {
+      "id": 9,
+      "split": "held-out",
+      "prompt": "Our self-hosted Next.js service uses Node 24.13.1. Does using Next.js require us to move to Vercel's 26.x runtime policy?",
+      "expected_output": "Respect the self-hosted deployment and its runtime contract.",
+      "files": [],
+      "expectations": [
+        "Do not infer hosting from the framework or propose an automatic Node upgrade."
+      ],
+      "reference": "references/nextjs.md",
+      "role": "reviewer"
     }
   ]
 }
