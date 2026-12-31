@@ -77,6 +77,35 @@ class GamingWorkflowTest(unittest.TestCase):
                 self.assertIn(case['primary'], names)
                 self.assertTrue(case['prompt'] and case['expected_output'] and case['expectations'])
 
+    def test_mechanic_catalog_and_scenario_coverage(self):
+        skills = PLUGINS / 'gaming/skills'
+        catalog = skills / 'design-game/references/mechanic-patterns.md'
+        headings = re.findall(r'^### (\d+)\. (.+)$', catalog.read_text(), re.M)
+        numbers = [int(number) for number, _ in headings]
+        self.assertCountEqual(numbers, range(1, 21))
+        self.assertEqual(len({title for _, title in headings}), len(numbers))
+
+        covered = set()
+        for skill in COMMANDS.values():
+            cases = json.loads((EVALS / skill / 'evals.json').read_text())['evals']
+            splits = set()
+            for case in cases:
+                if 'mechanics' not in case:
+                    continue
+                with self.subTest(skill=skill, case=case['id']):
+                    self.assertEqual(case['primary'], skill)
+                    ids = case['mechanics']
+                    self.assertIsInstance(ids, list)
+                    self.assertTrue(ids)
+                    for number in ids:
+                        self.assertIs(type(number), int)
+                        self.assertIn(number, numbers)
+                    self.assertEqual(len(ids), len(set(ids)))
+                    covered.update(ids)
+                    splits.add(case['split'])
+            self.assertEqual(splits, {'representative', 'held-out'}, skill)
+        self.assertEqual(covered, set(numbers))
+
     def test_scene_evaluations_cover_visual_risks_and_neighboring_tasks(self):
         for skill, risks in {
             'design-game': {'environmental-storytelling'},

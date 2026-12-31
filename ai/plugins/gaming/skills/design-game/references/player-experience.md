@@ -1,5 +1,10 @@
 # Player experience
 
+Identify what the player can perceive and control before proposing a
+change. Use [player psychology](player-psychology.md) to examine
+motivation, [mechanic patterns](mechanic-patterns.md) for alternatives or
+[reward systems](reward-systems.md) to trace the payoff. Keep only what fits.
+
 - Describe the loop at the scale of a single input, a complete encounter and
   the next session, as relevant. Identify the scarcest resource and what makes
   spending it now attractive. Check for a dominant strategy and propose a

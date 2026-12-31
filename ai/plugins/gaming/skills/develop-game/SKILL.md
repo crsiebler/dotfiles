@@ -1,6 +1,6 @@
 ---
 name: develop-game
-description: Implement, diagnose, tune or qualify playable games across engines. Use for gameplay systems, in-game HUDs, camera, rendering, animation integration, visual regressions, game feel and playable vertical slices. Use create-scene for standalone 2D, 2.5D and 3D compositions. Excludes design-only work, scheduling, standalone asset creation and application or tooling changes.
+description: Implement, diagnose, tune or qualify playable games across engines. Use for gameplay systems, difficulty, reward balance, in-game HUDs, camera, rendering, animation integration, visual regressions, game feel and playable vertical slices. Use create-scene for standalone 2D, 2.5D and 3D compositions. Excludes design-only work, scheduling, standalone asset creation and application or tooling changes.
 ---
 
 # Develop a game
@@ -31,7 +31,8 @@ requested outcome changes.
    problem. Reuse a current baseline or capture it if authorized. For a defect
    establish the failing behavior. Pick the smallest consequential change.
 2. Implement it in the existing project. See [gameplay](references/gameplay-programming.md)
-   for rules and input, [visual production](references/visual-production.md)
+   for rules and input, [gameplay balancing](references/gameplay-balancing.md)
+   for tuning difficulty, decisions or rewards, [visual production](references/visual-production.md)
    for art, motion and presentation, or [optimization](references/optimization.md)
    for measured bottlenecks. Consult only missing specialist guidance by
    advertised name. Keep one implementation workflow.

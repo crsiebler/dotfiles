@@ -76,6 +76,51 @@
         "Leave at most 40 minutes for iteration, correction and any other overhead.",
         "Defer the optional variant if it threatens verification and avoid adding a human sign-off."
       ]
+    },
+    {
+      "id": 7,
+      "split": "representative",
+      "focus": "mechanic-comparison",
+      "mechanics": [1, 2],
+      "prompt": "Plan a prototype for a courier game. At a depot I can bank my parcels, take a safe return road or carry them across a broken bridge for an escalating payout. I want to see whether pressing on is ever worth it before building ten routes. Plan only.",
+      "expected_output": "One repeatable route comparison with a decision about expanding production",
+      "primary": "plan-game-development",
+      "files": [],
+      "expectations": [
+        "Plan comparable starting states, an informed decision and successful and failed journeys with secured parcels protected.",
+        "Compare net gains including travel and recovery time and identify a condition where each route is useful.",
+        "Separate the trial value from a fixed rule and reserve a tuning pass before expansion without executing it."
+      ]
+    },
+    {
+      "id": 8,
+      "split": "held-out",
+      "focus": "mechanic-comparison",
+      "mechanics": [10, 12, 18],
+      "prompt": "Plan a pacing pass for a round where ice closes in after each wave. Our brief thaw lets runners turn on their pursuers, but the slowest runner often loses the entire rest interval getting to safety. Keep the existing map. No execution or manual release gates.",
+      "expected_output": "A bounded comparison of travel time, usable relief and the return of danger",
+      "primary": "plan-game-development",
+      "files": [],
+      "expectations": [
+        "Plan an edge start with the slowest runner and a comparison start under the same wave schedule.",
+        "Check warning, reachability, usable rest and time to disengage before the power expires.",
+        "Propose a controlled tuning change and observable exit while leaving the map and execution untouched."
+      ]
+    },
+    {
+      "id": 9,
+      "split": "representative",
+      "focus": "resource-balance",
+      "mechanics": [8],
+      "prompt": "In our survival game, battery charge powers both a scanner and a heater. Waiting indoors fills it for free. Plan the smallest trial to see whether active play can compete without trapping someone at zero charge.",
+      "expected_output": "A trial of one resource rule with a recovery case",
+      "primary": "plan-game-development",
+      "files": [],
+      "expectations": [
+        "Compare waiting and active strategies from a shared checkpoint and identify one tunable variable.",
+        "Include each use of the battery and verify a recovery path at zero in the proposed checks.",
+        "Specify a measurable comparison without running the game or assuming higher activity means more enjoyment."
+      ]
     }
   ]
 }
