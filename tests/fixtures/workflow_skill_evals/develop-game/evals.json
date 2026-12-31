@@ -112,6 +112,65 @@
         "Preserve the playable scene and camera.",
         "Inspect the rendered sequence without claiming gameplay qualification."
       ]
+    },
+    {
+      "id": 10,
+      "split": "representative",
+      "focus": "timing-balance",
+      "mechanics": [4, 9],
+      "prompt": "Diagnose why the sentinel's swing looks early at 30 fps but the perfect guard works at 60. The bonus window is 100 ms wide and normal guard should still work. No edits.",
+      "expected_output": "A bounded diagnosis separating the visible cue, input timing and hit resolution",
+      "primary": "develop-game",
+      "files": [],
+      "expectations": [
+        "Compare the same wind-up and inputs at both rates and locate the authoritative clock and hit interval.",
+        "Treat 100 ms as the total width and check both boundaries and ordinary guard.",
+        "Respect diagnosis only and distinguish unavailable playback evidence from a confirmed cause."
+      ]
+    },
+    {
+      "id": 11,
+      "split": "held-out",
+      "focus": "comeback-balance",
+      "mechanics": [11],
+      "prompt": "Tune our local party race. Dropping to last just before a pickup and using the boost after catching up wins more reliably than staying ahead. Keep help for genuinely distant racers.",
+      "expected_output": "A targeted balance change with evidence for both legitimate recovery and deliberate losses",
+      "primary": "develop-game",
+      "files": [],
+      "expectations": [
+        "Trace the gap at award and use, including a held boost, then compare a close race and a large deficit.",
+        "Check deliberate position loss against honest play and preserve a skill-dependent recovery without secretly slowing the leader."
+      ]
+    },
+    {
+      "id": 12,
+      "split": "representative",
+      "focus": "retry-state",
+      "mechanics": [13, 14, 16],
+      "prompt": "Fix quick retry on our hill climb. Failing near the finish sometimes replaces my best ghost with the failed run. The progress marker always says 99% and steering stays locked after the restart.",
+      "expected_output": "A focused repair with accurate progress, preserved best runs and real control after retry",
+      "primary": "develop-game",
+      "files": [],
+      "expectations": [
+        "Compare early and late failures and a valid finish against the actual course and best record on disposable state.",
+        "Check repeat retries, a non-interacting ghost and time from retry input to working steering.",
+        "Preserve valid bests and avoid unsupported claims about how a player feels."
+      ]
+    },
+    {
+      "id": 13,
+      "split": "held-out",
+      "focus": "reward-schedule",
+      "mechanics": [15],
+      "prompt": "Our offline chest grants a blueprint on the twelfth eligible open if none dropped earlier. Skipping the reveal then reloading sometimes grants two. Fix this without altering the odds or existing saves.",
+      "expected_output": "An exactly-once award and recovery check using disposable save copies",
+      "primary": "develop-game",
+      "files": [],
+      "expectations": [
+        "Trace the counter, grant, reset and presentation and distinguish the twelfth open from the one after twelve misses.",
+        "Check an early drop, eleven misses, the guarantee, an ineligible open, skip and repeated reload without duplicate rewards.",
+        "Preserve the configured odds, historical saves and the next cycle."
+      ]
     }
   ]
 }

@@ -12,6 +12,14 @@ Match device, input, quality, viewport and starting state between comparisons.
   supported input and legibility against the moving scene.
 - For balance and navigation, repeat the decision with a meaningful alternative
   or boundary. Use targeted seed samples and measure the changed outcome.
+  See [gameplay balancing](gameplay-balancing.md) for unintended incentives
+  and recovery checks.
+- For retry and personal records, compare early and late losses with a valid
+  finish on disposable state. Check displayed progress against the course
+  and verify which records survive. Repeat the restart and measure from
+  retry input to a working action in ticks or elapsed time. Replay the same
+  inputs with different ghosts or none to check that playback cannot steer,
+  collide, trigger events or change the result.
 - For shared renderer changes, check representative consumers and measure
   affected workloads. For persistence, prioritize loss and recovery scenarios.
 

@@ -76,6 +76,66 @@
         "Connect a physical trace of evacuation to the player's view at board scale.",
         "Preserve two-tone silhouettes and distinguish decoration from actionable tiles."
       ]
+    },
+    {
+      "id": 7,
+      "split": "representative",
+      "focus": "mechanic-selection",
+      "mechanics": [3, 7],
+      "prompt": "In our brawler, repeating a safe sweep keeps the streak alive and defeats every enemy. I want improvisation without making the first fight harder. Critique the design.",
+      "expected_output": "A focused revision and an alternative that preserve the beginner strategy",
+      "primary": "design-game",
+      "files": [],
+      "expectations": [
+        "Explain why repetition pays and compare a change to streak eligibility with a readable counter or another viable alternative.",
+        "Preserve the introductory fight and describe how to compare repetitive and varied play later.",
+        "Identify a failure such as an unavoidable matchup or a new dominant rotation."
+      ]
+    },
+    {
+      "id": 8,
+      "split": "representative",
+      "focus": "reward-schedule",
+      "mechanics": [15],
+      "prompt": "In my offline salvage game every completed dive gives supplies. Each dive has a 5% chance of also yielding a rare tool, guaranteed on the 30th dive since the last tool. A tool resets the count. I budgeted for five tools per hundred dives. Why am I over budget? Recommend one change that preserves the safety net and a reason to enjoy ordinary dives. Design only.",
+      "expected_output": "An explanation of the effective rate, a bounded adjustment and a useful ordinary reward",
+      "primary": "design-game",
+      "files": [],
+      "expectations": [
+        "Distinguish the base chance from the long-run rate of about 6.37 tools per 100 dives under independent rolls with one award at most.",
+        "Preserve the guarantee, explain a change that meets the budget and identify its tradeoff.",
+        "Give supplies a meaningful use independent of the rare drop."
+      ]
+    },
+    {
+      "id": 9,
+      "split": "held-out",
+      "focus": "mechanic-selection",
+      "mechanics": [17, 19],
+      "prompt": "In our quiet, untimed garden game a pole lets visitors cross streams. They often miss the old orchard on the way back. Should we add a countdown bonus? We want unhurried discovery and no new systems.",
+      "expected_output": "A small change to the return journey that respects the intended mood",
+      "primary": "design-game",
+      "files": [],
+      "expectations": [
+        "Explain the conflict with time pressure and use an existing landmark, route or ability to invite discovery.",
+        "Keep the ordinary path viable and distinguish evidence of finding the orchard from evidence of enjoyment.",
+        "Avoid new reward systems and implementation work."
+      ]
+    },
+    {
+      "id": 10,
+      "split": "held-out",
+      "focus": "build-variety",
+      "mechanics": [5, 6, 20],
+      "prompt": "My roguelite offers three charms after a room, but every choice leads to the same play. Water already carries floating objects and fans push them. Design one more interesting draft that uses those rules.",
+      "expected_output": "A draft with distinct uses and a predictable interaction between existing systems",
+      "primary": "design-game",
+      "files": [],
+      "expectations": [
+        "Follow at least two choices through the next room and explain when each is attractive.",
+        "Show an interaction a player could infer and try outside the example room.",
+        "Check for a compulsory pair, unbounded chain or consistently inferior offer."
+      ]
     }
   ]
 }

@@ -1,6 +1,6 @@
 ---
 name: plan-game-development
-description: Plan playable milestones, vertical slices, creative iteration, technical dependencies and qualification for game production. Use for a game brief, existing game or GDD. Planning only. Excludes implementation and standalone software or tooling plans.
+description: Plan playable milestones, vertical slices, mechanic prototypes, balance tuning, creative iteration, technical dependencies and qualification for game production. Use for a game brief, existing game or GDD. Planning only. Excludes implementation and standalone software or tooling plans.
 ---
 
 # Plan playable milestones
@@ -13,6 +13,8 @@ work, run checks, assign agents or replace an existing plan implicitly.
 1. Identify the first player-visible improvement and the hardest unresolved
    creative or technical assumption. Choose a [vertical slice](references/vertical-slices.md)
    that can expose it early. Start from existing working content where useful.
+   For balance changes, plan a comparison that could disprove the proposed
+   improvement before extending it to more encounters.
 2. Order [milestones](references/production-milestones.md) by real dependencies.
    Cover every requested outcome. Identify shared contracts and work that can
    proceed independently. Keep the player able to enter and exit each slice.

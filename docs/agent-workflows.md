@@ -31,6 +31,21 @@ lighting adjustment usually needs a matched shot. A save migration needs
 historical fixtures, failure and recovery evidence even during polish.
 Qualification retains the required checks and independent review.
 
+### Mechanics and rewards
+
+For a specific gameplay problem, `design-game` connects the observed decision
+to a [motivation hypothesis](../ai/plugins/gaming/skills/design-game/references/player-psychology.md).
+Choose from the [20 supplemental mechanics](../ai/plugins/gaming/skills/design-game/references/mechanic-patterns.md)
+only when a pattern fits. Compare the [reward](../ai/plugins/gaming/skills/design-game/references/reward-systems.md)
+with the cost and the next decision. A quiet exploration game may need a
+clearer path back to a discovery, with no score or timer.
+
+Carry the chosen rule, alternative, trial values and failure case into the
+requested deliverable. `plan-game-development` can [plan a comparison](../ai/plugins/gaming/skills/plan-game-development/references/vertical-slices.md#plan-a-mechanic-comparison)
+before scaling content. `develop-game` can [diagnose or tune](../ai/plugins/gaming/skills/develop-game/references/gameplay-balancing.md)
+from existing rules and compare outcomes in play. Enter any of these skills
+directly. Distinguish measured behavior from claims about enjoyment.
+
 ### Visual production
 
 Choose the workflow by what the user wants to do with the result. These
@@ -69,13 +84,18 @@ The [scenario fixtures](../tests/fixtures/workflow_skill_evals/) under the
 three gaming skill names, [create-scene](../tests/fixtures/workflow_skill_evals/create-scene/evals.json)
 and [animate-model](../tests/fixtures/workflow_skill_evals/animate-model/evals.json)
 describe representative and held-out requests. The optional `focus` field
-identifies a visual risk, and `primary` names the expected workflow. Scene
+identifies a design, gameplay or visual concern, and `primary` names the
+expected workflow. Gaming cases may use `mechanics` to identify related
+card numbers for coverage. Keep these tags out of the prompt. A good
+answer can reject a pattern that conflicts with the brief. Scene
 cases use `dimension` to cover each guide in both splits. These fixtures
 are specifications. For a comparison, present only the prompt and
 supplied inputs in fresh sessions with the same model, permissions and project
 baseline. Record the chosen workflow, first playable or standalone result, first visual
 comparison, repeated checks, unnecessary workflow or agent starts and defects
-found at integration. Compare matched captures against the same art brief.
+found at integration where applicable. For gameplay, compare the proposed
+decision, alternative, tuning assumptions and evidence against the same
+brief. For visuals, compare matched captures against the same art brief.
 Record time and token costs only when measured. Keep held-out cases separate
 during tuning and never infer quality or speed from static validation.
 
