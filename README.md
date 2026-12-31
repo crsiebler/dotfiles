@@ -57,6 +57,7 @@ The six checkout-local `craft` plugins are `coding`, `reporting`, `researching`,
 
 | Purpose | Plugin and skills |
 | --- | --- |
+| Bounded local text processing | `delegating` provides [use-local-inference](ai/plugins/delegating/skills/use-local-inference/SKILL.md) for short summaries, classification and extraction with Apple’s system model or a verified local Ollama tag. See [examples and measurements](docs/local-inference.md). |
 | [Game production](docs/agent-workflows.md#game-production) | `gaming` provides [design-game](ai/plugins/gaming/skills/design-game/SKILL.md), [plan-game-development](ai/plugins/gaming/skills/plan-game-development/SKILL.md) and [develop-game](ai/plugins/gaming/skills/develop-game/SKILL.md). |
 | Standalone 2D, 2.5D and 3D scenes | `producing` provides [create-scene](ai/plugins/producing/skills/create-scene/SKILL.md) for illustrated backgrounds, parallax scenes, modeled environments, stills and cinematic sequences. See [scene workflows](docs/agent-workflows.md#visual-production). |
 | Application UI/UX design, critique and polish | `producing` provides [design-interface](ai/plugins/producing/skills/design-interface/SKILL.md) for new and existing screens. `develop-code` and the [web](ai/plugins/coding/skills/apply-web-standards/references/interface.md) and [app](ai/plugins/coding/skills/apply-app-standards/references/interface.md) standards reuse its guidance for UI work. Use [verify-interface](ai/plugins/coding/skills/verify-interface/SKILL.md) for rendered checks. |
@@ -69,7 +70,7 @@ Use a native tool when it adequately handles a simple document read. Production
 skills create files; researching extracts evidence; reporting owns synthesis and
 communication. Each skill documents its own dependency and verification requirements.
 
-All 55 Craft skills link to a bundled `references/requirements.md` describing
+All 56 Craft skills link to a bundled `references/requirements.md` describing
 required/optional utilities, installation steps, and availability checks.
 See the [skill dependency audit and inventory](docs/skill-dependencies.md).
 Source updates require an authorized plugin refresh or skill installation before

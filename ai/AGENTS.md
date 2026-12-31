@@ -30,6 +30,10 @@
   - For standalone assets, use the matching production skill directly.
 - Use `review-code` for independent engineering assessment and authorized
   verification. Judge creative quality from playable or rendered evidence.
+- Prefer deterministic code for exact work. For bounded language tasks such
+  as batch tagging, extraction or summarization, discover `use-local-inference`
+  when available. The primary agent verifies results. Use native agents
+  when delegating research, implementation or independent review.
 - Reuse relevant specialist guidance without starting a second lifecycle.
   Preserve required verification and review. Report missing required guidance
   and skip unrelated procedures. Never claim an unavailable skill was applied.
