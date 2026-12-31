@@ -93,6 +93,24 @@ by skill name. It has no dedicated slash command. Preserve local customizations
 and existing rollback copies.
 A simulated installation cannot verify live discovery.
 
+OpenCode 2.1.4 can return empty or partial lists while a workspace loads.
+Each `opencode api --standalone` invocation starts a fresh server and can
+repeat the [startup race](https://github.com/anomalyco/opencode/issues/51680).
+For a live check, use the same running server and project directory throughout.
+Query `opencode api skill.list` and `opencode api command.list`. Inspect only
+`data[].name` for each pair below. The command API omits the leading slash.
+
+| Skill | Command |
+| --- | --- |
+| `design-game` | `/design-game` |
+| `plan-game-development` | `/plan-game` |
+| `develop-game` | `/develop-game` |
+
+If a successful response is incomplete, repeat both reads in that workspace
+for up to 10 seconds. Require all six names in the same pass. Report missing
+entries at timeout and surface request errors immediately. A nonempty list
+alone can contain only built-in commands.
+
 ### Coding workflow consolidation
 
 `develop-code` owns software and tooling implementation, diagnosis, fixes and
@@ -389,8 +407,8 @@ app server, call `skills/list` with `forceReload` enabled. Group by the final
 skill name after any plugin prefix and require exactly one enabled result
 per marketplace skill, from the expected Craft plugin. Disabled shared rows
 can remain in the response. In OpenCode, require one result per skill name
-in `opencode api skill.list` and check the copy location. If a workspace is
-still loading, repeat the query against the same server and project directory.
+in `opencode api skill.list` and check the copy location. Follow the
+[workspace startup checks](#gaming-workflow-activation) for partial responses.
 
 ### Managed retirement
 
